@@ -1,5 +1,11 @@
 # Development history
 
+## 9.0.0-phoenix.2 — Battle Overlay Bottom-Right Docking, Opaque Backing & Boss Display Names
+
+- **Battle Overlay Non-Overlap (`HuntGuildOverlay.cs`):** Moved the Guard Shields strip, `F4` Tactical Scanner, and Party Buffs / Turn Order / Live DPS panels from top-left (where they covered Suikoden II's native `Fight / Let Go / Bribe / Auto` menu) to **bottom-right / bottom-center**, keeping top-left, bottom-left (enemy name), and top-right (party HP) completely unobstructed.
+- **Opaque Window Backing (`HuntGuildOverlay.cs`):** Added a guaranteed solid Suikoden II deep-navy backing fill inside `Window()` before the vertical gradient so native UI elements never bleed through overlay windows.
+- **Boss Display Name Resolution (`Reforged2Runtime.cs`):** Added `HallTrialCatalogue`, `SuperbossRuntime`, and `CirculatingPathsRuntime` display-name lookup to `ResolveEnemyDisplayName` so story bosses (e.g., `boss_sei_00` -> `Celestial Sword`), Secret Superbosses, and Spire Guardians never display raw internal IDs.
+
 ## 9.0.0-phoenix.1 — Project Phoenix Deep Stabilization & Audit Pass
 
 - **Persistence Backup-Clobber & Missing-Primary Recovery (`ArmyProgressionRules.cs`):**

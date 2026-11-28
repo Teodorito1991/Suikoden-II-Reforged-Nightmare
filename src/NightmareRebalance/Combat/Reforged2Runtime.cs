@@ -521,10 +521,31 @@ internal static class Reforged2Runtime
     internal static string ResolveEnemyDisplayName(PM_DATA unit, out string role)
     {
         string id = unit.monster_data?.id ?? "";
+        if (SuperbossRuntime.BattleInProgress && SuperbossRuntime.Active is {} sb)
+        {
+            role = "Superboss";
+            return sb.Name;
+        }
+        if (CirculatingPathsRuntime.BattleInProgress)
+        {
+            role = "Guardian";
+            return CirculatingPathsRules.Floor(CirculatingPathsRuntime.CurrentFloor).GuardianName;
+        }
         if (OverhaulRuntime.Enemies.TryGetValue(id, out var prof) && !string.IsNullOrWhiteSpace(prof.Name))
         {
             role = prof.Role;
             return prof.Name;
+        }
+        if (!string.IsNullOrWhiteSpace(id))
+        {
+            var bossTrial = HallTrialCatalogue.AllSources.FirstOrDefault(t =>
+                string.Equals(t.PartyId, id, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(t.TableId, id, StringComparison.OrdinalIgnoreCase));
+            if (bossTrial != null)
+            {
+                role = "Boss";
+                return bossTrial.Name;
+            }
         }
         role = unit.max_hp >= 1200 ? "Boss" : "Enemy";
         try

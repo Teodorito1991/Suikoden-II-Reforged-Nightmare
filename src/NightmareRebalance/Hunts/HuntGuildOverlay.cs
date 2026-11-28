@@ -180,7 +180,9 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  {
   EnsureGradients();
   // Soft Suikoden II drop shadow behind window
-  Fill(new Rect(r.x+4,r.y+5,r.width,r.height),new Color(0,0,0,.42f));
+  Fill(new Rect(r.x+4,r.y+5,r.width,r.height),new Color(0,0,0,.48f));
+  // Guaranteed opaque Suikoden II deep-navy backing so native UI never bleeds through
+  Fill(new Rect(r.x+4,r.y+4,r.width-8,r.height-8),new Color(.04f,.09f,.24f,.96f));
   // Classic Suikoden II royal-blue vertical gradient backing
   GUI.color=Color.white;
   GUI.DrawTexture(r,windowGradTex!,ScaleMode.StretchToFill,true);
@@ -956,7 +958,8 @@ public sealed class HuntGuildOverlay:MonoBehaviour
            ?$"☁ {NightmareReworkRules.ZoneHazardTitle(NightmareReworkRuntime.ActiveZoneHazard)}"
            :"GUARD SHIELDS";
        float cw=460,ch=54+activeEnemies.Length*24;
-       var cbox=new Rect(18,14,cw,ch);
+       // Dock bottom-right: completely clear of native top-left Fight menu, bottom-left Enemy Name, and top-right Party HP
+       var cbox=new Rect(vw-cw-18,vh-ch-18,cw,ch);
        Window(cbox);
        Label(new(new(30,14,cw-60,22),hdr,14,"gold"),cbox.x,cbox.y,1);
        for(int ci=0;ci<activeEnemies.Length;ci++)
@@ -976,7 +979,8 @@ public sealed class HuntGuildOverlay:MonoBehaviour
       if(enemies.Length>0)
       {
        float sw=524,sh=66+enemies.Length*56;
-       var scanBox=new Rect(18,14,sw,sh);
+       // Dock bottom-right so native top-left Fight/Let Go/Bribe/Auto menu and top-right Party HP are never covered
+       var scanBox=new Rect(vw-sw-18,vh-sh-18,sw,sh);
        Window(scanBox);
        string scanHeader=Reforged2Runtime.NemesisBattleActive
            ?$"TACTICAL SCANNER  [☠ NEMESIS · {Reforged2Rules.ApexAffixShort(Reforged2Runtime.ActiveApexAffix)}]  (F4)"
@@ -1022,10 +1026,13 @@ public sealed class HuntGuildOverlay:MonoBehaviour
        if(Reforged2Rules.IsLastStandActive(Reforged2Runtime.KoAllyCount(bwInst)))formTags.Add("LAST STAND (+15% ATK/-10% Taken)");
        if(formTags.Count>0||partyBuffs.Length>0||turnOrder.Length>0||dpsList.Length>0)
        {
-        float py=scanBox.y+scanBox.height+8;
         float ph=48+(turnOrder.Length>0?22:0)+(formTags.Count>0?22:0)+Math.Min(3,partyBuffs.Length)*19+(dpsList.Length>0?22+Math.Min(4,dpsList.Length)*19:0);
-        bool dockRight=py+ph>vh-140&&!helpCard;
-        var pbox=dockRight?new Rect(vw-sw-18,68,sw,ph):new Rect(18,py,sw,ph);
+        // Place Party Buffs / Turn Order / DPS to the left of the Scanner at bottom-center (clear of bottom-left Enemy Name box)
+        // or directly above the Scanner if the viewport is narrow
+        bool canPlaceLeft=scanBox.x-sw-14>=330;
+        var pbox=canPlaceLeft
+            ? new Rect(scanBox.x-sw-12,vh-ph-18,sw,ph)
+            : new Rect(vw-sw-18,Math.Max(72,scanBox.y-ph-8),sw,ph);
         Window(pbox);
         Label(new(new(32,14,sw-64,22),"PARTY BUFFS, TURN ORDER & LIVE DPS",14,"gold"),pbox.x,pbox.y,1);
         float cy=38;
