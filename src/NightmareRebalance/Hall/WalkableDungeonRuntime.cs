@@ -424,16 +424,18 @@ internal static class WalkableDungeonRuntime
         if (e?.ehuman == null) return;
         if (snappedAfterWarp && safeSpawnX > 0 && safeSpawnY > 0 && e.ehuman.Count > 0 && e.ehuman[0] is {} player)
         {
+            short pixelX = (short)(safeSpawnX * 8);
+            short pixelY = (short)(safeSpawnY * 8);
             var px = player.x;
-            px.ss.inte = safeSpawnX;
+            px.ss.inte = pixelX;
             player.x = px;
             var py = player.y;
-            py.ss.inte = safeSpawnY;
+            py.ss.inte = pixelY;
             player.y = py;
-            m.px = safeSpawnX * 8;
-            m.py = safeSpawnY * 8;
+            m.px = pixelX;
+            m.py = pixelY;
             snappedAfterWarp = false;
-            Plugin.Logger.LogInfo($"WalkableDungeonRuntime: snapped warped player to verified walkable tile ({safeSpawnX}, {safeSpawnY}).");
+            Plugin.Logger.LogInfo($"WalkableDungeonRuntime: snapped warped player to verified walkable tile ({safeSpawnX}, {safeSpawnY}) -> pixels ({pixelX}, {pixelY}).");
         }
         PortalActor = PortalIdx >= 0 && PortalIdx + 8 < e.ehuman.Count ? e.ehuman[PortalIdx + 8] : null;
         PuzzleActor = PuzzleIdx >= 0 && PuzzleIdx + 8 < e.ehuman.Count ? e.ehuman[PuzzleIdx + 8] : null;
