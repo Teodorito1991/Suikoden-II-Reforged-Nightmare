@@ -246,6 +246,7 @@ internal static class CastleGuildRuntime
   Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
   if(ActiveNpc is CastleNpcRole.TowerKeeper or CastleNpcRole.FieldScout or CastleNpcRole.WarChronicler or CastleNpcRole.SuperbossSeer)
   {
+   CastleDialogueScripts.WalkableDungeonEnabled = WalkableDungeonRuntime.ExperimentalWarpEnabled;
    Dialogue.Open(CastleDialogueScripts.Build(ActiveNpc,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));
    HuntGuildRuntime.Visible=false;
    Opens++;
@@ -438,10 +439,11 @@ internal static class CastleGuildRuntime
    else if(act=="open-tower"){Dialogue.Close();Menu.OpenDirect(GuildPage.TowerOfDunan,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
    else if(act=="open-talents"){Dialogue.Close();Menu.OpenDirect(GuildPage.PartyTalents,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
    else if(act=="open-warsquads"){Dialogue.Close();Menu.OpenDirect(GuildPage.WarSquads,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
-   else if(act=="back-superboss"){Dialogue.Open(CastleDialogueScripts.Build(CastleNpcRole.SuperbossSeer,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));}
+   else if(act=="back-superboss"){CastleDialogueScripts.WalkableDungeonEnabled=WalkableDungeonRuntime.ExperimentalWarpEnabled;Dialogue.Open(CastleDialogueScripts.Build(CastleNpcRole.SuperbossSeer,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));}
    else if(act.StartsWith("confirm-superboss:")){Dialogue.Open(CastleDialogueScripts.SuperbossConfirmScript(act["confirm-superboss:".Length..],ArmyProgressionRuntime.Current));}
    else if(act.StartsWith("launch-superboss:")){string sid=act["launch-superboss:".Length..];SuperbossRuntime.Launch(sid,out string msg);Dialogue.Close();TrainingFeedback(msg);}
    else if(act=="warp-sajah"){WalkableDungeonRuntime.WarpIntoSindarDungeon(out string msg);Dialogue.Close();TrainingFeedback(msg);}
+   else if(act=="unseal-sajah"){WalkableDungeonRuntime.ArmOnFootEntry(out string msg);Dialogue.Close();TrainingFeedback(msg);}
    else if(act=="sajah-return-castle"){WalkableDungeonRuntime.WarpBackToCastle(out string msg);Dialogue.Close();TrainingFeedback(msg);}
    else if(act=="sajah-walk-shrine"){string note=CirculatingPathsRuntime.ActivateFloorShrine();Dialogue.Close();WalkableDungeonRuntime.RefreshActorVisibility();TrainingFeedback(note);}
    else if(act=="sajah-walk-ascend"){string note=CirculatingPathsRuntime.AscendToNextFloor();Dialogue.Close();WalkableDungeonRuntime.RefreshActorVisibility();TrainingFeedback(note);}

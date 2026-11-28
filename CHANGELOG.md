@@ -1,5 +1,10 @@
 # Development history
 
+## 9.0.0-phoenix.3 — Walkable Sindar Ruins (`vc12`) Collision-Verified Placement, Spawn Snap & On-Foot Entry
+
+- **Walkable Tile Verification & Spawn Snap (`WalkableDungeonRuntime.cs`):** Replaced blind `bx ± 3` offsets with native `BGCON.EventMapAtariCheckF1` + `tokusyu_atari` collision-verified floor scanning for all 4 physical Sindar Ruins nodes (Entrance/Ascend Portal, Sindar Puzzle, Secret Shrine, Stairwell Guardian), plus automatic player spawn snapping in `AfterInit` so warping from `vk07` never places the player in a wall.
+- **Native Portal Transfer + Safe On-Foot Entry (`WalkableDungeonRuntime.cs`, `CastleDialogue.cs`, `CastleGuildRuntime.cs`):** Updated `WarpIntoSindarDungeon` / `WarpBackToCastle` to use town-to-town `ctyp = 2`, `ostep = 0`, and `m1ano/m1vno`, and added `"Unseal Sindar Ruins (Walk on Foot)"` (`ArmOnFootEntry`) so players can also walk straight into Sindar Ruins (`vc12`) from the World Map to explore the real walkable dungeon.
+
 ## 9.0.0-phoenix.2 — Battle Overlay Bottom-Right Docking, Opaque Backing & Boss Display Names
 
 - **Battle Overlay Non-Overlap (`HuntGuildOverlay.cs`):** Moved the Guard Shields strip, `F4` Tactical Scanner, and Party Buffs / Turn Order / Live DPS panels from top-left (where they covered Suikoden II's native `Fight / Let Go / Bribe / Auto` menu) to **bottom-right / bottom-center**, keeping top-left, bottom-left (enemy name), and top-right (party HP) completely unobstructed.

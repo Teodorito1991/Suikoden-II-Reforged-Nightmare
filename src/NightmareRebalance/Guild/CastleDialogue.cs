@@ -98,6 +98,8 @@ internal sealed class CastleDialogueSession
 
 internal static class CastleDialogueScripts
 {
+    internal static bool WalkableDungeonEnabled;
+
     internal static DialogueScript Build(CastleNpcRole role, ArmyLedgerState ledger, bool towerPendingDraft, int towerFloor) => role switch
     {
         CastleNpcRole.TowerKeeper => BuildKaelen(ledger, towerPendingDraft, towerFloor),
@@ -129,9 +131,17 @@ internal static class CastleDialogueScripts
             pages.Add("Hidden beyond the Hall of Echoes lie four forbidden seals—True Luca Blight, the Omega Beast Rune, Eternal Neclord, and the Awakened Bone Dragon. Break a seal, and claim their permanent Trophy.");
         }
 
-        var choices = new List<DialogueChoiceSpec>(7);
-        string sajahTag = ledger.CirculatingCycleRank > 0 ? $" [Cycle {ledger.CirculatingCycleRank}]" : " [6-Stage Spire]";
-        choices.Add(new DialogueChoiceSpec($"Sindar Spire Gauntlet{sajahTag}", "open-sajah"));
+        var choices = new List<DialogueChoiceSpec>(8);
+        string sajahTag = ledger.CirculatingCycleRank > 0 ? $" [Cycle {ledger.CirculatingCycleRank}]" : " [6-Floor Dungeon]";
+        if (WalkableDungeonEnabled)
+        {
+            choices.Add(new DialogueChoiceSpec($"Enter Sindar Ruins (Portal Warp){sajahTag}", "warp-sajah"));
+            choices.Add(new DialogueChoiceSpec("Unseal Sindar Ruins (Walk on Foot)", "unseal-sajah"));
+        }
+        else
+        {
+            choices.Add(new DialogueChoiceSpec($"Sindar Spire Gauntlet{sajahTag}", "open-sajah"));
+        }
         foreach (var s in SuperbossRules.All)
         {
             string tag = defeated.Contains(s.Id) ? " [CLEARED]" : " [SEALED]";
