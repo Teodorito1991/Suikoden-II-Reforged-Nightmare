@@ -135,12 +135,12 @@ internal static class WalkableDungeonRuntime
                 CirculatingPathsRuntime.EnterOrResume();
                 g.game_data.area_no = (sbyte)target.Area;
                 g.game_data.town_no = (sbyte)target.Town;
-                g.game_data.map_no = 0;
+                g.game_data.map_no = 1;
                 mcon.m1ano = mcon.ano;
                 mcon.m1vno = mcon.vno;
                 mcon.ano = (sbyte)target.Area;
                 mcon.vno = (sbyte)target.Town;
-                mcon.mno = 0;
+                mcon.mno = 1;
                 mcon.ctyp = 2;
                 mcon.ostep = 0;
             },
@@ -285,43 +285,44 @@ internal static class WalkableDungeonRuntime
         catch { return false; }
     }
 
+    static bool HasOpenFloorAround(MACHIDAT source, MAPEVDAT old, int x, int y) =>
+        TileWalkable(source, old, x, y) &&
+        TileWalkable(source, old, x - 2, y) && TileWalkable(source, old, x + 2, y) &&
+        TileWalkable(source, old, x, y - 2) && TileWalkable(source, old, x, y + 2);
+
     static ((short X, short Y) Player, (short X, short Y)[] Nodes) FindWalkableDungeonSpots(MACHIDAT source, MAPEVDAT old, int prefX, int prefY)
     {
         var anchor = (X: prefX, Y: prefY);
-        if (!TileWalkable(source, old, anchor.X, anchor.Y))
+        if (!HasOpenFloorAround(source, old, anchor.X, anchor.Y))
         {
             bool found = false;
-            for (int r = 2; r <= 36 && !found; r += 2)
-            {
-                for (int dy = -r; dy <= r && !found; dy += 2)
-                    for (int dx = -r; dx <= r && !found; dx += 2)
-                        if (TileWalkable(source, old, prefX + dx, prefY + dy))
-                        {
-                            anchor = (prefX + dx, prefY + dy);
-                            found = true;
-                        }
-            }
+            for (int y = 14; y <= 96 && !found; y += 3)
+                for (int x = 14; x <= 96 && !found; x += 3)
+                    if (HasOpenFloorAround(source, old, x, y)) { anchor = (x, y); found = true; }
             if (!found)
             {
-                for (int y = 10; y <= 76 && !found; y += 3)
-                    for (int x = 10; x <= 76 && !found; x += 3)
+                for (int y = 10; y <= 96 && !found; y += 3)
+                    for (int x = 10; x <= 96 && !found; x += 3)
                         if (TileWalkable(source, old, x, y)) { anchor = (x, y); found = true; }
             }
         }
+        // Keep at least 5 tiles (40px) separation so actors never box Riou in or overlap
         var used = new List<(int X, int Y)>(5) { anchor };
-        (int Dx, int Dy)[] ideal = { (-3, 0), (3, -2), (-3, -4), (0, -6) };
+        bool FarEnough(int cx, int cy) => used.All(u => Math.Abs(u.X - cx) >= 5 || Math.Abs(u.Y - cy) >= 5);
+
+        (int Dx, int Dy)[] ideal = { (-7, 0), (7, -4), (-7, -8), (0, -10) };
         var nodes = new (short X, short Y)[4];
         for (int n = 0; n < 4; n++)
         {
             int tx = anchor.X + ideal[n].Dx, ty = anchor.Y + ideal[n].Dy;
-            if (!TileWalkable(source, old, tx, ty, used))
+            if (!TileWalkable(source, old, tx, ty) || !FarEnough(tx, ty))
             {
                 bool placed = false;
-                for (int r = 3; r <= 24 && !placed; r += 2)
+                for (int r = 6; r <= 40 && !placed; r += 2)
                 {
                     for (int dy = -r; dy <= r && !placed; dy += 2)
                         for (int dx = -r; dx <= r && !placed; dx += 2)
-                            if (TileWalkable(source, old, anchor.X + dx, anchor.Y + dy, used))
+                            if (FarEnough(anchor.X + dx, anchor.Y + dy) && TileWalkable(source, old, anchor.X + dx, anchor.Y + dy))
                             {
                                 tx = anchor.X + dx; ty = anchor.Y + dy; placed = true;
                             }
