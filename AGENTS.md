@@ -46,6 +46,17 @@ source references and player-facing artifacts.
 - Preserve installed development DLLs, configurations and original saves unless
   the current task explicitly authorizes changing them.
 
+## Operation Resurrection — current source repair candidate
+
+9.0.1-resurrection.1; read docs/OPERATION-RESURRECTION-REPORT.md and issue register.
+Managed/profile/deterministic build evidence is not native gameplay acceptance.
+Native dungeon and room placement admission remain unavailable; preserve logical
+Guild services. Do not reopen scene gates on the basis of unloaded asset scans.
+Original Steam hash449A…1A4 and personal configs/saves are unchanged; no installation
+is authorized by this repair. A copied headless startup stalled with no window;
+do not force-close it. Complete exact-build native/graphics/combat/save checks after
+normal shutdown. Preserve historical acceptance and source-only publication policy.
+
 ## Owner installation — exact v1.55 retained
 
 On 26 November 2026 the owner explicitly authorized installing C5BE…7055E into the

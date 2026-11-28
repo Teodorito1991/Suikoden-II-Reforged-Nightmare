@@ -1,5 +1,17 @@
 # Known issues and validation limits
 
+## Current repair candidate — 9.0.1-resurrection.1
+
+- **Not gameplay-certified or installed.** Managed/profile/build verification does not prove the new reaction hooks in animated combat or native sidecar persistence.
+- Native Sindar portal/on-foot injection and six-room NPC placement are unavailable even when their experimental opt-ins are true. Footprint, sprites, connected player access, native triggers and return remain unverified. The main Guild offers logical Spire, Tower/Codex and Quartermaster access instead.
+- Pending combat effects now require an owned original physical/normal-magic action. Unsupported or nested action contexts retain native behavior; some optional bonuses may be unavailable there until traced.
+- Multihit/AoE/counter semantics and optional-boss phase timing require a genuine combined-build combat sample. Reaction construction is not animated landed-hit proof.
+- Final native audit, five-resolution battle-overlay checks and native save/reload are BLOCKED by a copied startup process with no visible window that has not completed normal quit. No force-close was used.
+- Failed sidecar primary repair is visible and blocks ledger writes; recover the file condition before expecting progression to persist. The valid backup remains intact.
+- A native warp exception cannot be safely undone by restoring coordinates alone; its fault retains the save fence until an actual campaign reload. New native entry is currently unavailable to prevent that risk.
+- All historical reports below retain their original scope/date and are not current status. [Current evidence matrix](docs/OPERATION-RESURRECTION-REPORT.md).
+
+
 ## Current v1.55 story-tactic limits
 
 - The Full profile activates nine more source-audited policy records. Native

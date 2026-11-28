@@ -15,6 +15,8 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  static readonly (GuildPage Page,int Focus,int Drill,string File,bool FieldOffer)[] SmokeScreens =
  {
   (GuildPage.Services,0,0,"01-services.png",false),
+  (GuildPage.Services,7,0,"34-specialist-services.png",false),
+  (GuildPage.Codex,7,0,"35-tower-access.png",false),
   (GuildPage.Hunts,2,0,"02-hunt-sun-king.png",false),
   (GuildPage.Hunts,3,0,"03-hunt-dreamer.png",false),
   (GuildPage.Hunts,6,0,"04-hunt-thornwake.png",false),
@@ -203,6 +205,9 @@ public sealed class HuntGuildOverlay:MonoBehaviour
   new("Guild Status", "Review your contract"),
   new("Party Strategy", "Review Star Bonds"),
   new("Hall of Echoes", "Unavailable in development"),
+  new("Tactician's Codex", "Talents, Tower and war records"),
+  new("Quartermaster", "Upgrades and supplies"),
+  new("Sindar & Secret Trials", "Logical Spire and optional challenges"),
   new("Leave", "Return to the castle")
  };
 

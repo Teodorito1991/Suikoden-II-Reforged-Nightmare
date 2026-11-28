@@ -82,13 +82,13 @@ internal static class StarBondRuntime
 [HarmonyPatch(typeof(BattlePlayerCharacter), nameof(BattlePlayerCharacter.PlayerAttackDamageSet))]
 internal static class StarBondAttackScope
 {
-    [HarmonyPrefix] static void Prefix(BattlePlayerCharacter __instance, out IntPtr __state)
+    [HarmonyPrefix] static void Prefix(BattlePlayerCharacter __instance, ACTION_DATA action_data, out (IntPtr Owner,NativeActionEffects Scope) __state)
     {
-        __state = StarBondRuntime.AttackOwner;
+        __state = (StarBondRuntime.AttackOwner,NativeActionEffects.Begin(__instance,false,action_data));
         StarBondRuntime.AttackOwner = __instance.Pointer;
     }
-    [HarmonyFinalizer] static Exception? Finalizer(IntPtr __state, Exception? __exception)
-    { StarBondRuntime.AttackOwner = __state; return __exception; }
+    [HarmonyFinalizer] static Exception? Finalizer((IntPtr Owner,NativeActionEffects Scope) __state, Exception? __exception)
+    { try { __state.Scope?.End(); } finally { StarBondRuntime.AttackOwner = __state.Owner; } return __exception; }
 }
 
 [HarmonyPatch(typeof(BattlePlayerCharacter), nameof(BattlePlayerCharacter.CalcPlayerDamage))]
@@ -119,13 +119,13 @@ internal static class StarBondAttackPatch
 [HarmonyPatch(typeof(BattlePlayerCharacter), nameof(BattlePlayerCharacter.NormalMagicDamageFunc))]
 internal static class StarBondFireScope
 {
-    [HarmonyPrefix] static void Prefix(BattlePlayerCharacter __instance, byte magi_no, out IntPtr __state)
+    [HarmonyPrefix] static void Prefix(BattlePlayerCharacter __instance, byte magi_no, out (IntPtr Owner,NativeActionEffects Scope) __state)
     {
-        __state = StarBondRuntime.FireOwner;
+        __state = (StarBondRuntime.FireOwner,NativeActionEffects.Begin(__instance,true));
         StarBondRuntime.FireOwner = magi_no == 2 || __instance.chara_id is 53 or 61 or 36 or 45 ? __instance.Pointer : IntPtr.Zero;
     }
-    [HarmonyFinalizer] static Exception? Finalizer(IntPtr __state, Exception? __exception)
-    { StarBondRuntime.FireOwner = __state; return __exception; }
+    [HarmonyFinalizer] static Exception? Finalizer((IntPtr Owner,NativeActionEffects Scope) __state, Exception? __exception)
+    { try { __state.Scope?.End(); } finally { StarBondRuntime.FireOwner = __state.Owner; } return __exception; }
 }
 
 [HarmonyPatch(typeof(BattlePlayerCharacter), nameof(BattlePlayerCharacter.PlayerCalcMagicDamage))]

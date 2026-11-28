@@ -157,3 +157,5 @@ FieldContinuationTests.Run();
 GuildPolishTests.Run();
 BossCombatQualityTests.Run();
 ArmyProgressionTests.Run();
+
+OperationResurrectionTests.Run();

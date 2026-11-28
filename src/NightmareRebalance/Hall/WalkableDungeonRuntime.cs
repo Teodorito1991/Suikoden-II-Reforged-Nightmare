@@ -4,7 +4,7 @@ namespace NightmareRebalance;
 
 internal enum DungeonNodeKind { None, Puzzle, Shrine, Guardian, Portal }
 
-// REAL WALKABLE DUNGEON: "The Tower of Circulating Paths" inside native Sindar Ruins (vc12).
+// EXPERIMENTAL, NOT GAMEPLAY-ACCEPTED: "The Tower of Circulating Paths" inside native Sindar Ruins (vc12).
 // Warps the player from Castle HQ (vk07) directly into Sindar Ruins (vc12) and physically places
 // interactive Sindar Puzzle, Secret Shrine, Stairwell Guardian, and Floor/Return Portal actors
 // across walkable floor tiles. Defeating the physical Guardian unlocks the Portal to Floors 2..6
@@ -62,11 +62,16 @@ internal static class WalkableDungeonRuntime
     internal static bool Context => Modal && Idle && Near && !HuntGuildRuntime.RenderFaulted;
     internal static bool PromptVisible => !Modal && !ReleaseFence && Idle && Near && !HuntGuildRuntime.RenderFaulted;
 
+    // Native probe loaded vc12, but player footprint, story-trigger ownership,
+    // sprite availability and rendered return remain unverified. Configuration
+    // opt-in alone cannot certify those prerequisites.
+    internal static bool NativeSceneReady => false;
+    internal const string SceneUnavailable = "Native Sindar exploration is awaiting map, sprite and return validation. Use the Guild Sindar Spire service.";
     internal static bool ExperimentalWarpEnabled => Plugin.Options?.EnableExperimentalSindarDungeonWarp.Value == true;
 
     internal static void ClearOnCampaignLoad()
     {
-        warpGuard.MarkTransitionSettled();
+        warpGuard.ResetAfterCampaignLoad();
         DungeonModeActive = false;
         Detach();
     }
@@ -74,7 +79,8 @@ internal static class WalkableDungeonRuntime
     static WarpCoordinateSnapshot CaptureSnapshot(GAME_WORK g, MACHICON mcon) => new(
         g.game_data.area_no, g.game_data.town_no, g.game_data.map_no,
         mcon.ano, mcon.vno, mcon.mno, mcon.ctyp,
-        DungeonModeActive, ReturnAno, ReturnVno, ReturnMno);
+        DungeonModeActive, ReturnAno, ReturnVno, ReturnMno,
+        mcon.m1ano, mcon.m1vno, mcon.ostep, mcon.px, mcon.py, snappedAfterWarp);
 
     static void RestoreSnapshot(GAME_WORK g, MACHICON mcon, WarpCoordinateSnapshot snap)
     {
@@ -85,6 +91,12 @@ internal static class WalkableDungeonRuntime
         mcon.vno = snap.MachiTown;
         mcon.mno = snap.MachiMap;
         mcon.ctyp = snap.MachiCtyp;
+        mcon.m1ano = (sbyte)snap.PreviousArea;
+        mcon.m1vno = (sbyte)snap.PreviousTown;
+        mcon.ostep = snap.OutStep;
+        mcon.px = (short)snap.PlayerX;
+        mcon.py = (short)snap.PlayerY;
+        snappedAfterWarp = snap.SnapPending;
         DungeonModeActive = snap.DungeonModeActive;
         ReturnAno = snap.ReturnAno;
         ReturnVno = snap.ReturnVno;
@@ -93,17 +105,17 @@ internal static class WalkableDungeonRuntime
 
     internal static void ArmOnFootEntry(out string feedback)
     {
+        if (!NativeSceneReady) { feedback = SceneUnavailable; return; }
         DungeonModeActive = true;
-        CirculatingPathsRuntime.EnterOrResume();
         feedback = $"★ Sindar Ruins unsealed! Travel to Sindar Ruins (near Toto/Muse) on foot to explore Floor {CirculatingPathsRuntime.CurrentFloor}/6!";
         Plugin.Logger.LogInfo($"WalkableDungeonRuntime: armed on-foot entry for {DungeonMapId} (Floor {CirculatingPathsRuntime.CurrentFloor}/6).");
     }
 
     internal static bool WarpIntoSindarDungeon(out string feedback)
     {
-        if (!ExperimentalWarpEnabled)
+        if (!ExperimentalWarpEnabled || !NativeSceneReady)
         {
-            feedback = "Experimental Sindar Ruins warp is disabled (EnableExperimentalSindarDungeonWarp = false). Using safe vk07 Sindar Spire interface.";
+            feedback = SceneUnavailable;
             return false;
         }
         var g = Framework.Singleton<GAME_WORK>.instance;
@@ -132,7 +144,6 @@ internal static class WalkableDungeonRuntime
                 ReturnMno = mcon.mno;
                 DungeonModeActive = true;
                 snappedAfterWarp = true;
-                CirculatingPathsRuntime.EnterOrResume();
                 g.game_data.area_no = (sbyte)target.Area;
                 g.game_data.town_no = (sbyte)target.Town;
                 g.game_data.map_no = 1;
@@ -145,7 +156,7 @@ internal static class WalkableDungeonRuntime
                 mcon.ostep = 0;
             },
             () => mcon.MachiOutCom(),
-            snap => { snappedAfterWarp = false; RestoreSnapshot(g, mcon, snap); },
+            snap => RestoreSnapshot(g, mcon, snap),
             out var ex))
         {
             Plugin.Logger.LogInfo($"WalkableDungeonRuntime: portal warp into {DungeonMapId} (ano={target.Area}, vno={target.Town}, ctyp={mcon.ctyp}, mstep={mcon._mstep}) for Floor {CirculatingPathsRuntime.CurrentFloor}/6.");
@@ -153,7 +164,7 @@ internal static class WalkableDungeonRuntime
             return true;
         }
         Plugin.Logger.LogWarning($"WalkableDungeonRuntime: warp failed and rolled back: {ex?.Message}");
-        feedback = "Sindar portal warp failed; coordinates restored. Choose 'Unseal Sindar Ruins' to walk there on foot.";
+        feedback = warpGuard.Faulted ? "Sindar transition interrupted. Reload a campaign before saving." : "Sindar portal preparation failed; coordinates restored.";
         return false;
     }
 
@@ -190,7 +201,7 @@ internal static class WalkableDungeonRuntime
             return true;
         }
         Plugin.Logger.LogWarning($"WalkableDungeonRuntime: return warp failed and rolled back: {ex?.Message}");
-        feedback = "Return portal failed; state restored — exit Sindar Ruins on foot.";
+        feedback = warpGuard.Faulted ? "Return transition interrupted. Reload a campaign before saving." : "Return preparation failed; coordinates restored.";
         return false;
     }
 
@@ -213,131 +224,27 @@ internal static class WalkableDungeonRuntime
         return null;
     }
 
-    static ushort PickDungeonSprite(MACHIDAT source)
-    {
-        if (source.epersondat == null) return 0;
-        // Prefer clean generic standing v* person sprites (4x12), then any 4x12 person sprite
-        for (int i = 0; i < source.epersondat.Length; i++)
-        {
-            var p = source.epersondat[i];
-            if (p?.hito_opd_table is {} o && o.path == "person" && o.anime_kazu == 4 && o.pattern_kazu == 12 &&
-                !string.IsNullOrEmpty(o.id) && o.id.StartsWith("v", StringComparison.OrdinalIgnoreCase))
-                return p.fp_no;
-        }
-        for (int i = 0; i < source.epersondat.Length; i++)
-        {
-            var p = source.epersondat[i];
-            if (p?.hito_opd_table is {} o && o.path == "person" && o.anime_kazu == 4 && o.pattern_kazu == 12)
-                return p.fp_no;
-        }
-        for (int i = 0; i < source.epersondat.Length; i++)
-        {
-            var p = source.epersondat[i];
-            if (p?.hito_opd_table != null) return p.fp_no;
-        }
-        return 0;
-    }
-
-    static bool TileWalkable(MACHIDAT source, MAPEVDAT old, int x, int y, List<(int X, int Y)>? occupied = null)
-    {
-        if (x < 4 || y < 4 || x > 120 || y > 120) return false;
-        for (int i = 0; i < old.eventobj.Length; i++)
-        {
-            var o = old.eventobj[i];
-            if (o != null && Math.Abs(o.x - x) <= 2 && Math.Abs(o.y - y) <= 2) return false;
-        }
-        if (occupied != null)
-        {
-            for (int i = 0; i < occupied.Count; i++)
-                if (Math.Abs(occupied[i].X - x) <= 2 && Math.Abs(occupied[i].Y - y) <= 2) return false;
-        }
-        try
-        {
-            if (source.map == null || old.mapno < 0 || old.mapno >= source.map.Count) return false;
-            var mapData = source.map[old.mapno];
-            if (mapData?.index == null || mapData.srn_type == null || mapData.srn_type.Count == 0) return false;
-            var bg = new BGCON
-            {
-                map = mapData,
-                index = mapData.index,
-                srn = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<TSRN>(
-                    Enumerable.Range(0, mapData.srn_type.Count).Select(i => new TSRN
-                    {
-                        sw = mapData.srn_type[i].w,
-                        sh = mapData.srn_type[i].h
-                    }).ToArray())
-            };
-            int px = x * 8, py = y * 8;
-            int Collide(int cx, int cy) => Enumerable.Range(0, mapData.srn_kazu).Sum(i => bg.EventMapAtariCheckF1(0, i, cx, cy));
-            if (Collide(px, py) != 0 || Collide(px, py + 16) != 0 || Collide(px - 7, py + 16) != 0 || Collide(px + 7, py + 16) != 0)
-                return false;
-            if (mapData.tokusyu_atari != null)
-            {
-                for (int i = 0; i < mapData.tokusyu_atari.Count; i++)
-                {
-                    var area = mapData.tokusyu_atari[i];
-                    if (!(area.x > px + 7 || area.x + area.w < px - 7 || area.y > py + 22 || area.y + area.h < py))
-                        return false;
-                }
-            }
-            return true;
-        }
-        catch { return false; }
-    }
-
-    static bool HasOpenFloorAround(MACHIDAT source, MAPEVDAT old, int x, int y) =>
-        TileWalkable(source, old, x, y) &&
-        TileWalkable(source, old, x - 2, y) && TileWalkable(source, old, x + 2, y) &&
-        TileWalkable(source, old, x, y - 2) && TileWalkable(source, old, x, y + 2);
+    static ushort[] PickDungeonSprites(MACHIDAT source) => source.epersondat==null ? Array.Empty<ushort>() :
+        source.epersondat.Where(p=>p?.hito_opd_table is {} o && o.path=="person" && o.anime_kazu==4 && o.pattern_kazu==12)
+            .Select(p=>p.fp_no).Where(id=>id!=0).Distinct().Take(4).ToArray();
 
     static ((short X, short Y) Player, (short X, short Y)[] Nodes) FindWalkableDungeonSpots(MACHIDAT source, MAPEVDAT old, int prefX, int prefY)
     {
-        var anchor = (X: prefX, Y: prefY);
-        if (!HasOpenFloorAround(source, old, anchor.X, anchor.Y))
-        {
-            bool found = false;
-            for (int y = 14; y <= 96 && !found; y += 3)
-                for (int x = 14; x <= 96 && !found; x += 3)
-                    if (HasOpenFloorAround(source, old, x, y)) { anchor = (x, y); found = true; }
-            if (!found)
-            {
-                for (int y = 10; y <= 96 && !found; y += 3)
-                    for (int x = 10; x <= 96 && !found; x += 3)
-                        if (TileWalkable(source, old, x, y)) { anchor = (x, y); found = true; }
-            }
-        }
-        // Keep at least 5 tiles (40px) separation so actors never box Riou in or overlap
-        var used = new List<(int X, int Y)>(5) { anchor };
-        bool FarEnough(int cx, int cy) => used.All(u => Math.Abs(u.X - cx) >= 5 || Math.Abs(u.Y - cy) >= 5);
-
-        (int Dx, int Dy)[] ideal = { (-7, 0), (7, -4), (-7, -8), (0, -10) };
-        var nodes = new (short X, short Y)[4];
-        for (int n = 0; n < 4; n++)
-        {
-            int tx = anchor.X + ideal[n].Dx, ty = anchor.Y + ideal[n].Dy;
-            if (!TileWalkable(source, old, tx, ty) || !FarEnough(tx, ty))
-            {
-                bool placed = false;
-                for (int r = 6; r <= 40 && !placed; r += 2)
-                {
-                    for (int dy = -r; dy <= r && !placed; dy += 2)
-                        for (int dx = -r; dx <= r && !placed; dx += 2)
-                            if (FarEnough(anchor.X + dx, anchor.Y + dy) && TileWalkable(source, old, anchor.X + dx, anchor.Y + dy))
-                            {
-                                tx = anchor.X + dx; ty = anchor.Y + dy; placed = true;
-                            }
-                }
-            }
-            used.Add((tx, ty));
-            nodes[n] = ((short)tx, (short)ty);
-        }
-        return (((short)anchor.X, (short)anchor.Y), nodes);
+        // No native placement until the footprint and event/visibility exclusion
+        // mask are independently verified. A collision-free point is insufficient.
+        if (!NativeSceneReady) throw new InvalidOperationException(SceneUnavailable);
+        var map = source.map[old.mapno];
+        var sampler = new NativeCollisionSampler(map);
+        bool Permitted(int x,int y) => !old.eventobj.Any(o=>o!=null && Math.Abs(o.x-x)<=3 && Math.Abs(o.y-y)<=3);
+        var plan = ReachablePlacement.Find(map.maxw/8,map.maxh/8,new(prefX,prefY),4,sampler.Footprint,Permitted)
+            ?? throw new InvalidDataException("No complete reachable placement; no injection.");
+        return (((short)plan.Start.X,(short)plan.Start.Y),plan.Objects.Select(t=>((short)t.X,(short)t.Y)).ToArray());
     }
 
     internal static void BeforeInit(MACHICON m)
     {
-        warpGuard.MarkTransitionSettled();
-        if (!ExperimentalWarpEnabled || !CastleGuildRuntime.Config.Enabled || Application.isBatchMode || !CastleGuildRuntime.Compatible) return;
+        // A BeforeInit callback proves neither destination ownership nor controls.
+        if (!NativeSceneReady || !ExperimentalWarpEnabled || !CastleGuildRuntime.Config.Enabled || Application.isBatchMode || !CastleGuildRuntime.Compatible) return;
         if (Combat.State != null || WarRuntime.Active || Owner != null || m?.mdat is not {} source) return;
         string mapId = MachiLoader.GetMachiID(m.ano, m.vno);
         if (!string.Equals(mapId, DungeonMapId, StringComparison.OrdinalIgnoreCase)) return;
@@ -348,8 +255,8 @@ internal static class WalkableDungeonRuntime
         if (party == null) return;
 
         CirculatingPathsRuntime.EnterOrResume();
-        ushort sprite = PickDungeonSprite(source);
-        if (sprite == 0) return;
+        var sprites = PickDungeonSprites(source);
+        if (sprites.Length != 4) return; // No duplicate or guessed sprite fallback.
 
         var copy = UnityEngine.Object.Instantiate(source);
         copy.name = source.name;
@@ -385,13 +292,13 @@ internal static class WalkableDungeonRuntime
                     safeSpawnY = pSpot.Y;
                     int slot = old.eventobj.Length;
                     PortalIdx = slot;
-                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprite, ozok = 0, pri = 0, x = nSpots[0].X, y = nSpots[0].Y, w = 0, h = 0 };
+                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprites[0], ozok = 0, pri = 0, x = nSpots[0].X, y = nSpots[0].Y, w = 0, h = 0 };
                     PuzzleIdx = slot;
-                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprite, ozok = 0, pri = 0, x = nSpots[1].X, y = nSpots[1].Y, w = 0, h = 0 };
+                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprites[1], ozok = 0, pri = 0, x = nSpots[1].X, y = nSpots[1].Y, w = 0, h = 0 };
                     ShrineIdx = slot;
-                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprite, ozok = 0, pri = 0, x = nSpots[2].X, y = nSpots[2].Y, w = 0, h = 0 };
+                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprites[2], ozok = 0, pri = 0, x = nSpots[2].X, y = nSpots[2].Y, w = 0, h = 0 };
                     GuardianIdx = slot;
-                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprite, ozok = 0, pri = 0, x = nSpots[3].X, y = nSpots[3].Y, w = 0, h = 0 };
+                    objects[slot++] = new EVENT_OBJ { otyp = 1, disp = 1, spd = 4, wt = 255, ano = 0, ityp = 0, fpno = sprites[3], ozok = 0, pri = 0, x = nSpots[3].X, y = nSpots[3].Y, w = 0, h = 0 };
                 }
                 var scripts = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<EVENT_WK>(old.eventdat.Length);
                 for (int j = 0; j < old.eventdat.Length; j++)
@@ -409,7 +316,7 @@ internal static class WalkableDungeonRuntime
             Owner = m;
             Party = party.Pointer;
             m.mdat = Copy;
-            Plugin.Logger.LogInfo($"WalkableDungeonRuntime: populated real Sindar Ruins ({mapId}) for Floor {CirculatingPathsRuntime.CurrentFloor}/6 with 4 physical nodes (sprite={sprite}).");
+            Plugin.Logger.LogInfo($"WalkableDungeonRuntime: populated real Sindar Ruins ({mapId}) for Floor {CirculatingPathsRuntime.CurrentFloor}/6 with 4 physical nodes (distinct sprites={sprites.Length}).");
         }
         catch (Exception ex)
         {
@@ -443,6 +350,10 @@ internal static class WalkableDungeonRuntime
         ShrineActor = ShrineIdx >= 0 && ShrineIdx + 8 < e.ehuman.Count ? e.ehuman[ShrineIdx + 8] : null;
         GuardianActor = GuardianIdx >= 0 && GuardianIdx + 8 < e.ehuman.Count ? e.ehuman[GuardianIdx + 8] : null;
         RefreshActorVisibility();
+        // Still fenced if any actor, destination, interpreter or ownership is unknown.
+        warpGuard.TrySettle(MachiLoader.GetMachiID(m.ano,m.vno)==DungeonMapId,
+            Owner?.Pointer==m.Pointer && Field?.Pointer==e.Pointer && m.mdat?.Pointer==Copy?.Pointer,
+            Idle && !snappedAfterWarp && PortalActor!=null && PuzzleActor!=null && ShrineActor!=null && GuardianActor!=null);
     }
 
     internal static void RefreshActorVisibility()

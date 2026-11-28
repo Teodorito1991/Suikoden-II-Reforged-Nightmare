@@ -420,15 +420,30 @@ internal static class ArmyProgressionRules
 
     internal readonly record struct LedgerDiskLoadResult(ArmyLedgerIndex Index, LedgerParseStatus Status, bool RecoveredFromBackup, bool WriteBlocked, string Note);
 
-    static void TryRepairPrimaryFromBackup(string ledgerPath, string validBackupRaw)
+    internal readonly record struct LedgerRepairResult(bool Succeeded, string? Error);
+
+    internal static LedgerRepairResult TryRepairPrimaryFromBackup(string ledgerPath, string validBackupRaw)
     {
+        string tmp = ledgerPath + ".repair." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            string tmp = ledgerPath + ".repair.tmp";
+            if (!TryParseIndex(validBackupRaw, out _, out var status) || status != LedgerParseStatus.Ok)
+                return new(false, "Backup payload failed validation.");
             File.WriteAllText(tmp, validBackupRaw, Encoding.UTF8);
             File.Move(tmp, ledgerPath, overwrite: true);
+            return new(true, null);
         }
-        catch { }
+        catch (Exception error) { return new(false, error.GetType().Name); }
+        finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
+    }
+
+    static LedgerDiskLoadResult RecoverBackup(string path, string raw, ArmyLedgerIndex recovered, string reason)
+    {
+        var repair = TryRepairPrimaryFromBackup(path, raw);
+        return new(recovered, LedgerParseStatus.Ok, true, !repair.Succeeded,
+            repair.Succeeded
+                ? $"Recovered {recovered.Snapshots.Count} snapshot(s) {reason}; primary repaired."
+                : $"Recovered {recovered.Snapshots.Count} snapshot(s) in memory {reason}; primary repair failed ({repair.Error}); ledger writes blocked. Valid backup preserved.");
     }
 
     internal static LedgerDiskLoadResult LoadIndexFromDisk(string ledgerPath)
@@ -443,8 +458,7 @@ internal static class ArmyProgressionRules
                     string bakRaw = File.ReadAllText(backupPath, Encoding.UTF8);
                     if (TryParseIndex(bakRaw, out var bakParsed, out var bakStatus) && bakStatus == LedgerParseStatus.Ok)
                     {
-                        TryRepairPrimaryFromBackup(ledgerPath, bakRaw);
-                        return new(bakParsed, LedgerParseStatus.Ok, true, false, $"Recovered {bakParsed.Snapshots.Count} snapshot(s) from backup after missing primary.");
+                        return RecoverBackup(ledgerPath, bakRaw, bakParsed, $"after missing primary");
                     }
                     return new(new ArmyLedgerIndex(), bakStatus, false, true, $"Primary ledger missing and backup is {bakStatus}; writes blocked to prevent overwriting progression.");
                 }
@@ -476,8 +490,7 @@ internal static class ArmyProgressionRules
                     string bakRaw = File.ReadAllText(backupPath, Encoding.UTF8);
                     if (TryParseIndex(bakRaw, out var bakParsed, out var bakStatus) && bakStatus == LedgerParseStatus.Ok)
                     {
-                        TryRepairPrimaryFromBackup(ledgerPath, bakRaw);
-                        return new(bakParsed, LedgerParseStatus.Ok, true, false, $"Recovered {bakParsed.Snapshots.Count} snapshot(s) from backup after {status} primary.");
+                        return RecoverBackup(ledgerPath, bakRaw, bakParsed, $"after {status} primary");
                     }
                 }
                 catch { }
@@ -493,8 +506,7 @@ internal static class ArmyProgressionRules
                     string bakRaw = File.ReadAllText(backupPath, Encoding.UTF8);
                     if (TryParseIndex(bakRaw, out var bakParsed, out var bakStatus) && bakStatus == LedgerParseStatus.Ok)
                     {
-                        TryRepairPrimaryFromBackup(ledgerPath, bakRaw);
-                        return new(bakParsed, LedgerParseStatus.Ok, true, false, $"Recovered {bakParsed.Snapshots.Count} snapshot(s) from backup after read error.");
+                        return RecoverBackup(ledgerPath, bakRaw, bakParsed, $"after read error");
                     }
                 }
                 catch { }

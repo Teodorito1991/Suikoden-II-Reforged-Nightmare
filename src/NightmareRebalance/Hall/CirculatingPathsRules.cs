@@ -183,11 +183,14 @@ internal static class CirculatingPathsRules
 internal readonly record struct WarpCoordinateSnapshot(
     int GameArea, int GameTown, int GameMap,
     int MachiArea, int MachiTown, int MachiMap, int MachiCtyp,
-    bool DungeonModeActive, int ReturnAno, int ReturnVno, int ReturnMno);
+    bool DungeonModeActive, int ReturnAno, int ReturnVno, int ReturnMno,
+    int PreviousArea = 0, int PreviousTown = 0, int OutStep = 0,
+    int PlayerX = 0, int PlayerY = 0, bool SnapPending = false);
 
 internal sealed class WarpTransitionGuard
 {
     internal bool TransitionPending { get; private set; }
+    internal bool Faulted { get; private set; }
 
     internal bool TryExecute(
         WarpCoordinateSnapshot before,
@@ -202,21 +205,41 @@ internal sealed class WarpTransitionGuard
             return false;
         }
         TransitionPending = true;
+        bool nativeStarted = false;
         try
         {
             applyTargetCoordinates();
+            nativeStarted = true;
             invokeNativeTransition();
             failure = null;
             return true;
         }
         catch (Exception ex)
         {
-            TransitionPending = false;
-            try { restoreCoordinates(before); } catch { }
-            failure = ex;
+            try
+            {
+                restoreCoordinates(before);
+                // Coordinate rollback cannot undo native scene/resource teardown.
+                TransitionPending = nativeStarted;
+                Faulted = nativeStarted;
+                failure = nativeStarted ? new InvalidOperationException("Native transition interrupted; reload a campaign before saving.",ex) : ex;
+            }
+            catch (Exception rollback)
+            {
+                // An incomplete rollback is still unsafe to save. Only an actual
+                // campaign load may clear this fault; a timeout is not settlement.
+                Faulted = true;
+                failure = new AggregateException("Warp and rollback failed; reload a campaign.", ex, rollback);
+            }
             return false;
         }
     }
 
-    internal void MarkTransitionSettled() => TransitionPending = false;
+    internal bool TrySettle(bool matchingDestination, bool initializedOwner, bool usableField)
+    {
+        if (!TransitionPending || Faulted || !matchingDestination || !initializedOwner || !usableField) return false;
+        TransitionPending = false;
+        return true;
+    }
+    internal void ResetAfterCampaignLoad() { TransitionPending = false; Faulted = false; }
 }

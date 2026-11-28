@@ -7,14 +7,14 @@ using HarmonyLib;
 
 namespace NightmareRebalance;
 
-[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.0.0")]
+[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.0.1")]
 [BepInDependency("d3xMachina.suikoden_fix", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("faospark.pkcore", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("nightmare.suikoden2.rebalance", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("s2_character_mod", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string BuildLabel = "9.0.0-phoenix.5";
+    internal const string BuildLabel = "9.0.1-resurrection.1";
     public const string Id = "nightmare.suikoden2.reforged";
     internal static Settings Options = null!;
     internal static ManualLogSource Logger = null!;
@@ -54,6 +54,7 @@ public sealed class Plugin : BasePlugin
             LegendaryBossRuntime.Initialize();
             NativeWarWitness.Initialize();
             ArmyProgressionRuntime.Initialize();
+            if(NativeMapInspectionProbe.Requested)AddComponent<NativeMapInspectionProbe>();
             if(NativeFieldObserver.Requested)AddComponent<NativeFieldObserver>();
             if(HuntGuildRuntime.RenderSmoke||(HuntGuildRuntime.Config.EnableSelector&&Options.EnableDeveloperTools.Value)||CastleGuildRuntime.Config.Enabled)AddComponent<HuntGuildOverlay>();
             if(HuntRuntime.Config.EnableExperimentalHunt||HuntGuildRuntime.Config.EnableSelector) AddComponent<HuntAccessControl>();

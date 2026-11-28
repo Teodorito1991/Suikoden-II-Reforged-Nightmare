@@ -2,7 +2,7 @@
 
 An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD Remaster** (BepInEx 6 IL2CPP x64), built strictly on the original RPG and tactical war engines, artwork, animations, maps, and interfaces. **Normal** is the intended difficulty foundation.
 
-> **Status:** Experimental. All native save files (`gsd2/DataXX`) stay 100% vanilla; all Reforged progression (Commanders, Commendations, Castle Upgrades, Bestiary, Honors, and Bounties) is stored in a content-addressed sidecar ledger (`army-ledger.json`). No GitHub Release or installable beta has been published.
+> **Status:** Experimental. The original native save format is retained; all Reforged progression (Commanders, Commendations, Castle Upgrades, Bestiary, Honors, and Bounties) is stored in a content-addressed sidecar ledger (`army-ledger.json`). No GitHub Release or installable beta has been published.
 
 ---
 
@@ -10,23 +10,27 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.0.0-phoenix.2` | Compiled (`0 warnings/errors`) + managed/profile/audit verification passing; battle HUD docked bottom-right & boss names resolved | [V9 Stabilization Report](docs/V9-DEEP-STABILIZATION-REPORT.md) · [Changelog](CHANGELOG.md) |
-| **Installed Owner Playtest Fallback** | `1.55.0-story-bosses.1` (`C5BE…7055E`) | Launcher/plugin startup verified on Steam; Full Content + playtest opt-ins; 14 saves untouched | [v1.55 Installation Status](docs/INSTALLATION-STATUS-V155.md) |
+| **Latest Source (Development)** | `9.0.1-resurrection.1` | Deterministic repair candidate; managed/profile checks pass; final native/rendered acceptance blocked | [Repair report](docs/OPERATION-RESURRECTION-REPORT.md) · [Issue register](docs/OPERATION-RESURRECTION-ISSUES.md) |
+| **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; last startup log Phoenix.4 | Not replaced by the repair candidate; personal configuration and save files unchanged | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
 
-## Honest Feature-Status Matrix (`9.0.0-phoenix.1`)
+## Feature status — repair candidate
 
 | Subsystem | Default | Verification Level | Known Limits / Notes |
 |---|---|---|---|
 | **Core RPG Rebalance, Star Bonds, Hunts, Original Hall (22), Luca Gauntlet, Story Wars, Native Army Training** | Preserved (`config.example.cfg`) | Managed + profile + historical native/gameplay checkpoints (`v1.53`–`v1.55`) | Retains strict `vk07` Hall invariants and untouched native saves |
-| **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Managed regression tests (14-slot retention, missing-primary `.bak` recovery, backup-clobber protection, fail-closed corrupt write-block, frozen async save snapshots) | Live async `SystemSave.Save` callback ordering awaits copied-runtime playtest |
+| **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Managed regression tests (14-slot retention, missing-primary `.bak` recovery, backup-clobber protection, fail-closed corrupt write-block, frozen async save snapshots) | Failed primary repair now blocks writes; live native save/reload remains unverified |
 | **Owned Optional Encounters (Tower of Dunan, 4 Secret Superbosses, Sindar Spire Guardians)** | Opt-in via Castle Hub / Hall | Managed `OptionalEncounterLease` regression tests (exact-once payout, unrelated-battle isolation, abort teardown) | Live in-game boss completion & Tower post-victory heal await copied-runtime playtest |
-| **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed pure-calc vs native reaction commit tests (`Reforged2Runtime`, `NightmareReworkRuntime`, Superboss & Spire Guardians, `EnemyChargeTracker`, `2.25×/2.75×` damage cap) | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
-| **Sindar Spire Gauntlet (6 Logical Stages, 8 Red Orbs, Puzzles, Shrines)** | Accessible from `vk07` Hooded Stranger | Managed rules & dialogue tests | **Mod-authored 6-stage logical gauntlet inspired by Sajah cut-dungeon lore** — NOT recovered original cut maps or 6 distinct native floors |
-| **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Build-verified with `BGCON.EventMapAtariCheckF1` + `tokusyu_atari` trigger-clearance & generic `v*` 4×12 sprite filter | Explicitly gated experimental; live room-by-room visual check pending |
-| **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | Build + `WarpTransitionGuard` rollback/save-fencing tests | Explicitly gated experimental; reuses native `vc12` with logical floor state; live warp/return acceptance pending |
+| **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed rules/buffer coverage and static native call review; action ownership repaired | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
+| **Sindar Spire Gauntlet (6 Logical Stages, 8 Red Orbs, Puzzles, Shrines)** | Accessible through main Guild → Sindar & Secret Trials | Managed rules & dialogue tests | **Mod-authored 6-stage logical gauntlet inspired by Sajah cut-dungeon lore** — NOT recovered original cut maps or 6 distinct native floors |
+| **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
+| **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | Partial native asset survey + managed rollback/fence/planner checks | Portal and on-foot injection unavailable pending footprint, sprites, triggers and return validation |
+
+The repair DLL SHA256 is `6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46`. It has no current-hash rendered or
+player-earned acceptance. See the repair report before considering installation.
+No installable artifact or release is published.
 
 ---
 

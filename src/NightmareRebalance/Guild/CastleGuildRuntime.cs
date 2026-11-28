@@ -246,7 +246,7 @@ internal static class CastleGuildRuntime
   Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
   if(ActiveNpc is CastleNpcRole.TowerKeeper or CastleNpcRole.FieldScout or CastleNpcRole.WarChronicler or CastleNpcRole.SuperbossSeer)
   {
-   CastleDialogueScripts.WalkableDungeonEnabled = WalkableDungeonRuntime.ExperimentalWarpEnabled;
+   CastleDialogueScripts.WalkableDungeonEnabled = WalkableDungeonRuntime.ExperimentalWarpEnabled && WalkableDungeonRuntime.NativeSceneReady;
    Dialogue.Open(CastleDialogueScripts.Build(ActiveNpc,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));
    HuntGuildRuntime.Visible=false;
    Opens++;
@@ -319,6 +319,7 @@ internal static class CastleGuildRuntime
    GuildChoice.CycleTalent => CyclePartyTalent(Menu.Focus),
    GuildChoice.CycleBranch => CycleCommanderBranch(Menu.Focus),
    GuildChoice.ExportChronicle => ExportCampaignChronicle(),
+   GuildChoice.OpenSecrets => OpenMainSecrets(),
    GuildChoice.TowerAction => HandleTowerAction(Menu.Focus),
    GuildChoice.BuyQuartermaster => BuyQuartermasterItem(Menu.Focus),
    GuildChoice.Report => ReportContract(),
@@ -328,6 +329,14 @@ internal static class CastleGuildRuntime
   };
   if(leave)Close(true);
   e.EventPlayerDisp(false);return false;
+ }
+ // Main-hub access is independent of expanded/decorative room NPC settings.
+ static bool OpenMainSecrets()
+ {
+  CastleDialogueScripts.WalkableDungeonEnabled=WalkableDungeonRuntime.ExperimentalWarpEnabled && WalkableDungeonRuntime.NativeSceneReady;
+  Dialogue.Open(CastleDialogueScripts.Build(CastleNpcRole.SuperbossSeer,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));
+  HuntGuildRuntime.Visible=false;
+  return false;
  }
  static bool SetSpoilerPreference(){if(HallSpoilerMode.Set(!Plugin.Options.UnlockAllBosses.Value))Menu.Back();return false;}
  static bool CycleCommanderDoctrine(int index)
@@ -439,7 +448,7 @@ internal static class CastleGuildRuntime
    else if(act=="open-tower"){Dialogue.Close();Menu.OpenDirect(GuildPage.TowerOfDunan,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
    else if(act=="open-talents"){Dialogue.Close();Menu.OpenDirect(GuildPage.PartyTalents,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
    else if(act=="open-warsquads"){Dialogue.Close();Menu.OpenDirect(GuildPage.WarSquads,HuntRuntime.BrowseOrder.Length);HuntGuildRuntime.Visible=true;HuntGuildRuntime.LastRenderFrame=-1;}
-   else if(act=="back-superboss"){CastleDialogueScripts.WalkableDungeonEnabled=WalkableDungeonRuntime.ExperimentalWarpEnabled;Dialogue.Open(CastleDialogueScripts.Build(CastleNpcRole.SuperbossSeer,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));}
+   else if(act=="back-superboss"){CastleDialogueScripts.WalkableDungeonEnabled=WalkableDungeonRuntime.ExperimentalWarpEnabled && WalkableDungeonRuntime.NativeSceneReady;Dialogue.Open(CastleDialogueScripts.Build(CastleNpcRole.SuperbossSeer,ArmyProgressionRuntime.Current,TowerOfDunanRuntime.PendingRelicDraft,TowerOfDunanRuntime.FloorsCleared));}
    else if(act.StartsWith("confirm-superboss:")){Dialogue.Open(CastleDialogueScripts.SuperbossConfirmScript(act["confirm-superboss:".Length..],ArmyProgressionRuntime.Current));}
    else if(act.StartsWith("launch-superboss:")){string sid=act["launch-superboss:".Length..];SuperbossRuntime.Launch(sid,out string msg);Dialogue.Close();TrainingFeedback(msg);}
    else if(act=="warp-sajah"){WalkableDungeonRuntime.WarpIntoSindarDungeon(out string msg);Dialogue.Close();TrainingFeedback(msg);}

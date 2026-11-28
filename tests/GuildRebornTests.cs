@@ -71,8 +71,8 @@ internal static class GuildRebornTests
         Down();
         check(Confirm()==GuildChoice.None && menu.Page==GuildPage.Echoes,"Hall provides information only");
         check(Confirm()==GuildChoice.None && menu.Page==GuildPage.Services && menu.Focus==4,"Hall has no launch action");
-        Down();
-        check(Confirm()==GuildChoice.Leave,"Leave follows Hall of Echoes");
+        for(int i=4;i<GuildMenuNavigation.Services.Length;i++) Down();
+        check(Confirm()==GuildChoice.Leave,"Leave follows all available services");
         menu.Open(false,10);
         for (int row = 0; row < 4; row++) Down();
         check(Confirm()==GuildChoice.None && menu.Page==GuildPage.Echoes &&

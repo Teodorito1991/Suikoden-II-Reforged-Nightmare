@@ -5,7 +5,7 @@ namespace NightmareRebalance;
 
 // Spreads the 6 specialist Castle NPCs naturally across different Castle HQ rooms (vk01..vk08)
 // instead of crowding them all into vk07. Strictly uses verified generic standing v* person
-// sprites (anime_kazu == 4 && pattern_kazu == 12) so main-hero/cutscene poses never appear.
+// sprite metadata only. Appearance and per-variant access are NOT yet verified.
 internal static class CastleRoomNpcRuntime
 {
     static readonly Dictionary<string, CastleNpcRole> RoomRoles = new(StringComparer.OrdinalIgnoreCase)
@@ -70,73 +70,22 @@ internal static class CastleRoomNpcRuntime
         return 0;
     }
 
-    static bool TileWalkable(MACHIDAT source, MAPEVDAT old, int x, int y)
+    static (short X, short Y)? PickSafeFloorSpot(MACHIDAT source, MAPEVDAT old, int playerX, int playerY)
     {
-        if (x < 4 || y < 4 || x > 120 || y > 120) return false;
-        for (int i = 0; i < old.eventobj.Length; i++)
-        {
-            var o = old.eventobj[i];
-            if (o != null && Math.Abs(o.x - x) <= 2 && Math.Abs(o.y - y) <= 2) return false;
-        }
-        // Verify actual native MAP collision grid before admitting any tile.
-        try
-        {
-            if (source.map == null || old.mapno < 0 || old.mapno >= source.map.Count) return false;
-            var mapData = source.map[old.mapno];
-            if (mapData?.index == null || mapData.srn_type == null || mapData.srn_type.Count == 0) return false;
-            var bg = new BGCON
-            {
-                map = mapData,
-                index = mapData.index,
-                srn = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<TSRN>(
-                    Enumerable.Range(0, mapData.srn_type.Count).Select(i => new TSRN
-                    {
-                        sw = mapData.srn_type[i].w,
-                        sh = mapData.srn_type[i].h
-                    }).ToArray())
-            };
-            int px = x * 8, py = y * 8;
-            int Collide(int cx, int cy) => Enumerable.Range(0, mapData.srn_kazu).Sum(i => bg.EventMapAtariCheckF1(0, i, cx, cy));
-            if (Collide(px, py) != 0 || Collide(px, py + 16) != 0 || Collide(px - 7, py + 16) != 0 || Collide(px + 7, py + 16) != 0)
-                return false;
-            if (mapData.tokusyu_atari != null)
-            {
-                for (int i = 0; i < mapData.tokusyu_atari.Count; i++)
-                {
-                    var area = mapData.tokusyu_atari[i];
-                    if (!(area.x > px + 7 || area.x + area.w < px - 7 || area.y > py + 22 || area.y + area.h < py))
-                        return false;
-                }
-            }
-            return true;
-        }
-        catch { return false; }
+        if (!ScenePlacementReady || source.map==null || old.mapno<0 || old.mapno>=source.map.Count) return null;
+        var map=source.map[old.mapno];
+        var sampler=new NativeCollisionSampler(map);
+        bool Permitted(int x,int y) => !old.eventobj.Any(o=>o!=null && Math.Abs(o.x-x)<=3 && Math.Abs(o.y-y)<=3);
+        var plan=ReachablePlacement.Find(map.maxw/8,map.maxh/8,new(playerX/8,playerY/8),1,sampler.Footprint,Permitted);
+        return plan==null?null:((short)plan.Objects[0].X,(short)plan.Objects[0].Y);
     }
 
-    static (short X, short Y)? PickSafeFloorSpot(MACHIDAT source, MAPEVDAT old)
-    {
-        var anchors = new List<(int X, int Y)>();
-        for (int i = 0; i < old.eventobj.Length; i++)
-        {
-            var o = old.eventobj[i];
-            if (o != null && o.otyp == 1 && o.disp == 1 && o.x > 4 && o.y > 4)
-                anchors.Add((o.x, o.y));
-        }
-        (int Dx, int Dy)[] offsets = { (3, 0), (-3, 0), (0, 3), (0, -3), (4, 0), (-4, 0), (3, 2), (-3, 2) };
-        foreach (var (ax, ay) in anchors)
-        {
-            foreach (var (dx, dy) in offsets)
-            {
-                int cx = ax + dx, cy = ay + dy;
-                if (TileWalkable(source, old, cx, cy))
-                    return ((short)cx, (short)cy);
-            }
-        }
-        return null;
-    }
-
+    // Loaded room metadata is not proof of connected player access, sprite
+    // appearance or story-variant safety. Main Guild services remain available.
+    internal static bool ScenePlacementReady => false;
     internal static void BeforeInit(MACHICON m)
     {
+        if (!ScenePlacementReady) return;
         if (!CastleGuildRuntime.Config.Enabled || Plugin.Options?.EnableExperimentalCastleRoomNpcs.Value != true) return;
         if (Application.isBatchMode || !CastleGuildRuntime.Compatible || Combat.State != null || WarRuntime.Active) return;
         if (Owner != null || m?.mdat is not {} source) return;
@@ -152,7 +101,7 @@ internal static class CastleRoomNpcRuntime
         }
         var oldRoom = source.eventdata.mapeventdat[m.mno];
         if (oldRoom?.eventobj == null || oldRoom.eventdat == null) return;
-        var spot = PickSafeFloorSpot(source, oldRoom);
+        var spot = PickSafeFloorSpot(source, oldRoom, m.px, m.py);
         if (spot is not {} pos) return;
 
         var party = Framework.Singleton<GAME_WORK>.instance?.party_data;

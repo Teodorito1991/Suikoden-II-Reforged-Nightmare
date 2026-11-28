@@ -161,50 +161,48 @@ internal static class EnemyCounterDamagePatch
  [HarmonyFinalizer]static Exception? Finalizer(Exception? __exception)=>EnemyDamagePatch.Finalizer(__exception);
 }
 
-// Verified native reaction commit hooks: fire only when a hit actually commits damage to a target's
-// reaction buffer (distinct from speculative/repeated damage calculation and cancelled/missed hits).
+// These methods construct reaction data before animation playback. Do not
+// describe them as rendered landed-hit callbacks. Use the native resolved return
+// rather than the requested damage, and preserve the magic wrapper's type.
 [HarmonyPatch(typeof(PM_DATA), nameof(PM_DATA.DamageSetReActionData))]
 internal static class NativePhysicalReactionCommitPatch
 {
-    [HarmonyPrefix] static void Prefix(out bool __state) => __state = NightmareReworkRuntime.TryEnterReactionCommit();
-    [HarmonyPostfix] static void Postfix(PM_DATA __instance, int mokuhyo, int damage, bool __state)
+    [HarmonyPostfix] static void Postfix(PM_DATA __instance, ACTION_DATA action_data, int mokuhyo, int __result)
     {
-        if (!__state || damage <= 0 || Combat.State is not { Ready: true }) return;
+        if (__result <= 0 || action_data == null) return;
         var w = Framework.Singleton<BATTLE_WORK>.instance;
-        if (w?.pm_data == null || mokuhyo < 0 || mokuhyo >= w.pm_data.Length) return;
+        if (!Combat.Matches(w) || w?.pm_data == null || mokuhyo < 0 || mokuhyo >= w.pm_data.Length ||
+            !w.pm_data.Any(p=>p?.Pointer==__instance.Pointer)) return;
+        bool magic=NativeMagicReactionCommitPatch.Matches(__instance,action_data,mokuhyo);
+        var target=w.pm_data[mokuhyo];
         if (__instance.IsPlayer && __instance.TryCast<BattlePlayerCharacter>() is {} player)
         {
-            var target = w.pm_data[mokuhyo];
-            Reforged2Runtime.CommitPlayerHit(w, player, target, damage, isMagic: false);
-            NightmareReworkRuntime.CommitPlayerHit(w, player, target, damage, isMagic: false);
-            SuperbossRuntime.CommitSuperbossPlayerHit(w, player, target, damage, isMagic: false);
-            CirculatingPathsRuntime.CommitGuardianPlayerHit(player, target, damage, isMagic: false);
+            // Unknown command/action ownership retains the native reaction.
+            if(!NativeActionEffects.TryKey(w,player,target,magic,out var key) || key.Action!=action_data.Pointer)return;
+            Reforged2Runtime.CommitPlayerHit(w, player, target, __result, magic);
+            NightmareReworkRuntime.CommitPlayerHit(w, player, target, __result, magic);
+            SuperbossRuntime.CommitSuperbossPlayerHit(w, player, target, __result, magic);
+            CirculatingPathsRuntime.CommitGuardianPlayerHit(player, target, __result, magic);
         }
         else if (!__instance.IsPlayer)
-            NightmareReworkRuntime.CommitEnemyHit(w, __instance, mokuhyo, damage);
+            NightmareReworkRuntime.CommitEnemyHit(w, __instance, mokuhyo, __result);
     }
-    [HarmonyFinalizer] static Exception? Finalizer(Exception? __exception) { NightmareReworkRuntime.ExitReactionCommit(); return __exception; }
 }
 
 [HarmonyPatch(typeof(PM_DATA), nameof(PM_DATA.SetMagicDamageChara))]
 internal static class NativeMagicReactionCommitPatch
 {
-    [HarmonyPrefix] static void Prefix(out bool __state) => __state = NightmareReworkRuntime.TryEnterReactionCommit();
-    [HarmonyPostfix] static void Postfix(PM_DATA __instance, int mokuhyo, int damage, bool __state)
+    internal sealed record Scope(PM_DATA Actor,ACTION_DATA Action,int Target);
+    [ThreadStatic] static Scope? current;
+    internal static bool Matches(PM_DATA actor,ACTION_DATA action,int target) =>
+        current is {} s && s.Actor.Pointer==actor.Pointer && s.Action.Pointer==action.Pointer && s.Target==target;
+    [HarmonyPrefix] static void Prefix(PM_DATA __instance,ACTION_DATA action_data,int mokuhyo,out Scope? __state)
     {
-        if (!__state || damage <= 0 || Combat.State is not { Ready: true }) return;
-        var w = Framework.Singleton<BATTLE_WORK>.instance;
-        if (w?.pm_data == null || mokuhyo < 0 || mokuhyo >= w.pm_data.Length) return;
-        if (__instance.IsPlayer && __instance.TryCast<BattlePlayerCharacter>() is {} player)
-        {
-            var target = w.pm_data[mokuhyo];
-            Reforged2Runtime.CommitPlayerHit(w, player, target, damage, isMagic: true);
-            NightmareReworkRuntime.CommitPlayerHit(w, player, target, damage, isMagic: true);
-            SuperbossRuntime.CommitSuperbossPlayerHit(w, player, target, damage, isMagic: true);
-            CirculatingPathsRuntime.CommitGuardianPlayerHit(player, target, damage, isMagic: true);
-        }
-        else if (!__instance.IsPlayer)
-            NightmareReworkRuntime.CommitEnemyHit(w, __instance, mokuhyo, damage);
+        __state=current;
+        current=action_data==null?null:new(__instance,action_data,mokuhyo);
     }
-    [HarmonyFinalizer] static Exception? Finalizer(Exception? __exception) { NightmareReworkRuntime.ExitReactionCommit(); return __exception; }
+    // The inner original DamageSetReActionData supplies the resolved amount.
+    // No second outer payout, healing, shield-break or effect commit.
+    [HarmonyFinalizer] static Exception? Finalizer(Scope? __state,Exception? __exception)
+    {current=__state;return __exception;}
 }

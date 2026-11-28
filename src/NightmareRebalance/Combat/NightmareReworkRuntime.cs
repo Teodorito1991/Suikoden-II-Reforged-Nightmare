@@ -18,9 +18,8 @@ internal sealed class EnemyTacticalState
 internal static class NightmareReworkRuntime
 {
     static readonly Dictionary<IntPtr, EnemyTacticalState> states = new();
-    static readonly Dictionary<(IntPtr Actor, IntPtr Target), bool> pendingComboFlags = new();
+    static readonly PendingActionEffects<bool> pendingComboFlags = new();
     static readonly System.Random rng = new();
-    static int reactionCommitDepth;
     internal static PackTrait ActivePackTrait { get; private set; }
     internal static ZoneHazard ActiveZoneHazard { get; private set; }
     internal static int PartyAvgLevel { get; private set; }
@@ -29,14 +28,11 @@ internal static class NightmareReworkRuntime
     internal static bool Enabled => Plugin.Options?.EnableTrueNightmareRework.Value == true;
     internal static bool AntiOverlevelEnabled => Plugin.Options?.EnableAntiOverlevelScaling.Value == true;
 
-    internal static bool TryEnterReactionCommit() => ++reactionCommitDepth == 1;
-    internal static void ExitReactionCommit() { if (reactionCommitDepth > 0) reactionCommitDepth--; }
 
     internal static void ClearBattle()
     {
         states.Clear();
         pendingComboFlags.Clear();
-        reactionCommitDepth = 0;
         ActivePackTrait = PackTrait.None;
         ActiveZoneHazard = ZoneHazard.Calm;
         PartyAvgLevel = 0;
@@ -167,7 +163,7 @@ internal static class NightmareReworkRuntime
 
             if (enemy != null)
             {
-                pendingComboFlags[(actor.Pointer, enemy.Pointer)] = comboProcced;
+                if(NativeActionEffects.TryKey(w,actor,enemy,isMagic,out var effectKey))pendingComboFlags[effectKey] = comboProcced;
                 if (StateFor(enemy) is {} st)
                     result = st.Reaction.CalculatePlayerDamage(result, w.battle_kaisuu);
             }
@@ -180,13 +176,18 @@ internal static class NightmareReworkRuntime
     }
 
     // Committed native reaction hit (PM_DATA.DamageSetReActionData / SetMagicDamageChara).
-    // Fires once per actual landed hit — preserves multihits, counters, AoE, and two distinct same-turn attacks,
-    // while repeated calculations or cancelled/missed hits never mutate state.
+    // Native reaction construction is distinct from rendered damage playback.
+    // Pending flags are confined to the synchronous original action invocation.
+    internal static void DiscardActionEffects(IntPtr work,IntPtr action,IntPtr actor)
+    {
+        pendingComboFlags.Discard(work,action,actor);
+    }
+
     internal static void CommitPlayerHit(BATTLE_WORK? w, BattlePlayerCharacter actor, PM_DATA? enemy, int committedDamage, bool isMagic)
     {
         if (!Enabled || w == null || enemy == null || committedDamage <= 0) return;
         int turn = w.battle_kaisuu;
-        bool comboProcced = pendingComboFlags.Remove((actor.Pointer, enemy.Pointer), out bool c) && c;
+        bool comboProcced = NativeActionEffects.TryKey(w,actor,enemy,isMagic,out var effectKey) && pendingComboFlags.Remove(effectKey, out bool c) && c;
 
         if (StateFor(enemy) is {} st)
         {

@@ -1,5 +1,19 @@
 # Development history
 
+## 9.0.1-resurrection.1 — repair candidate (28 November 2026)
+
+- Observable ledger recovery: failed primary repair preserves the valid backup and blocks writes.
+- Native-action-scoped pending combat effects; magic uses original allocated action identity and inner resolved reaction amount. Cancellation/nesting/foreign contexts cannot reuse pending effects.
+- Remove double-subtracted HP in optional-boss phases and player Surge/Riposte thresholds.
+- Complete additional warp fields, guarded settlement and fault retention. Bounded all-or-nothing connected placement replaces guessed candidates.
+- Main Guild routes Codex, Quartermaster and logical Sindar services independently of room NPC distribution.
+- Native dungeon and room admission unavailable pending real footprint/sprite/event/return evidence. Existing logical services retained.
+- Explicit A/B/C/D test profiles and deterministic, debug-path-free Release build.
+- Managed/profile checks pass; partial earlier native map observations only. Final native/graphical/gameplay/persistence checks remain blocked by a stalled copied startup process. No Steam installation change.
+- SHA256: `6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46`.
+- [Detailed evidence and known limits](docs/OPERATION-RESURRECTION-REPORT.md). Historical Phoenix reports are retained, not promoted to current-build acceptance.
+
+
 ## 9.0.0-phoenix.3 — Walkable Sindar Ruins (`vc12`) Collision-Verified Placement, Spawn Snap & On-Foot Entry
 
 - **Walkable Tile Verification & Spawn Snap (`WalkableDungeonRuntime.cs`):** Replaced blind `bx ± 3` offsets with native `BGCON.EventMapAtariCheckF1` + `tokusyu_atari` collision-verified floor scanning for all 4 physical Sindar Ruins nodes (Entrance/Ascend Portal, Sindar Puzzle, Secret Shrine, Stairwell Guardian), plus automatic player spawn snapping in `AfterInit` so warping from `vk07` never places the player in a wall.

@@ -22,3 +22,6 @@ jobs:
         run: ./tools/test-full-content.ps1
       - name: Audit publication source tree
         run: python tools/audit-publication.py
+      - name: Verify repair configuration profiles
+        shell: pwsh
+        run: ./tools/test-resurrection-profiles.ps1

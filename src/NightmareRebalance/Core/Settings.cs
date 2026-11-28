@@ -77,9 +77,9 @@ internal sealed class Settings
         EnableAntiOverlevelScaling=config.Bind("Combat Reforged",nameof(EnableAntiOverlevelScaling),false,
             "Optional dynamic anti-overleveling scaling: scales underleveled enemies up when average party level exceeds enemy level by 5+. Independent from EnableTrueNightmareRework.");
         EnableExperimentalCastleRoomNpcs=config.Bind("Castle Guild",nameof(EnableExperimentalCastleRoomNpcs),false,
-            "Experimental: stations specialist NPCs across additional Castle HQ rooms (vk01-vk08) using verified walkable collision checks. Keep false for audited vk07-only Castle Guild.");
+            "Reserved experimental room-NPC opt-in. Scene admission is currently unavailable pending connected-access and rendered sprite validation. Main Guild specialist services remain accessible.");
         EnableExperimentalSindarDungeonWarp=config.Bind("Castle Guild",nameof(EnableExperimentalSindarDungeonWarp),false,
-            "Experimental: enables warping from the Hooded Stranger into native Sindar Ruins (vc12) for the logical 6-stage Sindar Spire gauntlet. Keep false to use the safe vk07 interface.");
+            "Reserved experimental Sindar warp opt-in. Native entry is currently unavailable pending map, sprite, event and return validation. Use the logical Sindar Spire service at the main Guild.");
         EnableGuildMenuAudio=config.Bind("Castle Guild",nameof(EnableGuildMenuAudio),false,
             "Enables native OldSrcBase.SD_call audio chimes for Castle Guild menu navigation when valid sound IDs are configured.");
         GuildAudioMoveId=config.Bind("Castle Guild",nameof(GuildAudioMoveId),-1,"Native SD_call sound ID for Guild cursor move (-1 disables).");

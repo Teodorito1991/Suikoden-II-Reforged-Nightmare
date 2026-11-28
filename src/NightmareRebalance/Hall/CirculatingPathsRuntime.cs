@@ -189,7 +189,7 @@ internal static class CirculatingPathsRuntime
         return damage;
     }
 
-    // Committed native reaction hit: applies Floor 3 Mirror Reflection and Floor 6 Chrono Cataclysm once per landed hit.
+    // Committed native reaction hit: applies Floor 3 Mirror Reflection and Floor 6 Chrono Cataclysm at native reaction construction.
     internal static void CommitGuardianPlayerHit(BattlePlayerCharacter actor, PM_DATA? target, int committedDamage, bool isMagic)
     {
         if (!BattleInProgress || committedDamage <= 0 || target == null) return;
@@ -207,7 +207,7 @@ internal static class CirculatingPathsRuntime
         // Floor 6 Bone Dragon of the Cycle: Chrono Cataclysm phase shift at <=50% HP
         if (CurrentFloor == 6 && !GuardianPhase2Triggered && target.max_hp > 0)
         {
-            int afterHp = Math.Max(0, target.hp - committedDamage);
+            int afterHp = Math.Max(0, (int)target.hp);
             if (afterHp * 100 / target.max_hp <= 50)
             {
                 GuardianPhase2Triggered = true;

@@ -1,7 +1,7 @@
 namespace NightmareRebalance;
 
-internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads }
-internal enum GuildChoice { None, Accept, Start, Report, Withdraw, Leave, StartEcho, SetSpoilers, RestoreStory, ChooseLuca, CycleDoctrine, CycleDirective, CycleHuntModifier, BuyQuartermaster, CycleStance, CycleMutator, CycleTalent, CycleBranch, TowerAction, ExportChronicle }
+internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads, Secrets }
+internal enum GuildChoice { None, Accept, Start, Report, Withdraw, Leave, StartEcho, SetSpoilers, RestoreStory, ChooseLuca, CycleDoctrine, CycleDirective, CycleHuntModifier, BuyQuartermaster, CycleStance, CycleMutator, CycleTalent, CycleBranch, TowerAction, ExportChronicle, OpenSecrets }
 internal enum CastleNpcRole { GuildAttendant, DrillSergeant, EchoArchivist, Quartermaster, TowerKeeper, FieldScout, WarChronicler, SuperbossSeer }
 
 internal static class GuildApproach
@@ -53,7 +53,7 @@ internal sealed class GuildMenuNavigation
     internal int HuntCount { get; private set; }
     internal bool ConfirmReleased { get; private set; }
 
-    internal static readonly GuildPage[] Services = { GuildPage.Hunts, GuildPage.Training, GuildPage.Status, GuildPage.Strategy, GuildPage.Echoes };
+    internal static readonly GuildPage[] Services = { GuildPage.Hunts, GuildPage.Training, GuildPage.Status, GuildPage.Strategy, GuildPage.Echoes, GuildPage.Codex, GuildPage.Quartermaster, GuildPage.Secrets };
 
     internal int Echo { get; private set; }
     internal int EchoCount { get; set; } = 1;
@@ -185,6 +185,7 @@ internal sealed class GuildMenuNavigation
         {
             case GuildPage.Services:
                 if (Focus == Services.Length) return GuildChoice.Leave;
+                if (Services[Focus] == GuildPage.Secrets) return GuildChoice.OpenSecrets;
                 Enter(Services[Focus], 0);
                 return GuildChoice.None;
             case GuildPage.Hunts when HuntCount>0: return GuildChoice.Accept;

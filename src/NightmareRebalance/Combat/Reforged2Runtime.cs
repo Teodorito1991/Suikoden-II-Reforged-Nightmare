@@ -41,7 +41,7 @@ internal static class Reforged2Runtime
     static readonly HashSet<IntPtr> surgedPlayers = new();
     static readonly HashSet<IntPtr> ripostePlayers = new();
     static readonly Dictionary<int, int> battleDamageByChara = new();
-    static readonly Dictionary<(IntPtr Actor, IntPtr Target), PendingPlayerHitEffects> pendingHits = new();
+    static readonly PendingActionEffects<PendingPlayerHitEffects> pendingHits = new();
     static readonly System.Random rng = new();
 
     readonly record struct PendingPlayerHitEffects(
@@ -322,18 +322,18 @@ internal static class Reforged2Runtime
             return;
         var player = w.pm_data[defenderSlot];
         if (player == null || !player.IsPlayer || player.IsDead) return;
-        int projectedHp = player.hp - incomingDamage;
+        int remainingHp = player.hp; // Native reaction already updated this HP.
 
         if (attackerSlot >= 0 && attackerSlot < w.pm_data.Length && w.pm_data[attackerSlot] is { max_hp: >= 1200 })
             GainMomentum(10, w);
 
         if (!SurgeEnabled) return;
-        if (Reforged2Rules.ShouldArmDesperation(projectedHp, player.max_hp) && surgedPlayers.Add(player.Pointer))
+        if (Reforged2Rules.ShouldArmDesperation(remainingHp, player.max_hp) && surgedPlayers.Add(player.Pointer))
         {
             string pName = player.chara_id > 0 ? G2_SYS.G2_name_get(player.chara_id) : "Ally";
             FlashBanner($"★ {pName}: Desperation Surge Ready! (+25% DMG)", 2800, "gold");
         }
-        else if (Reforged2Rules.ShouldArmRiposte(incomingDamage, projectedHp, player.max_hp) && ripostePlayers.Add(player.Pointer))
+        else if (Reforged2Rules.ShouldArmRiposte(incomingDamage, remainingHp, player.max_hp) && ripostePlayers.Add(player.Pointer))
         {
             string pName = player.chara_id > 0 ? G2_SYS.G2_name_get(player.chara_id) : "Ally";
             FlashBanner($"⚔ {pName}: Riposte Armed! (+20% Next Strike)", 2400, "success");
@@ -595,7 +595,7 @@ internal static class Reforged2Runtime
     {
         if (damage <= 0 || Combat.State is not { Ready: true }) return damage;
         var w = Framework.Singleton<BATTLE_WORK>.instance;
-        if (w == null) return damage;
+        if (w == null || !Combat.Matches(w) || !NativeActionEffects.TryKey(w,attacker,StarBondRuntime.Enemy(w,mokuhyo),false,out _)) return damage;
         int result = damage;
 
         if (PerksEnabled && attacker.c_varia_dat is {} data)
@@ -719,9 +719,9 @@ internal static class Reforged2Runtime
         bool endgameOptPhys = TowerOfDunanRuntime.BattleInProgress || SuperbossRuntime.BattleInProgress || CirculatingPathsRuntime.BattleInProgress;
         result = Reforged2Rules.ApplyStackedPlayerDamageCap(damage, result, endgameOptPhys);
         result = NightmareReworkRuntime.ApplyPlayerAttackOnEnemy(w, attacker, targetEnemy, result, isMagic: false, comboProcced);
-        if (targetEnemy != null)
+        if (NativeActionEffects.TryKey(w,attacker,targetEnemy,false,out var effectKey))
         {
-            pendingHits[(attacker.Pointer, targetEnemy.Pointer)] = new PendingPlayerHitEffects(
+            pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: false,
                 Talent: talent,
                 SelfHeal: selfHeal,
@@ -748,7 +748,7 @@ internal static class Reforged2Runtime
     {
         if (damage <= 0 || Combat.State is not { Ready: true }) return damage;
         var w = Framework.Singleton<BATTLE_WORK>.instance;
-        if (w == null) return damage;
+        if (w == null || !Combat.Matches(w) || !NativeActionEffects.TryKey(w,caster,StarBondRuntime.Enemy(w,mokuhyo),true,out _)) return damage;
         int result = damage;
         int selfHeal = 0;
 
@@ -851,9 +851,9 @@ internal static class Reforged2Runtime
         bool endgameOptMagic = TowerOfDunanRuntime.BattleInProgress || SuperbossRuntime.BattleInProgress || CirculatingPathsRuntime.BattleInProgress;
         result = Reforged2Rules.ApplyStackedPlayerDamageCap(damage, result, endgameOptMagic);
         result = NightmareReworkRuntime.ApplyPlayerAttackOnEnemy(w, caster, magicTarget, result, isMagic: true, magicCombo);
-        if (magicTarget != null)
+        if (NativeActionEffects.TryKey(w,caster,magicTarget,true,out var effectKey))
         {
-            pendingHits[(caster.Pointer, magicTarget.Pointer)] = new PendingPlayerHitEffects(
+            pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: true,
                 Talent: mTalent,
                 SelfHeal: selfHeal,
@@ -876,13 +876,19 @@ internal static class Reforged2Runtime
 
     // Committed native reaction hit (PM_DATA.DamageSetReActionData / SetMagicDamageChara).
     // Applies lifesteal, Surge/Riposte/First Strike consumption, Armor Break, Arcane Chain,
-    // Momentum, Bounties, DPS tracking, and Boss Telegraphs exactly once per actual landed hit.
+    // Momentum, Bounties and telemetry at owned native reaction construction.
+    // This is not evidence of an animated landed hit.
+    internal static void DiscardActionEffects(IntPtr work,IntPtr action,IntPtr actor)
+    {
+        pendingHits.Discard(work,action,actor);
+    }
+
     internal static void CommitPlayerHit(BATTLE_WORK? w, BattlePlayerCharacter actor, PM_DATA? enemy, int committedDamage, bool isMagic)
     {
         if (w == null || enemy == null || committedDamage <= 0) return;
         RecordDamage(actor, committedDamage);
 
-        if (pendingHits.Remove((actor.Pointer, enemy.Pointer), out var fx))
+        if (NativeActionEffects.TryKey(w,actor,enemy,isMagic,out var effectKey) && pendingHits.Remove(effectKey, out var fx) && fx.IsMagic==isMagic)
         {
             if (fx.SelfHeal > 0 && actor.hp > 0 && actor.hp < actor.max_hp)
                 actor.hp = (short)Math.Min(actor.max_hp, actor.hp + fx.SelfHeal);

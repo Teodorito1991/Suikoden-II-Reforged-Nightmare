@@ -84,7 +84,7 @@ internal static class SuperbossRuntime
         return result;
     }
 
-    // Committed native reaction hit: applies Flame Barrier reflect, phase transitions, and shield refills once per landed hit.
+    // Committed native reaction hit: applies Flame Barrier reflect, phase transitions, and shield refills at native reaction construction.
     internal static void CommitSuperbossPlayerHit(BATTLE_WORK? w, BattlePlayerCharacter actor, PM_DATA? target, int committedDamage, bool isMagic)
     {
         if (!BattleInProgress || Active == null || w == null || committedDamage <= 0 || target == null) return;
@@ -101,7 +101,7 @@ internal static class SuperbossRuntime
         }
 
         // Check Phase Transitions based on remaining boss HP after committed hit (or overall HP for multi-part Omega Beast)
-        int curHp = Math.Max(0, target.hp - committedDamage);
+        int curHp = Math.Max(0, (int)target.hp);
         int maxHp = Math.Max(1, (int)target.max_hp);
         if (Active.Id == "omega-beast" && w.pm_data != null)
         {
@@ -110,7 +110,7 @@ internal static class SuperbossRuntime
             {
                 if (u == null || u.IsPlayer) continue;
                 totalMax += u.max_hp;
-                totalCur += Math.Max(0, u.Pointer == target.Pointer ? u.hp - committedDamage : u.hp);
+                totalCur += Math.Max(0, (int)u.hp);
             }
             if (totalMax > 0) { curHp = totalCur; maxHp = totalMax; }
         }

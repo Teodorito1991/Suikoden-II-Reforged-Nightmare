@@ -638,9 +638,10 @@ internal static class ArmyProgressionTests
             () => throw new InvalidOperationException("Simulated native MachiOutCom failure"),
             s => { gArea = s.GameArea; gTown = s.GameTown; gMap = s.GameMap; mArea = s.MachiArea; mTown = s.MachiTown; mMap = s.MachiMap; mCtyp = s.MachiCtyp; dMode = s.DungeonModeActive; retA = s.ReturnAno; retV = s.ReturnVno; retM = s.ReturnMno; },
             out var warpEx);
-        Check(!warpFailed && warpEx != null && !warpGuard.TransitionPending && gArea == 10 && gTown == 6 && gMap == 3 && mArea == 10 && mTown == 6 && mMap == 3 && mCtyp == 2 && !dMode,
-            "Phoenix: failed warp rolls back ALL native coordinates, ctyp, and DungeonModeActive cleanly");
+        Check(!warpFailed && warpEx != null && warpGuard.TransitionPending && warpGuard.Faulted && gArea == 10 && gTown == 6 && gMap == 3 && mArea == 10 && mTown == 6 && mMap == 3 && mCtyp == 2 && !dMode,
+            "Native exception restores coordinates but retains fence for unknown teardown");
 
+        warpGuard.ResetAfterCampaignLoad();
         bool warpOk = warpGuard.TryExecute(
             snapBefore,
             () => { gArea = 4; gTown = 12; gMap = 0; mArea = 4; mTown = 12; mMap = 0; mCtyp = 0; dMode = true; },
@@ -650,7 +651,7 @@ internal static class ArmyProgressionTests
         Check(warpOk && warpGuard.TransitionPending, "Phoenix: active warp sets TransitionPending save-fence until map init settles");
         bool reentrant = warpGuard.TryExecute(snapBefore, () => { }, () => { }, _ => { }, out _);
         Check(!reentrant, "Phoenix: re-entrant warp rejected while transition is pending");
-        warpGuard.MarkTransitionSettled();
+        warpGuard.TrySettle(true,true,true);
         Check(!warpGuard.TransitionPending, "Phoenix: MarkTransitionSettled clears save-fence");
 
         // 26c. Balance cap + Shield/Stagger composition & Superboss/Skirmish coverage sanity

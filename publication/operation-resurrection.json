@@ -1,0 +1,22 @@
+{
+  "version": "9.0.1-resurrection.1",
+  "baseline": "f7badfff55de3ac6394394ae9953238352134d7f",
+  "dllSha256": "6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46",
+  "steamInstalled": false,
+  "deterministicReleaseBuilds": 2,
+  "managedRepairChecks": 34,
+  "retainedManagedSuite": "PASS",
+  "freshFullRepairProfiles": "PASS",
+  "publicationAudit": "PASS",
+  "exactBuildNativeAcceptance": false,
+  "nativeEvidence": "Earlier unloaded map assets and bounded point calls only; partial probe failed at event budget. Final native run blocked by a stalled intermediate copied startup.",
+  "renderedAcceptance": false,
+  "gameplayAcceptance": false,
+  "nativePersistenceAcceptance": false,
+  "nativeDungeonAdmission": "unavailable",
+  "nativeRoomPlacementAdmission": "unavailable",
+  "mainGuildLogicalServices": "retained; additional routing managed-tested",
+  "originalManifestEntriesUnchanged": 42,
+  "publicReleasePublished": false,
+  "ci": "Exact source commit result must be verified separately; see git delivery receipt."
+}
