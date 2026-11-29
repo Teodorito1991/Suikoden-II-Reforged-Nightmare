@@ -10,7 +10,8 @@
 - Native dungeon and room admission unavailable pending real footprint/sprite/event/return evidence. Existing logical services retained.
 - Explicit A/B/C/D test profiles and deterministic, debug-path-free Release build.
 - Managed/profile checks pass; partial earlier native map observations only. Final native/graphical/gameplay/persistence checks remain blocked by a stalled copied startup process. No Steam installation change.
-- SHA256: `6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46`.
+- SHA256: `EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39`.
+- Follow-up: remove a lazy chapter-singleton read from the private map diagnostic; the graphical retry timed out, so corrected diagnostic runtime and final gameplay remain unverified.
 - [Detailed evidence and known limits](docs/OPERATION-RESURRECTION-REPORT.md). Historical Phoenix reports are retained, not promoted to current-build acceptance.
 
 

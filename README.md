@@ -28,7 +28,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | Partial native asset survey + managed rollback/fence/planner checks | Portal and on-foot injection unavailable pending footprint, sprites, triggers and return validation |
 
-The repair DLL SHA256 is `6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46`. It has no current-hash rendered or
+The repair DLL SHA256 is `EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39`. It has no current-hash rendered or
 player-earned acceptance. See the repair report before considering installation.
 No installable artifact or release is published.
 

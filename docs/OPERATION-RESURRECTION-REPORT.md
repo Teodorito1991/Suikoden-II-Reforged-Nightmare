@@ -1,8 +1,8 @@
 # Operation Resurrection — repair result and acceptance gates
 
-28 November 2026. Baseline `f7badfff55de3ac6394394ae9953238352134d7f`.
+28–29 November 2026. Baseline `f7badfff55de3ac6394394ae9953238352134d7f`.
 Development candidate: **9.0.1-resurrection.1**. DLL SHA256:
-`6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46`.
+`EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39`.
 
 **Decision: source repairs completed; native gameplay acceptance remains BLOCKED.**
 This candidate is not installed in Steam and is not a public beta. No new content,
@@ -108,3 +108,25 @@ workflow and repository execution permission were active at intake; the lack of
 recent runs alone does not identify a cause. Exact-commit dispatch/result is
 recorded in the delivery receipt; no unrelated older green run counts as proof.
 No GitHub Release, beta archive, assets or visibility changes are authorized here.
+
+## 29 November continuation
+
+The earlier hidden process had ended before resuming. The original separate-desktop
+harness was used for a 1280x720 graphics retry of the previously committed candidate
+`d90b67abba672c8fb2f85ed13f4130c5228aad72` (its CI run 46168931867 passed).
+That run also timed out after 50 seconds, before a fresh native inspection report
+or screenshots. It remains a copied process with no visible window; a normal quit
+request was made and no force-close performed.
+
+The diagnostic itself had a source defect: reading GRChapterManager.GRInstance
+before native boot can invoke singleton creation, rather than merely observe it.
+The private player log showed an attempted abstract Chapter component creation.
+The observer now reads only existing GAME_WORK system fields and waits for Main;
+its timeout remains active while waiting. This is a diagnostic correction, not a
+proven explanation of the startup stall. It is compiled but not runtime-accepted.
+The final SHA above replaces the earlier candidate hash because that diagnostic
+code changed; no previous startup evidence transfers to it. Gameplay modules were
+not changed in this continuation. Two new clean builds again match exactly.
+
+Final native production execution, graphical acceptance at all five requested
+resolutions, battle samples and native save/reload therefore remain BLOCKED.

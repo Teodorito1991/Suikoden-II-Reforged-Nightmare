@@ -27,9 +27,15 @@ public sealed class NativeMapInspectionProbe : MonoBehaviour
         if(finished)return;
         try
         {
-            if(Combat.State!=null || WarRuntime.Active || GRChapterManager.GRInstance?.activeChapter is MapChapter)
+            // Do not read GRInstance here: that accessor may lazily construct the
+            // abstract Chapter singleton before native boot has installed it.
+            // The startup guard forbids campaign loading; inspect existing fields
+            // only, without constructing a chapter or requesting its lifecycle.
+            var sys=Framework.Singleton<GAME_WORK>.instance?.sys_work;
+            if(Combat.State!=null || WarRuntime.Active || sys?.game_mode is 1 or 5)
                 throw new InvalidOperationException("Map inspection requires unloaded launcher.");
             if(clock.ElapsedMilliseconds>45000)throw new TimeoutException("Bounded map inspection timed out.");
+            if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="Main")return;
             if(index==Maps.Length){Finish(null);return;}
             if(pending==null){string id=Maps[index];pending=Addressables.LoadAssetAsync<MACHIDAT>((Il2CppSystem.String)$"gsd2-classic-machi-{id}-{id}");return;}
             if(!pending.IsDone)return;

@@ -1,7 +1,7 @@
 {
   "version": "9.0.1-resurrection.1",
   "baseline": "f7badfff55de3ac6394394ae9953238352134d7f",
-  "dllSha256": "6206BADCE92C0F513908E8BF180FC5AAD81C3BDE65F22D9B5806272D92CB0D46",
+  "dllSha256": "EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39",
   "steamInstalled": false,
   "deterministicReleaseBuilds": 2,
   "managedRepairChecks": 34,
@@ -18,5 +18,11 @@
   "mainGuildLogicalServices": "retained; additional routing managed-tested",
   "originalManifestEntriesUnchanged": 42,
   "publicReleasePublished": false,
-  "ci": "Exact source commit result must be verified separately; see git delivery receipt."
+  "ci": "Exact source commit result must be verified separately; see git delivery receipt.",
+  "priorSourceCi": {
+    "commit": "d90b67abba672c8fb2f85ed13f4130c5228aad72",
+    "run": 46168931867,
+    "conclusion": "success"
+  },
+  "diagnosticCorrection": "Removed lazy chapter singleton read; graphical retry timed out; corrected probe runtime acceptance pending."
 }

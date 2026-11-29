@@ -37,3 +37,9 @@ Actual animated phase and multihit acceptance remains BLOCKED.
 
 See [current evidence and limits](OPERATION-RESURRECTION-REPORT.md). No source fix
 or managed result promotes a feature to rendered/gameplay acceptance.
+
+RES-13 (P1 diagnostic SOURCE CONFIRMED): the private map probe read a lazy chapter
+singleton during boot, potentially constructing native state. An abstract Chapter
+creation warning was observed; causation of the startup stall is not established.
+Replaced with existing system-state reads and Main-scene gating, keeping the time
+budget active. Compile verification only; corrected native retry remains BLOCKED.
