@@ -1,5 +1,8 @@
 # Operation Resurrection — repair result and acceptance gates
 
+Current integration follow-up: [9.0.1-resurrection.4](NATIVE-INTEGRATION-COMPLETION.md).
+The `.2` record below is preserved with its original hash and acceptance scope.
+
 ## Current follow-up — 29 November 2026
 
 Development **9.0.1-resurrection.2**, DLL SHA256:

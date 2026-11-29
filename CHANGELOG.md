@@ -1,5 +1,41 @@
 # Development history
 
+## 9.0.1-resurrection.4 — exact native-payload sidecar association
+
+- Found a real association gap after the .3 copied native save/title/reload:
+  the sidecar was written, but its saved snapshot was not selected on load.
+  The introductory drill earned no commander XP, so no XP loss is claimed.
+- Bind the frozen sidecar snapshot to the canonical complete JSON passed to
+  original native save/load hooks, rather than mutable post-load runtime data.
+  Native saves are not altered. Existing success-callback, campaign-owner,
+  slot-retention and corrupt-ledger write protections remain in place.
+- Keep exact legacy lookups for old snapshots; never import by slot or name.
+- Deterministic Release and retained managed/profile checks pass. The native
+  payload format is accepted in an offline component check. No .4 rendered
+  acceptance: the owner deferred the save-only check. Preserve the .3 artifact
+  and its separate portal, native Escape and save/reload evidence below.
+- Walkable actor admission remains disabled. This is an integration candidate,
+  not a completed dungeon, commander-XP acceptance or Steam installation.
+
+## 9.0.1-resurrection.3 — copied-runtime Guild integration candidate
+
+- Preserved the verified native map-change adapter. Added a queued Guild portal
+  handoff that waits for dialogue/input release and retains exact session owners.
+- Fence saves from selection through the session-only visit and return. Actual
+  idle castle settlement releases saving; native loading resets the session.
+  Ordinary unowned saves and system settings keep their existing handling.
+- Normal copied Guild entry/cancellation, native arrival/movement, production
+  return API, actual native write/title/reload and Guild reopening passed.
+  Return initiation still uses the private observer; an in-world return is absent.
+- Recorded live native collision and rendered geometry. Zero destination person
+  sprites and incomplete placement/resource ownership keep dungeon actors disabled.
+- Logical Spire guardian entry/rendering and native Escape/zero reward/cleanup
+  passed. No earned guardian victory, reaction-playback or commander-XP retention
+  is claimed. The introductory Standard drill returned normally but did not earn XP.
+- Bounded copied-run diagnostics reuse existing combat hooks; no new combat or
+  training balance, outcome override, save format, content or Steam installation.
+- [Evidence and explicit blocked gates](docs/NATIVE-INTEGRATION-COMPLETION.md).
+
 ## 9.0.1-resurrection.2 — Sindar transition correction, still disabled
 
 - Confirmed that the old `MachiOutCom` portal call only invalidates a town marker;

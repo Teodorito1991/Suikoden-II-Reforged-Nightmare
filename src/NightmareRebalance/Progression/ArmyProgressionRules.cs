@@ -283,6 +283,52 @@ internal static class ArmyProgressionRules
         return Convert.ToHexString(sha.GetHashAndReset());
     }
 
+    // Identity of the native serialized snapshot, never the filename/slot/name
+    // or the subsequently initialized runtime. Every payload field participates.
+    // This only reads JSON at original callbacks; it does not change save bytes.
+    internal static string? NativeSaveFingerprint(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json) || Encoding.UTF8.GetByteCount(json) > MaxLedgerJsonBytes) return null;
+        try
+        {
+            using var document = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 64 });
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object) return null;
+            foreach (string name in new[] { "game_data", "war_data", "chara_data", "party_data" })
+                if (!root.TryGetProperty(name, out var record) || record.ValueKind != JsonValueKind.Object) return null;
+            foreach (string name in new[] { "chara_flag", "town_flag", "event_flag", "scpoi_flag", "t_box_flag" })
+                if (!root.TryGetProperty(name, out var flags) || flags.ValueKind != JsonValueKind.Array) return null;
+            using var buffer = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(buffer))
+                WriteCanonical(root, writer);
+            using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            sha.AppendData(Encoding.UTF8.GetBytes("ReforgedNativeSavePayload/v1\n"));
+            sha.AppendData(buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length)));
+            return Convert.ToHexString(sha.GetHashAndReset());
+        }
+        catch (Exception error) when (error is JsonException or InvalidDataException or ArgumentException or OverflowException)
+        { return null; }
+    }
+    static void WriteCanonical(JsonElement value, Utf8JsonWriter writer)
+    {
+        if (value.ValueKind == JsonValueKind.Object)
+        {
+            var properties = value.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal).ToArray();
+            if (properties.Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != properties.Length)
+                throw new InvalidDataException("Ambiguous native save payload.");
+            writer.WriteStartObject();
+            foreach (var property in properties) { writer.WritePropertyName(property.Name); WriteCanonical(property.Value, writer); }
+            writer.WriteEndObject();
+        }
+        else if (value.ValueKind == JsonValueKind.Array)
+        {
+            writer.WriteStartArray();
+            foreach (var item in value.EnumerateArray()) WriteCanonical(item, writer);
+            writer.WriteEndArray();
+        }
+        else value.WriteTo(writer);
+    }
+
     internal static void BindSnapshot(ArmyLedgerIndex index, string saveHash, ArmyLedgerState state, long utcTicks, string? saveSlot = null)
     {
         if (string.IsNullOrWhiteSpace(saveHash)) return;

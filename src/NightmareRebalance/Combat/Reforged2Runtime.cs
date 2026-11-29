@@ -721,6 +721,7 @@ internal static class Reforged2Runtime
         result = NightmareReworkRuntime.ApplyPlayerAttackOnEnemy(w, attacker, targetEnemy, result, isMagic: false, comboProcced);
         if (NativeActionEffects.TryKey(w,attacker,targetEnemy,false,out var effectKey))
         {
+            NativeIntegrationEvidence.Pending("physical-calculation",effectKey,result);
             pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: false,
                 Talent: talent,
@@ -853,6 +854,7 @@ internal static class Reforged2Runtime
         result = NightmareReworkRuntime.ApplyPlayerAttackOnEnemy(w, caster, magicTarget, result, isMagic: true, magicCombo);
         if (NativeActionEffects.TryKey(w,caster,magicTarget,true,out var effectKey))
         {
+            NativeIntegrationEvidence.Pending("magic-calculation",effectKey,result);
             pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: true,
                 Talent: mTalent,
@@ -878,6 +880,7 @@ internal static class Reforged2Runtime
     // Applies lifesteal, Surge/Riposte/First Strike consumption, Armor Break, Arcane Chain,
     // Momentum, Bounties and telemetry at owned native reaction construction.
     // This is not evidence of an animated landed hit.
+    internal static int PendingEffectCount => pendingHits.Count;
     internal static void DiscardActionEffects(IntPtr work,IntPtr action,IntPtr actor)
     {
         pendingHits.Discard(work,action,actor);

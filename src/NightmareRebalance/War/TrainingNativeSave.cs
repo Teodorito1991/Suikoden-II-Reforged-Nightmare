@@ -9,11 +9,11 @@ internal static class TrainingNativeSave
     static bool Prefix(string path, string json, ref Il2CppSystem.Action<bool>? cb, ref bool __result, out PendingSaveState __state)
     {
         __state = default;
-        if ((!TrainingPersistenceRules.IsCampaignPath(path) || (!HallLucaSession.Active && !WalkableDungeonRuntime.WarpTransitionPending)) &&
+        if ((!TrainingPersistenceRules.IsCampaignPath(path) || (!HallLucaSession.Active && !WalkableDungeonRuntime.WarpSaveBlocked)) &&
             TrainingWar.AllowNativeSave(path))
         {
-            if (!TrainingWar.Active && !HallLucaSession.Active && !WalkableDungeonRuntime.WarpTransitionPending &&
-                ArmyProgressionRuntime.CapturePendingSave(path) is {} pending)
+            if (!TrainingWar.Active && !HallLucaSession.Active && !WalkableDungeonRuntime.WarpSaveBlocked &&
+                ArmyProgressionRuntime.CapturePendingSave(path, json) is {} pending)
             {
                 if (cb != null)
                 {
@@ -34,6 +34,7 @@ internal static class TrainingNativeSave
             return true;
         }
         __result = false;
+        SindarPortalRuntime.SaveRefused(false);
         // Follow the original failure contract: callers must not wait forever
         // for a completion callback after we refused the write.
         try { cb?.Invoke(false); }
@@ -55,7 +56,8 @@ internal static class TrainingSaveIntent
 {
     static bool Prefix(Il2CppSystem.Action<bool, GSD2SaveData.TmpSave>? onFinish)
     {
-        if (!HallLucaSession.Active && !WalkableDungeonRuntime.WarpTransitionPending && TrainingWar.AllowSaveIntent()) return true;
+        if (!HallLucaSession.Active && !WalkableDungeonRuntime.WarpSaveBlocked && TrainingWar.AllowSaveIntent()) return true;
+        SindarPortalRuntime.SaveRefused(true);
         TrainingSaveFailure.Complete(onFinish);
         return false;
     }
@@ -71,9 +73,10 @@ internal static class TrainingSaveFailure
 [HarmonyPatch(typeof(GSD2SaveData), nameof(GSD2SaveData.LoadDataCore))]
 internal static class TrainingLoaded
 {
-    static void Postfix()
+    static void Prefix(string json, out string? __state) => __state = ArmyProgressionRules.NativeSaveFingerprint(json);
+    static void Postfix(string? __state)
     {
         TrainingWar.NativeLoadCompleted();
-        ArmyProgressionRuntime.ObserveCampaignLoad();
+        ArmyProgressionRuntime.ObserveCampaignLoad(__state);
     }
 }

@@ -48,7 +48,20 @@ source references and player-facing artifacts.
 
 ## Operation Resurrection — current source repair candidate
 
-9.0.1-resurrection.2; read docs/OPERATION-RESURRECTION-REPORT.md and issue register.
+9.0.1-resurrection.4; read docs/NATIVE-INTEGRATION-COMPLETION.md, the earlier
+OPERATION-RESURRECTION-REPORT.md and issue register. Preserve the exact .2 artifact.
+Normal copied Guild selection/cancel, queued entry, movement, return API, save
+fence, native write/title/reload and Guild reopening have .3-hash evidence.
+The .4 fix keys sidecar snapshots from the original native save/load JSON;
+managed checks and a real payload-format check pass, but native save/reload
+acceptance of this changed DLL remains pending at the owner's request.
+Return is private-observer initiated, not an accepted in-world interaction. The
+initialized destination has zero person sprites. Keep actor/room gates closed;
+do not present the logical Spire menu as a walkable dungeon. Actual damage-playback,
+guardian victory, talisman and earned commander retention are still unobserved.
+Standard introductory training returned but granted no XP; do not fabricate an
+award or describe this mistaken test selection as commander persistence proof.
+The paragraph below retains .2 reference scope; current details are in the follow-up.
 Managed/profile/deterministic build evidence is not native gameplay acceptance.
 Native dungeon and room placement admission remain unavailable; preserve logical
 Guild services. Do not reopen scene gates on the basis of unloaded asset scans.

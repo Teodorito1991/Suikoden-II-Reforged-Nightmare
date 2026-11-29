@@ -15,10 +15,8 @@ internal static class WalkableDungeonRuntime
 
     internal static bool DungeonModeActive { get; private set; }
     internal static int ReturnAno = 10, ReturnVno = 6, ReturnMno = 3;
-    static readonly WarpTransitionGuard warpGuard = new();
-    static NativeMapDestination? returnDestination, pendingDestination;
-    static MACHICON? transferOwner;
-    internal static bool WarpTransitionPending => warpGuard.TransitionPending;
+    internal static bool WarpTransitionPending => SindarPortalRuntime.TransitionPending;
+    internal static bool WarpSaveBlocked => SindarPortalRuntime.SaveBlocked;
 
     internal static MACHICON? Owner;
     internal static MACHIDAT? Source, Copy;
@@ -73,39 +71,9 @@ internal static class WalkableDungeonRuntime
 
     internal static void ClearOnCampaignLoad()
     {
-        warpGuard.ResetAfterCampaignLoad();
-        returnDestination = pendingDestination = null;
-        transferOwner = null;
+        SindarPortalRuntime.ResetAfterLoad();
         DungeonModeActive = false;
         Detach();
-    }
-
-    static WarpCoordinateSnapshot CaptureSnapshot(GAME_WORK g, MACHICON mcon) => new(
-        g.game_data.area_no, g.game_data.town_no, g.game_data.map_no,
-        mcon.ano, mcon.vno, mcon.mno, mcon.ctyp,
-        DungeonModeActive, ReturnAno, ReturnVno, ReturnMno,
-        mcon.m1ano, mcon.m1vno, mcon.ostep, mcon.px, mcon.py, snappedAfterWarp, g.sys_work.b_townno);
-
-    static void RestoreSnapshot(GAME_WORK g, MACHICON mcon, WarpCoordinateSnapshot snap)
-    {
-        g.game_data.area_no = snap.GameArea;
-        g.game_data.town_no = snap.GameTown;
-        g.game_data.map_no = snap.GameMap;
-        mcon.ano = snap.MachiArea;
-        mcon.vno = snap.MachiTown;
-        mcon.mno = snap.MachiMap;
-        mcon.ctyp = snap.MachiCtyp;
-        mcon.m1ano = snap.PreviousArea;
-        mcon.m1vno = snap.PreviousTown;
-        mcon.ostep = snap.OutStep;
-        mcon.px = snap.PlayerX;
-        mcon.py = snap.PlayerY;
-        g.sys_work.b_townno = snap.BackgroundTown;
-        snappedAfterWarp = snap.SnapPending;
-        DungeonModeActive = snap.DungeonModeActive;
-        ReturnAno = snap.ReturnAno;
-        ReturnVno = snap.ReturnVno;
-        ReturnMno = snap.ReturnMno;
     }
 
     internal static void ArmOnFootEntry(out string feedback)
@@ -116,112 +84,8 @@ internal static class WalkableDungeonRuntime
         Plugin.Logger.LogInfo($"WalkableDungeonRuntime: armed on-foot entry for {DungeonMapId} (Floor {CirculatingPathsRuntime.CurrentFloor}/6).");
     }
 
-    internal static bool WarpIntoSindarDungeon(out string feedback)
-    {
-        if (!ExperimentalWarpEnabled || !NativeSceneReady)
-        {
-            feedback = SceneUnavailable;
-            return false;
-        }
-        var g = Framework.Singleton<GAME_WORK>.instance;
-        var sys = g?.sys_work;
-        var mcon = sys?.mcon;
-        if (g?.game_data == null || sys == null || mcon?.econ is not {} events || !CastleGuildRuntime.Context ||
-            sys.game_mode != 1 || sys.now_save != 0 || mcon._mstep != 20 ||
-            EVENTCON.noScriptRunning || TrainingWar.Active || HallLucaSession.Active || HuntAccess.Ticket.Armed || WarpTransitionPending)
-        {
-            feedback = "Cannot open the Sindar portal right now (field must be idle with no active save, war, or pending warp).";
-            return false;
-        }
-        var loc = FindMapLocation(DungeonMapId);
-        if (loc is not {} target)
-        {
-            feedback = $"Sindar Ruins ({DungeonMapId}) routing not found.";
-            return false;
-        }
-        NativeMapDestination destination;
-        try { destination = NativeFieldMapChange.DefaultArrival(target.Area, target.Town); }
-        catch (Exception arrivalError) { feedback = "Sindar arrival unavailable: " + arrivalError.Message; return false; }
-        if (events.ehuman is not { Count: > 0 } actors || actors[0] is not {} player)
-        { feedback = "The current player arrival cannot be recorded."; return false; }
-        var back = new NativeMapDestination(mcon.ano, mcon.vno, mcon.mno, player.x.ss.inte, player.y.ss.inte);
-        var before = CaptureSnapshot(g, mcon);
-        if (warpGuard.TryExecute(
-            before,
-            () =>
-            {
-                ReturnAno = mcon.ano;
-                ReturnVno = mcon.vno;
-                ReturnMno = mcon.mno;
-                DungeonModeActive = true;
-                snappedAfterWarp = true;
-                returnDestination = back;
-                pendingDestination = destination;
-                transferOwner = mcon;
-            },
-            () => NativeFieldMapChange.Begin(g, mcon, events, destination),
-            snap => RestoreSnapshot(g, mcon, snap),
-            out var ex))
-        {
-            Plugin.Logger.LogInfo($"WalkableDungeonRuntime: native map change requested for {DungeonMapId}; arrival/controls not yet verified.");
-            feedback = $"Entering Sindar Ruins ({DungeonMapId}) — Floor {CirculatingPathsRuntime.CurrentFloor}/6!";
-            return true;
-        }
-        Plugin.Logger.LogWarning($"WalkableDungeonRuntime: warp failed; native interruption requires reload: {ex?.Message}");
-        feedback = warpGuard.Faulted ? "Sindar transition interrupted. Reload a campaign before saving." : "Sindar portal preparation failed; coordinates restored.";
-        return false;
-    }
-
-    internal static bool WarpBackToCastle(out string feedback)
-    {
-        var g = Framework.Singleton<GAME_WORK>.instance;
-        var mcon = g?.sys_work?.mcon;
-        if (!NativeSceneReady || !ExperimentalWarpEnabled || !Context || returnDestination is not {} destination ||
-            g?.game_data == null || mcon?.econ is not {} events || WarpTransitionPending)
-        {
-            feedback = "Cannot return to Castle right now.";
-            return false;
-        }
-        var before = CaptureSnapshot(g, mcon);
-        if (warpGuard.TryExecute(
-            before,
-            () =>
-            {
-                DungeonModeActive = false;
-                snappedAfterWarp = false;
-                pendingDestination = destination;
-                transferOwner = mcon;
-            },
-            () => NativeFieldMapChange.Begin(g, mcon, events, destination),
-            snap => RestoreSnapshot(g, mcon, snap),
-            out var ex))
-        {
-            feedback = "Returning to Dunan Castle HQ...";
-            return true;
-        }
-        Plugin.Logger.LogWarning($"WalkableDungeonRuntime: return failed; native interruption requires reload: {ex?.Message}");
-        feedback = warpGuard.Faulted ? "Return transition interrupted. Reload a campaign before saving." : "Return preparation failed; coordinates restored.";
-        return false;
-    }
-
-    static (int Area, int Town)? FindMapLocation(string mapId)
-    {
-        try
-        {
-            var ids = MachiLoader.GetMachiIDList();
-            if (ids == null) return null;
-            for (int a = 0; a < ids.Count; a++)
-            {
-                var row = ids[a];
-                if (row == null) continue;
-                for (int v = 0; v < row.Count; v++)
-                    if (string.Equals(row[v], mapId, StringComparison.OrdinalIgnoreCase))
-                        return (a, v);
-            }
-        }
-        catch { }
-        return null;
-    }
+    internal static bool WarpIntoSindarDungeon(out string feedback) => SindarPortalRuntime.QueueEntry(out feedback);
+    internal static bool WarpBackToCastle(out string feedback) => SindarPortalRuntime.QueueReturn(out feedback);
 
     static ushort[] PickDungeonSprites(MACHIDAT source) => source.epersondat==null ? Array.Empty<ushort>() :
         source.epersondat.Where(p=>p?.hito_opd_table is {} o && o.path=="person" && o.anime_kazu==4 && o.pattern_kazu==12)
@@ -464,7 +328,7 @@ internal static class WalkableDungeonRuntime
 
     internal static bool Tick(EVENTCON e)
     {
-        SettleTransfer(e);
+        if (!SindarPortalRuntime.Tick(e)) return false;
         if (Field?.Pointer != e.Pointer) return true;
         if (!Idle || !Near) { Close(false); return true; }
         if (ReleaseFence)
@@ -487,30 +351,6 @@ internal static class WalkableDungeonRuntime
         }
         Close(false);
         return true;
-    }
-
-    static void SettleTransfer(EVENTCON e)
-    {
-        if (!WarpTransitionPending || pendingDestination is not {} destination || transferOwner is not {} m) return;
-        var g = Framework.Singleton<GAME_WORK>.instance;
-        bool destinationMatches = m.ano == destination.Area && m.vno == destination.Town && m.mno == destination.Variant;
-        bool usable = g?.sys_work?.game_mode == 1 && g.sys_work.now_save == 0 && m._mstep == 20 &&
-            m.ctyp == 0 && e.mstep == 2 && !EVENTCON.noScriptRunning &&
-            e.coml != null && e.coml.All(c => c == null || c.flg == 0) &&
-            e.ehuman is { Count: > 0 } actors && actors[0] != null;
-        bool currentOwner = g?.sys_work?.mcon?.Pointer == m.Pointer && m.econ?.Pointer == e.Pointer &&
-            m.mdat != null && e.mdat?.Pointer == m.mdat.Pointer;
-        bool initializedOwner = DungeonModeActive
-            ? Owner?.Pointer == m.Pointer && Field?.Pointer == e.Pointer && m.mdat?.Pointer == Copy?.Pointer &&
-                !snappedAfterWarp && PortalActor != null && PuzzleActor != null && ShrineActor != null && GuardianActor != null
-            : CastleGuildRuntime.Owner?.Pointer == m.Pointer && CastleGuildRuntime.Field?.Pointer == e.Pointer &&
-                CastleGuildRuntime.Copy != null && m.mdat?.Pointer == CastleGuildRuntime.Copy.Pointer && CastleGuildRuntime.Idle;
-        if (warpGuard.TrySettle(destinationMatches, currentOwner && initializedOwner, usable))
-        {
-            pendingDestination = null;
-            transferOwner = null;
-            Plugin.Logger.LogInfo("WalkableDungeonRuntime: matching native idle field resumed; transition save fence released.");
-        }
     }
 
     internal static void Close(bool fence)

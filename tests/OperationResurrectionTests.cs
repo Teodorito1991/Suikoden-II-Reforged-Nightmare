@@ -50,6 +50,42 @@ internal static class OperationResurrectionTests
         Check(failure is AggregateException && guard.Faulted && guard.TransitionPending,"failed rollback retains fault and fence");
         Check(!guard.TrySettle(true,true,true),"fault cannot masquerade as settlement");
         guard.ResetAfterCampaignLoad();Check(!guard.Faulted && !guard.TransitionPending,"campaign reload clears abandoned transition");
+        var visit = new PortalVisitRules();
+        Check(!visit.BlocksSave && !visit.QueueEntry(false),"ordinary saves and rejected entry remain unfenced");
+        Check(visit.QueueEntry(true) && visit.BlocksSave,"selection fences saves before native launch");
+        long session=visit.Session;
+        Check(!visit.QueueEntry(true) && !visit.Launch(session+1,true,true,true),"duplicate selection and stale launch rejected");
+        Check(!visit.Launch(session,true,true,false) && visit.NativeRequests==0,"held confirmation cannot launch");
+        Check(visit.CancelQueued(session) && !visit.BlocksSave,"cancel before native handoff releases fence");
+        Check(visit.QueueEntry(true),"entry after cancellation");session=visit.Session;
+        Check(!visit.Launch(session,false,true,true) && !visit.Launch(session,true,false,true),"changed owner or scripted field cannot launch");
+        Check(visit.Launch(session,true,true,true) && !visit.Launch(session,true,true,true) && visit.NativeRequests==1,"one native request per accepted handoff");
+        Check(!visit.CancelQueued(session) && !visit.Settle(session,true,true,false,true),"native handoff cannot be cancelled or settled without source ownership");
+        Check(visit.Settle(session,true,true,true,true) && visit.Phase==PortalVisitPhase.Visiting && visit.BlocksSave,"session-only return is not persistable while away");
+        Check(!visit.QueueReturn(session,false) && visit.QueueReturn(session,true),"return requires current ownership");
+        Check(visit.CancelQueued(session) && visit.BlocksSave && visit.Phase==PortalVisitPhase.Visiting,"cancel return preserves away-visit fence");
+        Check(visit.QueueReturn(session,true) && visit.Launch(session,true,true,true),"native return launch");
+        Check(!visit.Settle(session+1,true,true,true,true) && !visit.Settle(session,true,false,true,true),"stale and wrong destination cannot unlock saves");
+        Check(visit.Settle(session,true,true,true,true) && !visit.BlocksSave && visit.NativeRequests==2,"verified castle settlement releases save fence");
+        Check(visit.QueueEntry(true),"repeat visit");session=visit.Session;
+        visit.Launch(session,true,true,true);visit.Fault(session);
+        Check(visit.BlocksSave && !visit.Settle(session,true,true,true,true),"interrupted native transition retains fence even after plausible field observation");
+        visit.ResetAfterNativeLoad();
+        Check(!visit.BlocksSave && visit.Phase==PortalVisitPhase.None && visit.Session!=session,"actual native load retires old session identity");
+        const string payload="""
+            {"version":1,"game_data":{"play_time":[1,2,3]},"war_data":{},"chara_data":{},"party_data":{"gold":25},"chara_flag":[1,2],"town_flag":[],"event_flag":[],"scpoi_flag":[],"t_box_flag":[],"date_time_now":"saved timestamp"}
+            """;
+        string? payloadHash=ArmyProgressionRules.NativeSaveFingerprint(payload);
+        Check(payloadHash?.Length==64,"complete native payload identity");
+        string reordered="""
+            { "date_time_now":"saved timestamp", "t_box_flag":[],"scpoi_flag":[],"event_flag":[],"town_flag":[],"chara_flag":[1,2],"party_data":{"gold":25},"chara_data":{},"war_data":{},"game_data":{"play_time":[1,2,3]},"version":1 }
+            """;
+        Check(payloadHash==ArmyProgressionRules.NativeSaveFingerprint(reordered),"JSON formatting and property order cannot orphan the same native snapshot");
+        Check(payloadHash!=ArmyProgressionRules.NativeSaveFingerprint(payload.Replace("gold\":25","gold\":26")),"native inventory/currency content remains part of identity");
+        Check(payloadHash!=ArmyProgressionRules.NativeSaveFingerprint(payload.Replace("saved timestamp","other timestamp")),"native snapshot metadata is not discarded to guess campaign ownership");
+        Check(payloadHash!=ArmyProgressionRules.NativeSaveFingerprint(payload.Replace("[1,2]","[2,1]")),"flag array order remains significant");
+        Check(ArmyProgressionRules.NativeSaveFingerprint("{}") == null && ArmyProgressionRules.NativeSaveFingerprint("broken") == null,"non-campaign/corrupt payload cannot bind progression");
+        Check(ArmyProgressionRules.NativeSaveFingerprint(payload.Replace("\"gold\":25","\"gold\":25,\"gold\":26"))==null,"ambiguous duplicate JSON fields rejected");
         var start=new ReachablePlacement.Tile(3,3);
         var plan=ReachablePlacement.Find(25,25,start,4,(_,_)=>true,(_,_)=>true);
         Check(plan?.Objects.Length==4 && plan.Approaches.Length==4,"complete reachable plan");

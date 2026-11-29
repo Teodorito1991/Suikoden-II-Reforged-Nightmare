@@ -175,6 +175,7 @@ internal static class NativePhysicalReactionCommitPatch
             !w.pm_data.Any(p=>p?.Pointer==__instance.Pointer)) return;
         bool magic=NativeMagicReactionCommitPatch.Matches(__instance,action_data,mokuhyo);
         var target=w.pm_data[mokuhyo];
+        NativeIntegrationEvidence.Reaction(w,__instance,action_data,target,__result,magic);
         if (__instance.IsPlayer && __instance.TryCast<BattlePlayerCharacter>() is {} player)
         {
             // Unknown command/action ownership retains the native reaction.

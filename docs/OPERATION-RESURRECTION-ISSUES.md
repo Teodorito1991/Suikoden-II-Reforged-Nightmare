@@ -38,6 +38,11 @@ Actual animated phase and multihit acceptance remains BLOCKED.
 See [current evidence and limits](OPERATION-RESURRECTION-REPORT.md). No source fix
 or managed result promotes a feature to rendered/gameplay acceptance.
 
+`.3` runtime / `.4` source follow-up: [normal Guild wiring, save fencing and native save/reload](NATIVE-INTEGRATION-COMPLETION.md)
+now have copied-runtime evidence. Actor admission and normal in-world return remain
+blocked. Actual interrupted transitions have managed coverage only; no artificial
+failure or repaired-coordinate snapshot is labelled native recovery.
+
 RES-13 (P1 diagnostic SOURCE CONFIRMED): the private map probe read a lazy chapter
 singleton during boot, potentially constructing native state. An abstract Chapter
 creation warning was observed; causation of the startup stall is not established.
@@ -61,3 +66,12 @@ matching original cached vc12 source and per-variant fingerprints, rejecting any
 unknown ownership. Keep full-width controller snapshot values and `b_townno`.
 Settle only on a subsequent expected owned idle field, including the castle return;
 `EventInit` alone never releases the fence. Native fault still requires reload.
+
+
+RES-16 (P1, NATIVE OBSERVATION .3): native save and title/reload completed, but
+the written progression snapshot was not selected (Current had no saved metadata
+and matched no persisted snapshot). The introductory drill earned no XP, so no
+XP loss is alleged. .4 binds successful frozen snapshots to complete canonical
+native save/load JSON, retaining exact legacy lookup and existing owner/retention/
+write-block protections. Managed and native-payload-format checks pass. Native
+save/reload of .4 and an earned commander award remain pending, not accepted.

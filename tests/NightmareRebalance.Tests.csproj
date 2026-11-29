@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup>
+ <Compile Include="../src/NightmareRebalance/Hall/PortalVisitRules.cs" Link="PortalVisitRules.cs" />
  <Compile Include="../src/NightmareRebalance/Combat/PendingActionEffects.cs" Link="PendingActionEffects.cs" />
  <Compile Include="../src/NightmareRebalance/Guild/ReachablePlacement.cs" Link="ReachablePlacement.cs" />
  <Compile Include="../src/NightmareRebalance/War/TrainingPersistenceRules.cs" Link="TrainingPersistenceRules.cs" />

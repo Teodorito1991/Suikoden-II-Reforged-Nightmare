@@ -37,7 +37,7 @@ internal sealed class NativeActionEffects
         Reforged2Runtime.DiscardActionEffects(Work.Pointer,Action.Pointer,Actor.Pointer);
         NightmareReworkRuntime.DiscardActionEffects(Work.Pointer,Action.Pointer,Actor.Pointer);
     }
-    internal void End() {ClearPending();Current=Previous;}
+    internal void End() {ClearPending();Current=Previous;NativeIntegrationEvidence.ScopeEnded();}
 }
 
 [HarmonyPatch(typeof(PM_DATA),nameof(PM_DATA.GetActionData))]

@@ -1,6 +1,18 @@
 # Known issues and validation limits
 
-## Current repair candidate — 9.0.1-resurrection.2
+## Current repair candidate — 9.0.1-resurrection.4
+
+- [Current integration evidence](docs/NATIVE-INTEGRATION-COMPLETION.md): normal copied Guild portal entry and native post-return save/reload passed on the separately retained .3 DLL. A private observer still requests the production return API; this is not a finished player-facing dungeon loop.
+- The initialized entrance has zero person-sprite entries. Native actor admission stays disabled; no borrowed castle sprite, invisible placeholder or guessed interaction position is admitted.
+- Saving is deliberately unavailable during the copied experimental visit because its castle return position is not persisted. Only verified castle settlement releases that session fence. Talisman/vanilla-exit behaviour and actual interrupted-transfer recovery remain unplayed.
+- The logical menu Spire is not a walkable dungeon. Its guardian rendered and escaped cleanly on the combined candidate, but there was no prepared-party earned victory or actual damage sequence. Commander XP persistence is still unobserved: the automated run selected Standard introduction, which produced no qualifying reward.
+- The .3 native save loaded, but its written sidecar snapshot was not selected on reload. No earned XP existed to establish actual XP loss. The .4 fix associates the complete original save/load JSON instead of differently initialized runtime records. Managed and payload-format checks pass; the owner deferred the save-only native check. Do not promote this changed hash to native persistence acceptance.
+- Normal Steam gameplay, existing profiles and save bytes were not changed. Copied integration requires its private capability; actor/room admission stays unavailable even when config opt-ins are true. Full native production audit, actual damage/reaction playback and five-resolution overlay acceptance remain pending.
+
+## Earlier .2 repair observations (historical scope)
+
+The following findings describe the earlier repair. They do not supersede the
+.3 observations or claim acceptance of the current .4 DLL.
 
 - The old portal's transition defect is identified: `MachiOutCom` does not launch a map change, and its forced arrival variant differs from the original default. The replacement adapter passed a genuine copied-runtime castle/Sindar/castle reference with movement and Guild reopening. Normal Guild portal/fence handling and the added dungeon interactions remain unaccepted and unavailable.
 - The corrected unloaded probe now loads all eight maps and verifies Sindar's native default arrival bounds. A separate rendered reference round trip preserves the compared flags/war/character/party state, but does not verify added-actor walkability, sprite ownership or every original trigger. Native location bookkeeping fields changed; downstream talisman/save/reload behavior remains unaccepted. The earlier headless stall has ended; Guild preview attempts still recorded zero repaints, with no new visual acceptance.

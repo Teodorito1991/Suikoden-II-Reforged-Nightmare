@@ -99,6 +99,11 @@ internal sealed class CastleDialogueSession
 internal static class CastleDialogueScripts
 {
     internal static bool WalkableDungeonEnabled;
+    internal static bool PortalIntegrationEnabled;
+
+    internal static DialogueScript SindarPortalConfirmation() => new("Sindar Portal", "Experimental entrance visit",
+        new[] { "Visit the original Sindar entrance. Added dungeon objects are not available.\nReturn to the castle before saving; the return position lasts only for this visit." },
+        new[] { new DialogueChoiceSpec("Visit Sindar entrance", "warp-sajah-confirm"), new DialogueChoiceSpec("Cancel", "close") });
 
     internal static DialogueScript Build(CastleNpcRole role, ArmyLedgerState ledger, bool towerPendingDraft, int towerFloor) => role switch
     {
@@ -132,6 +137,8 @@ internal static class CastleDialogueScripts
         }
 
         var choices = new List<DialogueChoiceSpec>(8);
+        if (PortalIntegrationEnabled)
+            choices.Add(new DialogueChoiceSpec("Visit Sindar entrance (experimental)", "warp-sajah"));
         string sajahTag = ledger.CirculatingCycleRank > 0 ? $" [Cycle {ledger.CirculatingCycleRank}]" : " [6-Floor Dungeon]";
         if (WalkableDungeonEnabled)
         {

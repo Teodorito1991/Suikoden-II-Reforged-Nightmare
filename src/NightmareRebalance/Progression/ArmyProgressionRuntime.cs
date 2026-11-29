@@ -78,12 +78,12 @@ internal static class ArmyProgressionRuntime
             Plugin.Logger.LogWarning("Army progression ledger write skipped/failed: " + (error ?? "unknown error"));
     }
 
-    internal static ArmyProgressionRules.PendingCampaignSave? CapturePendingSave(string path)
+    internal static ArmyProgressionRules.PendingCampaignSave? CapturePendingSave(string path, string? nativeJson = null)
     {
         if (!Enabled && !SynergyEnabled) return null;
         if (!TrainingPersistenceRules.IsCampaignPath(path)) return null;
         var game = Framework.Singleton<GAME_WORK>.instance;
-        string? hash = ComputeLiveFingerprint(game);
+        string? hash = nativeJson == null ? ComputeLiveFingerprint(game) : ArmyProgressionRules.NativeSaveFingerprint(nativeJson);
         if (hash == null || game?.game_data == null) return null;
         IntPtr owner = game.game_data.Pointer;
         lock (Sync)
@@ -138,12 +138,16 @@ internal static class ArmyProgressionRuntime
         }
     }
 
-    internal static void ObserveCampaignLoad()
+    internal static void ObserveCampaignLoad(string? nativePayloadHash = null)
     {
         var game = Framework.Singleton<GAME_WORK>.instance;
-        string? hash = ComputeLiveFingerprint(game);
+        string? hash = nativePayloadHash;
+        string? legacyHash = ComputeLiveFingerprint(game);
+        bool nativeMatch;
         lock (Sync)
         {
+            nativeMatch = hash != null && index.Snapshots.ContainsKey(hash);
+            if (!nativeMatch) hash = legacyHash; // Exact legacy match only; never slot/name fallback.
             boundCampaignOwner = game?.game_data?.Pointer ?? IntPtr.Zero;
             Current = ArmyProgressionRules.ResolveSnapshot(index, hash);
             LastAwardNotice = "";
@@ -152,6 +156,9 @@ internal static class ArmyProgressionRuntime
         SuperbossRuntime.ClearBattle();
         CirculatingPathsRuntime.ResetRun();
         WalkableDungeonRuntime.ClearOnCampaignLoad();
+        if (Enabled || SynergyEnabled)
+            Plugin.Logger.LogInfo(nativeMatch ? "Army progression: native save payload snapshot restored." :
+                "Army progression: no native-payload association; exact legacy lookup retained. No other slot imported.");
         if (hash != null && (Enabled || SynergyEnabled))
             Plugin.Debug($"Army progression loaded for {hash[..12]}...: {Current.Commanders.Count} commanders, {Current.TotalDrillsWon} drills won.");
     }

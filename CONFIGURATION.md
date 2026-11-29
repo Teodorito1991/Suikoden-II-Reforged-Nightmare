@@ -1,5 +1,22 @@
 # Configuration
 
+## Resurrection integration candidate
+
+Personal configurations are never migrated or overwritten by these changes.
+`EnableExperimentalSindarDungeonWarp` and room-NPC experiments remain false in
+the supplied profiles. The queued Guild portal additionally requires the marked,
+guarded copied integration runtime; enabling a config key alone does not open it.
+No added walkable-dungeon actor is available. The logical Spire menu is separate.
+
+Army Progression remains opt-in. The `.4` sidecar fix associates successful
+native saves with their complete serialized payload, not a reused slot or display
+name. It keeps the existing sidecar format, frozen completion callbacks, retention
+and corrupt-write protections; original save bytes stay untouched. Exact legacy
+snapshots can still resolve, but an unmatched legacy snapshot is not guessed or
+imported. Native save/reload acceptance of this fix remains pending, and an earned
+commander award/save/reload has not been accepted in this pass.
+[Evidence and test scope](docs/NATIVE-INTEGRATION-COMPLETION.md).
+
 ## Current v1.55 Full Content story tactics
 
 The Full profile now sets boss-tactics.json EnableMajorBosses=true (Lucia1/2 and
