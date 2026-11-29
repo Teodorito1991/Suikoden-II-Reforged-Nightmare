@@ -58,7 +58,24 @@ public sealed class NativeMapInspectionProbe : MonoBehaviour
                     Collision=map==null?null:NativeCollisionSampler.Inspect(map,256)
                 });
             }
-            rows.Add(new {Id=Maps[index],NativeLoaded=true,FieldInitialized=false,Variants=variants,
+            object? arrival = null;
+            if (Maps[index] == WalkableDungeonRuntime.DungeonMapId)
+            {
+                var ids = MachiLoader.GetMachiIDList();
+                var matches = new List<(int Area, int Town)>();
+                for (int a = 0; a < ids.Count; a++)
+                    for (int t = 0; t < ids[a].Count; t++)
+                        if (ids[a][t] == Maps[index]) matches.Add((a, t));
+                if (matches.Count != 1) throw new InvalidDataException("Ambiguous native dungeon map-table identity.");
+                var d = NativeFieldMapChange.DefaultArrival(matches[0].Area, matches[0].Town);
+                if (d.Variant >= source.eventdata.mapeventdat.Count || source.eventdata.mapeventdat[d.Variant] is not {} ev ||
+                    ev.mapno >= source.map.Count || source.map[ev.mapno] is not {} renderMap ||
+                    d.X >= renderMap.maxw || d.Y >= renderMap.maxh)
+                    throw new InvalidDataException("Native default arrival does not match original map bounds.");
+                arrival = new { d.Area, d.Town, d.Variant, d.X, d.Y, RenderMap = ev.mapno,
+                    CanonicalNativeTable = true, BoundsChecked = true, TraversalVerified = false };
+            }
+            rows.Add(new {Id=Maps[index],NativeLoaded=true,FieldInitialized=false,DefaultArrival=arrival,Variants=variants,
                 Sprites=source.epersondat?.Take(128).Select(p=>new {p.fp_no,Id=p.hito_opd_table?.id,Path=p.hito_opd_table?.path,Animations=p.hito_opd_table?.anime_kazu,Patterns=p.hito_opd_table?.pattern_kazu}).ToArray()});
             Addressables.Release(pending);pending=null;index++;
         }

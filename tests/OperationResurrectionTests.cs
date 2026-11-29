@@ -37,7 +37,7 @@ internal static class OperationResurrectionTests
         }
         finally {Directory.Delete(root,true);}
         var guard=new WarpTransitionGuard();
-        var snap=new WarpCoordinateSnapshot(10,6,3,10,6,3,0,false,10,6,3,7,8,9,232,240,true);
+        var snap=new WarpCoordinateSnapshot(10,6,3,10,6,3,0,false,10,6,3,255,255,9,40000,-40000,true,255);
         WarpCoordinateSnapshot restored=default;
         Check(!guard.TryExecute(snap,()=>throw new Exception("prepare"),()=>{},s=>restored=s,out _),"preparation failure reported");
         Check(restored==snap && !guard.TransitionPending,"all snapshot values restored");

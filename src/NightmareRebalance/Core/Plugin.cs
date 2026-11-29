@@ -14,7 +14,7 @@ namespace NightmareRebalance;
 [BepInDependency("s2_character_mod", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string BuildLabel = "9.0.1-resurrection.1";
+    internal const string BuildLabel = "9.0.1-resurrection.2";
     public const string Id = "nightmare.suikoden2.reforged";
     internal static Settings Options = null!;
     internal static ManualLogSource Logger = null!;

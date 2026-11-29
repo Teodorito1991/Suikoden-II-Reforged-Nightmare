@@ -185,7 +185,7 @@ internal readonly record struct WarpCoordinateSnapshot(
     int MachiArea, int MachiTown, int MachiMap, int MachiCtyp,
     bool DungeonModeActive, int ReturnAno, int ReturnVno, int ReturnMno,
     int PreviousArea = 0, int PreviousTown = 0, int OutStep = 0,
-    int PlayerX = 0, int PlayerY = 0, bool SnapPending = false);
+    int PlayerX = 0, int PlayerY = 0, bool SnapPending = false, int BackgroundTown = 0);
 
 internal sealed class WarpTransitionGuard
 {

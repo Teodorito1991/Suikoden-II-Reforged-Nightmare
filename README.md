@@ -10,8 +10,8 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.0.1-resurrection.1` | Deterministic repair candidate; managed/profile checks pass; final native/rendered acceptance blocked | [Repair report](docs/OPERATION-RESURRECTION-REPORT.md) · [Issue register](docs/OPERATION-RESURRECTION-ISSUES.md) |
-| **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; last startup log Phoenix.4 | Not replaced by the repair candidate; personal configuration and save files unchanged | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
+| **Latest Source (Development)** | `9.0.1-resurrection.2` | Native reference castle/Sindar round trip passed; added dungeon interactions remain disabled | [Repair report](docs/OPERATION-RESURRECTION-REPORT.md) · [Issue register](docs/OPERATION-RESURRECTION-ISSUES.md) |
+| **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
@@ -26,10 +26,10 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed rules/buffer coverage and static native call review; action ownership repaired | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
 | **Sindar Spire Gauntlet (6 Logical Stages, 8 Red Orbs, Puzzles, Shrines)** | Accessible through main Guild → Sindar & Secret Trials | Managed rules & dialogue tests | **Mod-authored 6-stage logical gauntlet inspired by Sajah cut-dungeon lore** — NOT recovered original cut maps or 6 distinct native floors |
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
-| **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | Partial native asset survey + managed rollback/fence/planner checks | Portal and on-foot injection unavailable pending footprint, sprites, triggers and return validation |
+| **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | Eight native asset loads and rendered reference entry/return; added actors unverified | Portal and on-foot injection unavailable pending footprint, sprites, triggers and return validation |
 
-The repair DLL SHA256 is `EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39`. It has no current-hash rendered or
-player-earned acceptance. See the repair report before considering installation.
+The repair DLL SHA256 is `22709D5678AA66DA73E130E376EBA91F2623D4A9BA3015EC3BB7156366A38C95`. It has current-hash reference-map rendering/return and owner movement/Guild evidence,
+not completed dungeon or wider combat/save acceptance. See the repair report before installation.
 No installable artifact or release is published.
 
 ---

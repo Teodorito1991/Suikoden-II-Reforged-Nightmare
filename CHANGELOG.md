@@ -1,5 +1,26 @@
 # Development history
 
+## 9.0.1-resurrection.2 — Sindar transition correction, still disabled
+
+- Confirmed that the old `MachiOutCom` portal call only invalidates a town marker;
+  it does not start native map loading. Replaced the dormant entry/return code with
+  an adapter for native map-change preparation, step 31 and `EventGameWorkSet`.
+  No event interpreter or command bytecode is fabricated.
+- Native default-arrival lookup selects original `vc12` variant 0 at 304,536,
+  rather than forcing variant 1. Return records the actual castle player position.
+  Native cache-owner fields are no longer assigned by the portal.
+- Added exact cached-source provenance before actor injection, full-width snapshot
+  restoration including `b_townno`, and settlement on the subsequent owned idle
+  field rather than inside `EventInit`.
+- Copied-runtime startup and all eight original map asset inspections passed on
+  this hash; the original default arrival exists and is in bounds. Owner normal
+  castle-door evidence belongs to the preceding `.1` DLL. The subsequent copied reference on this DLL rendered
+  Sindar, returned to the castle and passed owner movement/Guild checks. Compared
+  flags/war/character/party matched; native location/timer fields changed. This
+  does not accept the added actors or complete dungeon lifecycle.
+- Both native scene gates remain unavailable. No Steam installation, personal
+  configuration change, beta, release or playable-dungeon claim.
+
 ## 9.0.1-resurrection.1 — repair candidate (28 November 2026)
 
 - Observable ledger recovery: failed primary repair preserves the valid backup and blocks writes.

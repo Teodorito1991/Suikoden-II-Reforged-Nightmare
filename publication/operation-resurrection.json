@@ -1,7 +1,7 @@
 {
-  "version": "9.0.1-resurrection.1",
+  "version": "9.0.1-resurrection.2",
   "baseline": "f7badfff55de3ac6394394ae9953238352134d7f",
-  "dllSha256": "EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39",
+  "dllSha256": "22709D5678AA66DA73E130E376EBA91F2623D4A9BA3015EC3BB7156366A38C95",
   "steamInstalled": false,
   "deterministicReleaseBuilds": 2,
   "managedRepairChecks": 34,
@@ -9,14 +9,14 @@
   "freshFullRepairProfiles": "PASS",
   "publicationAudit": "PASS",
   "exactBuildNativeAcceptance": false,
-  "nativeEvidence": "Earlier unloaded map assets and bounded point calls only; partial probe failed at event budget. Final native run blocked by a stalled intermediate copied startup.",
+  "nativeEvidence": "Exact .2 native default-arrival lookup and rendered copied castle/Sindar/castle reference passed; private observer directly invokes adapter. Added dungeon interactions remain disabled.",
   "renderedAcceptance": false,
   "gameplayAcceptance": false,
   "nativePersistenceAcceptance": false,
   "nativeDungeonAdmission": "unavailable",
   "nativeRoomPlacementAdmission": "unavailable",
   "mainGuildLogicalServices": "retained; additional routing managed-tested",
-  "originalManifestEntriesUnchanged": 42,
+  "originalManifestEntriesUnchanged": 41,
   "publicReleasePublished": false,
   "ci": "Exact source commit result must be verified separately; see git delivery receipt.",
   "priorSourceCi": {
@@ -24,5 +24,48 @@
     "run": 46168931867,
     "conclusion": "success"
   },
-  "diagnosticCorrection": "Removed lazy chapter singleton read; graphical retry timed out; corrected probe runtime acceptance pending."
+  "diagnosticCorrection": "Exact .2 native lookup and reference executed; two auxiliary private Object.name observer errors documented.",
+  "originalManifestNote": "One native save differs from the old manifest after intervening owner activity; no restoration and no original-path writes by this repair.",
+  "replacementMapTransition": "Genuine private reference entry and return passed; normal Guild handoff/warp-fence acceptance still pending.",
+  "defaultArrival": {
+    "map": "vc12",
+    "area": 2,
+    "town": 11,
+    "variant": 0,
+    "x": 304,
+    "y": 536,
+    "renderMap": 0,
+    "boundsChecked": true,
+    "traversalVerified": false
+  },
+  "exactBuildNativeStartup": "PASS: unloaded inspection, not gameplay or full production-audit acceptance",
+  "graphicalPreview": "UNVERIFIED: zero repaints/screens in attempted previews",
+  "historicalDoorEvidence": {
+    "version": "9.0.1-resurrection.1",
+    "dllSha256": "EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39",
+    "normalDoorReturnObserved": true,
+    "dungeonTransitionObserved": false
+  },
+  "fullBuildAcceptance": false,
+  "nativeReference": {
+    "entry": true,
+    "return": true,
+    "movementAndGuildOwnerCheck": true,
+    "fiveFlagArraysMatched": true,
+    "warCharacterPartyMatched": true,
+    "copiedAutosaveWritesDuringReference": 1,
+    "gameDataChangedPaths": [
+      "s_area_no",
+      "s_town_no",
+      "s_x",
+      "s_y",
+      "play_time",
+      "event_time"
+    ],
+    "saveReloadOfRouteAccepted": false,
+    "normalGuildPortalAccepted": false,
+    "dungeonNodesAccepted": false
+  },
+  "renderedSceneReferenceAcceptance": true,
+  "newGuildServicePagesVisualAcceptance": false
 }

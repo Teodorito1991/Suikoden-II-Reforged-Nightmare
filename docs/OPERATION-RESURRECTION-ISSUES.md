@@ -42,4 +42,22 @@ RES-13 (P1 diagnostic SOURCE CONFIRMED): the private map probe read a lazy chapt
 singleton during boot, potentially constructing native state. An abstract Chapter
 creation warning was observed; causation of the startup stall is not established.
 Replaced with existing system-state reads and Main-scene gating, keeping the time
-budget active. Compile verification only; corrected native retry remains BLOCKED.
+budget active. Corrected exact `.2` native retry now passes all eight asset loads
+and exits normally; this does not establish the cause of the earlier stall.
+
+RES-14 (P1, SOURCE CONFIRMED): the old portal invokes `MachiOutCom`, which only
+invalidates `b_townno`. It does not enter the native map-change state machine.
+The code also forces variant 1; the actual native default is variant 0 at304,536.
+The replacement uses original map-change helpers, step31 and `EventGameWorkSet`
+on the genuine idle interpreter, retaining native loader/cache ownership. It is
+compiled and passed a private native reference entry/return with owner movement/
+Guild evidence. Normal Guild handoff/fence and added actors remain unaccepted;
+scene admission stays false. Flag/war/character/party comparisons match; location
+bookkeeping/timers differ. Talisman/save/reload behavior remains an explicit gap.
+
+RES-15 (P1, SOURCE CONFIRMED): comparing destination coordinates is insufficient
+before injection; a stale source asset could receive dungeon edits. Require the
+matching original cached vc12 source and per-variant fingerprints, rejecting any
+unknown ownership. Keep full-width controller snapshot values and `b_townno`.
+Settle only on a subsequent expected owned idle field, including the castle return;
+`EventInit` alone never releases the fence. Native fault still requires reload.

@@ -48,14 +48,20 @@ source references and player-facing artifacts.
 
 ## Operation Resurrection — current source repair candidate
 
-9.0.1-resurrection.1; read docs/OPERATION-RESURRECTION-REPORT.md and issue register.
+9.0.1-resurrection.2; read docs/OPERATION-RESURRECTION-REPORT.md and issue register.
 Managed/profile/deterministic build evidence is not native gameplay acceptance.
 Native dungeon and room placement admission remain unavailable; preserve logical
 Guild services. Do not reopen scene gates on the basis of unloaded asset scans.
-Original Steam hash449A…1A4 and personal configs/saves are unchanged; no installation
-is authorized by this repair. A copied headless startup stalled with no window;
-do not force-close it. Complete exact-build native/graphics/combat/save checks after
-normal shutdown. Preserve historical acceptance and source-only publication policy.
+Original Steam hash449A…1A4 and personal configs are not replaced; no installation
+is authorized by this repair. One original save differs from the old hash manifest
+after owner Steam activity; do not restore or overwrite it. Corrected unloaded
+startup/map probe passed on .2 and quit normally; owner castle-door evidence is .1.
+Native default arrival is vc12 variant0 at304,536. The adapter passed a genuine private reference entry/return, with rendered maps
+and owner movement/Guild reopening. Compared flags/war/character/party matched;
+location bookkeeping/timers changed. Guild handoff/fence, talisman/reload and
+added dungeon nodes are not accepted. Keep both scene gates unavailable. Do not
+turn the reference result into permission for NPC insertion or a fixed-dungeon claim.
+Preserve historical acceptance and source-only publication policy.
 
 ## Owner installation — exact v1.55 retained
 

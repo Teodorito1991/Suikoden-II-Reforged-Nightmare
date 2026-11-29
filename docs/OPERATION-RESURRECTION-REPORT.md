@@ -1,5 +1,87 @@
 # Operation Resurrection — repair result and acceptance gates
 
+## Current follow-up — 29 November 2026
+
+Development **9.0.1-resurrection.2**, DLL SHA256:
+`22709D5678AA66DA73E130E376EBA91F2623D4A9BA3015EC3BB7156366A38C95`.
+Two Release output directories match; zero warnings/errors. Retained managed
+suite and 34 repair checks pass. No Steam installation or playable release.
+
+**A real native castle → Sindar → castle reference round trip passed on this
+hash. The walkable dungeon's added interactions are still unavailable.**
+
+### Root cause and correction
+
+The original `MachiOutCom` call only writes the invalid-town marker; it does not
+request map loading. Old portal code changed coordinates while remaining at field
+step 20. It also forced variant 1 and assigned native cache-owner fields itself.
+The replacement follows original force-change preparation and step 31, uses the
+existing field interpreter's `EventGameWorkSet`, preserves native cache ownership,
+and records the actual player position for castle return. It neither fabricates
+command bytecode nor calls `MachiInit` to force success.
+
+The corrected unloaded probe completed all eight original map loads in 2,991 ms
+on this DLL and exited normally. The native map table resolves `vc12` to area 2/
+town 11, default variant 0, arrival 304,536, render map 0. Original asset bounds
+agree. Metadata alone was not used as route acceptance.
+
+### Genuine reference execution
+
+A private observer in the marked copied runtime invoked the adapter on a normally
+loaded idle headquarters field. Native progression included step31 → step32 and
+native asset/scene initialization. The same `MACHICON` remained owned; `EVENTCON`
+and map asset identities changed. The real `vc12` map and player rendered at the
+native arrival, source-cache provenance matched, and the original adapter returned
+to `vk07` variant3 at192,240. Native scene screenshots were inspected locally;
+no original assets or screenshots are uploaded. The owner then walked, opened the
+Guild and closed it successfully. No boss, battle or dungeon node was injected.
+
+Before/after snapshots at Sindar and at the castle matched all five protected flag
+arrays plus war, character and party records. The full game-data diff contained
+`s_area_no`, `s_town_no`, `s_x`, `s_y`, play time and event timers. These location
+bookkeeping fields were not restored or suppressed. Their downstream save/reload
+and talisman behavior is not separately accepted; do not claim byte-identical
+campaign state or zero transient native writes. One ordinary autosave wrote to
+the copied save tree during the reference. Further normal writes occurred while
+the owner checked controls. No original save path was written by the test.
+
+The first entry reached Sindar but the private observer read an already-released
+castle asset's name, stopping automatic return. The corrected route observer
+completed the second run. An auxiliary map-snapshot observer still logged two
+`Object.name` exceptions at the transition boundaries; those originated in the
+private diagnostic, not the production adapter. Its private guard is corrected
+for future runs. This is not an error-free whole-application certification.
+
+### Remaining gates and preservation
+
+The reference invokes the production adapter directly from the private observer;
+it does **not** accept the normal Guild dialogue handoff, production warp save
+fence, four added actors, footprint/occlusion, puzzles, guardian combat or floor
+progression. Native default arrival is a reference entrance, not approval of a
+four-node layout there. Both native scene admission gates remain false.
+
+Graphical launcher previews still recorded zero GUI repaints/screens despite
+frame/cursor/font loading. Normal loaded-field Guild opening now has owner evidence,
+not blanket visual acceptance of every new service page or battle overlay. Native
+combat/persistence acceptance of the wider repair remains pending. Earlier stalled
+processes ended normally; no force-close was performed.
+
+The original plugin hash remains `449A…1A4` (latest observed startup Phoenix.5);
+personal configuration was not edited. One native save differs from the old
+42-file manifest after intervening owner Steam use. Do not report full equality
+or restore it. No personal saves were used for the protected reference. The
+preceding `.1` hash `EC55…EF39` remains preserved separately with its historical
+castle-door observations; the earlier wrong manual village slot was corrected.
+
+Next gate: safely owned in-world interaction resources and actual traversable
+placement, then production Guild entry/return and saving. Do not reopen the
+walkable dungeon merely because the reference route now works.
+
+## Preserved earlier repair record — `.1`
+
+The following records the earlier state and is superseded by the follow-up above
+where startup/probe availability or current hashes differ.
+
 28–29 November 2026. Baseline `f7badfff55de3ac6394394ae9953238352134d7f`.
 Development candidate: **9.0.1-resurrection.1**. DLL SHA256:
 `EC55A2DC02F8C5D952C7DFDA3C051BB4FA0DB5760D9E9DE82D5A133A4284EF39`.

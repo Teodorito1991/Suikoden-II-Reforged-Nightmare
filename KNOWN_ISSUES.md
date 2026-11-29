@@ -1,12 +1,15 @@
 # Known issues and validation limits
 
-## Current repair candidate — 9.0.1-resurrection.1
+## Current repair candidate — 9.0.1-resurrection.2
+
+- The old portal's transition defect is identified: `MachiOutCom` does not launch a map change, and its forced arrival variant differs from the original default. The replacement adapter passed a genuine copied-runtime castle/Sindar/castle reference with movement and Guild reopening. Normal Guild portal/fence handling and the added dungeon interactions remain unaccepted and unavailable.
+- The corrected unloaded probe now loads all eight maps and verifies Sindar's native default arrival bounds. A separate rendered reference round trip preserves the compared flags/war/character/party state, but does not verify added-actor walkability, sprite ownership or every original trigger. Native location bookkeeping fields changed; downstream talisman/save/reload behavior remains unaccepted. The earlier headless stall has ended; Guild preview attempts still recorded zero repaints, with no new visual acceptance.
 
 - **Not gameplay-certified or installed.** Managed/profile/build verification does not prove the new reaction hooks in animated combat or native sidecar persistence.
 - Native Sindar portal/on-foot injection and six-room NPC placement are unavailable even when their experimental opt-ins are true. Footprint, sprites, connected player access, native triggers and return remain unverified. The main Guild offers logical Spire, Tower/Codex and Quartermaster access instead.
 - Pending combat effects now require an owned original physical/normal-magic action. Unsupported or nested action contexts retain native behavior; some optional bonuses may be unavailable there until traced.
 - Multihit/AoE/counter semantics and optional-boss phase timing require a genuine combined-build combat sample. Reaction construction is not animated landed-hit proof.
-- Final native audit, five-resolution battle-overlay checks and native save/reload are BLOCKED: the 29 November graphical copied retry also timed out with no visible window. A lazy-singleton read in the diagnostic was corrected, but its runtime effect is unverified. No force-close was used.
+- Full native production audit, five-resolution battle-overlay checks and native save/reload remain unverified. Corrected diagnostic startup/map loading now passes; graphical Guild previews still produce zero repaints. This does not establish the cause of the earlier stall. No force-close was used.
 - Failed sidecar primary repair is visible and blocks ledger writes; recover the file condition before expecting progression to persist. The valid backup remains intact.
 - A native warp exception cannot be safely undone by restoring coordinates alone; its fault retains the save fence until an actual campaign reload. New native entry is currently unavailable to prevent that risk.
 - All historical reports below retain their original scope/date and are not current status. [Current evidence matrix](docs/OPERATION-RESURRECTION-REPORT.md).
