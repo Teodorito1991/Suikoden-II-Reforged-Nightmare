@@ -36,6 +36,11 @@ walkable dungeon or an accepted earned commander-progression loop.
 See the integration evidence before installation.
 No installable artifact or release is published.
 
+The older First Contact mission already has historical rendered acceptance.
+[Current regression attempt](docs/FIRST-CONTACT-CURRENT-STATUS.md) corrected a
+private startup observer but could not automate Continue; it does not certify
+the `.4` Hall battle loop or change ordinary-player defaults.
+
 ---
 
 ## Key Features

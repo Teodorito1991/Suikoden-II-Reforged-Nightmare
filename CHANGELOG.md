@@ -1,5 +1,15 @@
 # Development history
 
+## First Contact request review — documentation / private diagnostics
+
+- Reconciled the older v1.41 assignment with the existing rendered v1.41/v1.42
+  acceptance. Preserved later Hall content and the unchanged .4 gameplay DLL.
+- Corrected a private observer's startup singleton query, which attempted to
+  construct abstract Chapter. Corrected copied startup renders the original
+  intro/title without that error; compatibility guards remain intact.
+- Current unattended input did not load a campaign. No new Hall fight, victory,
+  defeat, reward or return is claimed. [Exact evidence scope](docs/FIRST-CONTACT-CURRENT-STATUS.md).
+
 ## 9.0.1-resurrection.4 — exact native-payload sidecar association
 
 - Found a real association gap after the .3 copied native save/title/reload:
