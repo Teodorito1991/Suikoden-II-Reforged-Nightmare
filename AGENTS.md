@@ -55,7 +55,14 @@ fence, native write/title/reload and Guild reopening have .3-hash evidence.
 The .4 fix keys sidecar snapshots from the original native save/load JSON;
 managed checks and a real payload-format check pass, but native save/reload
 acceptance of this changed DLL remains pending at the owner's request.
-Return is private-observer initiated, not an accepted in-world interaction. The
+1 December follow-up: exact .4 Pest Rat Original owner win credited20,000 Potch
+and one Poison Orb, returned to Guild, then a repeat entry ended in stock defeat.
+Both outcomes matched flags/war/checked progression and cleaned owned resources.
+Retry recreated Headquarters; owner confirmed movement/Guild. Battles wrote0
+saves; stock Retry wrote1 copied autosave. Read FIRST-CONTACT-CURRENT-STATUS.md.
+This does not accept the sidecar fix, True Nightmare or every Hall encounter.
+No second victory or extra battle is required in this pass; copy closed by owner.
+Sindar portal return is private-observer initiated, not an accepted in-world interaction. The
 initialized destination has zero person sprites. Keep actor/room gates closed;
 do not present the logical Spire menu as a walkable dungeon. Actual damage-playback,
 guardian victory, talisman and earned commander retention are still unobserved.

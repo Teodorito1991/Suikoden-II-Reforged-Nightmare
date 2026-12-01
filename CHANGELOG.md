@@ -1,5 +1,18 @@
 # Development history
 
+## First Contact current-DLL owner acceptance — no rebuild
+
+- On the unchanged 9.0.1-resurrection.4 DLL, Pest Rat Original rendered, fought
+  through original native combat and ended in an earned victory. Credited20,000
+  Potch and one native Poison Orb; returned to captured Guild position and reopened.
+- A repeat entry naturally ended in defeat/stock Game Over, with zero reward.
+  Both outcomes preserved the five flags, war and checked progression, and released
+  owned scene/pack resources. Stock Retry rebuilt Headquarters; movement/Guild worked.
+- No writes during either battle. Retry produced one expected native autosave in
+  the copied tree. No broad flag restoration, forced result or production change.
+- This is one win plus repeat defeat, not two wins, sidecar acceptance or a full
+  v9 combat certificate. [Exact evidence and limits](docs/FIRST-CONTACT-CURRENT-STATUS.md).
+
 ## First Contact request review — documentation / private diagnostics
 
 - Reconciled the older v1.41 assignment with the existing rendered v1.41/v1.42

@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-01",
+  "version": "9.0.1-resurrection.4",
+  "gameplaySourceCommit": "c1b69742169a070697a0db7080fc1fb2abbea9ac",
+  "dllSha256": "BC008258564B43D586E710EDEB825FFABDB3945969D6EB30CB68FBB1A3C3BDD9",
+  "newGameplayBuild": false,
+  "testScope": "Pest Rat Original in guarded disposable runtime; owner played original controls and combat",
+  "victory": {
+    "earned": true,
+    "nativeMonsterHp": 5200,
+    "nativePackRecordConsumed": 1,
+    "potchActuallyCredited": 20000,
+    "poisonOrbSlotDelta": 1,
+    "originalRewardProcessing": true,
+    "guildPositionMatched": true,
+    "guildReopened": true,
+    "flagsMatched": true,
+    "warMatched": true,
+    "checkedProgressionMatched": true,
+    "ownedSceneAndPackCleanupCompleted": true
+  },
+  "repeat": {
+    "sameSessionNoReload": true,
+    "entryAndNativeCombat": true,
+    "earnedResult": "defeat",
+    "nativeChapterResult": 2,
+    "stockGameOver": true,
+    "potchCredited": 0,
+    "poisonOrbSlotDelta": 0,
+    "flagsMatched": true,
+    "warMatched": true,
+    "checkedProgressionMatched": true,
+    "ownedSceneAndPackCleanupCompleted": true,
+    "releasedCombatStateRetired": true
+  },
+  "retry": {
+    "originalRetryUsed": true,
+    "newMapOwnerObserved": true,
+    "ownerConfirmedMovementAndGuild": true,
+    "nativeAutosaveWritesInCopiedTree": 1,
+    "autosaveMapStep": 14,
+    "actualFileChangeObserved": true,
+    "fullDecodedPayloadComparisonPerformed": false
+  },
+  "battleSaveWrites": 0,
+  "resourceScope": {
+    "liveTrialsBorrowedPack": false,
+    "reacquisitionObserved": true,
+    "newLiveBorrowedCacheAcceptance": false,
+    "globalLeakCertificate": false,
+    "ordinaryBattleNoPreserved": -1
+  },
+  "reactionEvidence": {
+    "ownedPhysicalCalculationScopes": 10,
+    "pendingEffectsAtScopeCleanup": 0,
+    "magicReactions": 0,
+    "allOptionalDamageSemanticsCertified": false
+  },
+  "profile": {
+    "armyProgressionEnabled": false,
+    "trueNightmareReworkEnabled": false,
+    "debugProtectionEnabled": false,
+    "selftestsEnabled": false,
+    "experimentalDungeonAndRoomAdmission": false
+  },
+  "limits": [
+    "Only one earned victory; repeat ended in defeat",
+    "Sidecar association and earned commander retention remain unaccepted",
+    "No new acceptance of other Hall entries or wider v9 combat mechanics",
+    "No new live borrowed-pack case",
+    "Retry payload not fully decoded in this run",
+    "Native debug-object/profile warnings remain; no application-wide error-free claim",
+    "JobTempAlloc remaining-allocation warning at normal shutdown; tracked Hall cleanup is not a global leak certificate"
+  ],
+  "preservation": {
+    "steamInstalledOrChanged": false,
+    "originalSaveWrites": false,
+    "publicReleaseOrInstallableBetaPublished": false,
+    "productionDefaultsChanged": false
+  },
+  "ci": "Verify exact documentation commit separately; managed/build evidence is not additional gameplay"
+}

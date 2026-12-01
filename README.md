@@ -10,7 +10,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.0.1-resurrection.4` | Copied Guild portal/fence and native save/reload passed on .3; .4 sidecar association fix awaits native acceptance; dungeon actors remain disabled | [Integration evidence](docs/NATIVE-INTEGRATION-COMPLETION.md) · [Issue register](docs/OPERATION-RESURRECTION-ISSUES.md) |
+| **Latest Source (Development)** | `9.0.1-resurrection.4` | Pest Rat Original: earned win/reward/return, repeat defeat and Retry/Guild recovery passed. Sidecar fix awaits native acceptance; dungeon actors remain disabled | [Current Hall results](docs/FIRST-CONTACT-CURRENT-STATUS.md) · [Integration evidence](docs/NATIVE-INTEGRATION-COMPLETION.md) |
 | **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
@@ -21,6 +21,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | Subsystem | Default | Verification Level | Known Limits / Notes |
 |---|---|---|---|
 | **Core RPG Rebalance, Star Bonds, Hunts, Original Hall (22), Luca Gauntlet, Story Wars, Native Army Training** | Preserved (`config.example.cfg`) | Managed + profile + historical native/gameplay checkpoints (`v1.53`–`v1.55`) | Retains strict `vk07` Hall invariants and untouched native saves |
+| **Pest Rat / Original Echo** | Existing opt-in; copied profile ON for this check | Exact `.4` owner-earned victory, native 20,000 Potch/Poison Orb receipt, return, repeat-entry defeat and Retry/Guild recovery | One win, not two; no whole-Hall or combined tactical-rework certification |
 | **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Managed retention/recovery/frozen-callback checks; .4 complete native-payload identity component checks | Native saves worked on .3, but saved sidecar selection failed. The .4 fix and earned commander-XP retention await native acceptance |
 | **Owned Optional Encounters (Tower of Dunan, 4 Secret Superbosses, Sindar Spire Guardians)** | Opt-in via Castle Hub / Hall | Managed `OptionalEncounterLease` regression tests (exact-once payout, unrelated-battle isolation, abort teardown) | Live in-game boss completion & Tower post-victory heal await copied-runtime playtest |
 | **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed rules/buffer coverage and static native call review; action ownership repaired | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
@@ -29,17 +30,18 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | .3 copied normal-Guild selection, cancellation, native entry/movement, return API, fence and native save/reload passed | Return still privately initiated; no safe destination-backed person sprite. Added dungeon actors stay unavailable |
 
 The `.4` repair DLL SHA256 is `BC008258564B43D586E710EDEB825FFABDB3945969D6EB30CB68FBB1A3C3BDD9`.
-It has deterministic build and managed/component evidence; no native acceptance
-is claimed for this changed hash. The separately retained `.3` DLL has the copied
+It has deterministic build and managed/component evidence plus the narrow Pest
+Rat gameplay acceptance above. The separately retained `.3` DLL has the copied
 portal/native-save and guardian-rendering/Escape evidence. Neither is a completed
 walkable dungeon or an accepted earned commander-progression loop.
 See the integration evidence before installation.
 No installable artifact or release is published.
 
 The older First Contact mission already has historical rendered acceptance.
-[Current regression attempt](docs/FIRST-CONTACT-CURRENT-STATUS.md) corrected a
-private startup observer but could not automate Continue; it does not certify
-the `.4` Hall battle loop or change ordinary-player defaults.
+[Current regression results](docs/FIRST-CONTACT-CURRENT-STATUS.md) now include an
+owner-played Pest Rat win, repeat defeat and Retry recovery after normal loading.
+No ordinary-player defaults or Steam installation were changed. Sidecar persistence,
+the walkable dungeon and wider optional combat changes remain separate gates.
 
 ---
 

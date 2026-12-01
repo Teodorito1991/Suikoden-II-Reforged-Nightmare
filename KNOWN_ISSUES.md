@@ -2,12 +2,13 @@
 
 ## Current repair candidate — 9.0.1-resurrection.4
 
+- [Exact .4 Pest Rat acceptance](docs/FIRST-CONTACT-CURRENT-STATUS.md): earned victory/reward/Guild return, repeat-entry defeat, resource cleanup and Retry/Guild recovery passed. Second victory and live borrowed-pack preservation were not played in this run. This does not certify every Hall trial or the broader optional v9 rework.
 - [Current integration evidence](docs/NATIVE-INTEGRATION-COMPLETION.md): normal copied Guild portal entry and native post-return save/reload passed on the separately retained .3 DLL. A private observer still requests the production return API; this is not a finished player-facing dungeon loop.
 - The initialized entrance has zero person-sprite entries. Native actor admission stays disabled; no borrowed castle sprite, invisible placeholder or guessed interaction position is admitted.
 - Saving is deliberately unavailable during the copied experimental visit because its castle return position is not persisted. Only verified castle settlement releases that session fence. Talisman/vanilla-exit behaviour and actual interrupted-transfer recovery remain unplayed.
 - The logical menu Spire is not a walkable dungeon. Its guardian rendered and escaped cleanly on the combined candidate, but there was no prepared-party earned victory or actual damage sequence. Commander XP persistence is still unobserved: the automated run selected Standard introduction, which produced no qualifying reward.
 - The .3 native save loaded, but its written sidecar snapshot was not selected on reload. No earned XP existed to establish actual XP loss. The .4 fix associates the complete original save/load JSON instead of differently initialized runtime records. Managed and payload-format checks pass; the owner deferred the save-only native check. Do not promote this changed hash to native persistence acceptance.
-- Normal Steam gameplay, existing profiles and save bytes were not changed. Copied integration requires its private capability; actor/room admission stays unavailable even when config opt-ins are true. Full native production audit, actual damage/reaction playback and five-resolution overlay acceptance remain pending.
+- Normal Steam gameplay, existing profiles and original save bytes were not changed. Copied integration requires its private capability; actor/room admission stays unavailable even when config opt-ins are true. Physical native reaction hooks ran in the .4 Pest Rat sample; full native production audit, combined tactical-rework/magic/AoE/counter playback and five-resolution overlay acceptance remain pending.
 
 ## Earlier .2 repair observations (historical scope)
 

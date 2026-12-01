@@ -1,5 +1,10 @@
 # Resurrection — native integration follow-up
 
+Later update, 1 December: [exact .4 Pest Rat results](FIRST-CONTACT-CURRENT-STATUS.md)
+include an owner-earned win, repeat defeat and Retry/Guild recovery. That narrow
+Hall acceptance does not accept the sidecar fix or added walkable dungeon. The
+29 November integration record below retains its original scope.
+
 29 November 2026. Baseline source `8a2659e0cdac481e80c22fb7372596652b1c16e0`.
 Final source candidate **9.0.1-resurrection.4**, SHA256:
 `BC008258564B43D586E710EDEB825FFABDB3945969D6EB30CB68FBB1A3C3BDD9`.
