@@ -44,7 +44,7 @@ internal sealed record CirculatingFloorSpec(
         RetainCombatMain, RetainPhaseCallbacks, false);
 }
 
-// Pure rules for the restored cut Sajah Village late-game dungeon:
+// Mod-authored logical Guild challenge, not the restored walkable Sajah maps:
 // "The Tower of Circulating Paths" (6 floors, 8 Red Orbs, Sindar Puzzles,
 // Secret Shrines & Spire Blessings, 6 Stairwell Guardians with unique mechanics,
 // and the Rune of Circulating Paths summit crystal).

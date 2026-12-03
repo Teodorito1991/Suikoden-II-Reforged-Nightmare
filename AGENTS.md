@@ -46,7 +46,27 @@ source references and player-facing artifacts.
 - Preserve installed development DLLs, configurations and original saves unless
   the current task explicitly authorizes changing them.
 
-## Operation Resurrection — current source repair candidate
+## Current — S2Tower dungeon dependency / Ironclad
+
+9.0.2-s2tower.1 SHA256
+184CE1EE932EDEB1FCC9F9DE9E1DBE7FFEB171B0C0E9DC07375F702833836690.
+Read docs/S2TOWER-INTEGRATION.md and docs/OPERATION-IRONCLAD-REPORT.md. Owner
+explicitly wants the REAL WALKABLE CUT SAJAH DUNGEON, not menu floors or vc12
+ordinary Sindar Ruins. S2Tower0.9.0 by dimirkoden is a separate dependency; keep
+its DLL/art/pack/event data out of Git and packages. Do not copy its implementation
+or claim MIT covers it. Core gameplay uses a soft dependency so missing external
+content does not disable RPG; Full Content's walkable dungeon requires S2Tower.
+Exact package/hash/method-stage compatibility only; do not broaden owner trust.
+Combined copied startup passes, all debug off. No actual tower playthrough or
+NG+ acceptance yet. Steam/personal saves/config unchanged. No Release/beta.
+Retain .4 fallback BC008...BDD9 with genuine native save/earned XP/branch proof;
+retain .5 FA836...6C8D with owner-earned Plague King win, native23000 Potch/item97,
+clean return/protected state and owned cleanup. .5 native new write/reload remains
+pending. Combined tactical completeness is NOT proven. Disk replacement and
+durable publication corrections are included here. Do not repeat accepted fights
+or present logical Spire checks as walkable dungeon evidence.
+
+## Earlier Operation Resurrection — hash-specific reference
 
 9.0.1-resurrection.4; read docs/NATIVE-INTEGRATION-COMPLETION.md, the earlier
 OPERATION-RESURRECTION-REPORT.md and issue register. Preserve the exact .2 artifact.

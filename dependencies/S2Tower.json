@@ -1,0 +1,12 @@
+{
+  "name": "S2Tower - Tower of Circulating Paths",
+  "author": "dimirkoden",
+  "version": "0.9.0",
+  "bepInExGuid": "dimir.s2tower",
+  "requiredFor": "Walkable Sajah dungeon; base RPG remains usable without it",
+  "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/34",
+  "distribution": "Separate original-author download. No DLL, artwork, pack or event data bundled.",
+  "archiveSha256": "48C36C9712560AFCE28558086549F2462121782FF236A09F84B87A47B7F155FF",
+  "dllSha256": "2B09C4DDD543E651E86BD9AFF1B265EEB9DB63F2D16A6EC2491C15FDF6BB6732",
+  "packageSha256": "892E8E4E88F19B0E1D889C5AA02FC950E36B074AAA390EEB3802FD18E0D113FF"
+}

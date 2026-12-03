@@ -236,6 +236,8 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  {
   var state = CastleGuildRuntime.Quest.State;
   string status = preview ? "Presentation preview" : CastleGuildRuntime.Status;
+  if(!preview && (ArmyProgressionRuntime.Enabled || ArmyProgressionRuntime.SynergyEnabled) && ArmyProgressionRuntime.PersistenceNotice.Length!=0)
+   status=ArmyProgressionRuntime.PersistenceNotice;
   string back = developer ? "F10 closes" : page == GuildPage.Services ? "Close" : "Back";
   if (developer) status = HuntGuildRuntime.Message;
 

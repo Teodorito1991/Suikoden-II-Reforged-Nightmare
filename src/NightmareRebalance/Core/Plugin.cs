@@ -7,14 +7,15 @@ using HarmonyLib;
 
 namespace NightmareRebalance;
 
-[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.0.1")]
+[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.0.2")]
+[BepInDependency("dimir.s2tower", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("d3xMachina.suikoden_fix", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("faospark.pkcore", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("nightmare.suikoden2.rebalance", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("s2_character_mod", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string BuildLabel = "9.0.1-resurrection.4";
+    internal const string BuildLabel = "9.0.2-s2tower.1";
     public const string Id = "nightmare.suikoden2.reforged";
     internal static Settings Options = null!;
     internal static ManualLogSource Logger = null!;
@@ -29,6 +30,7 @@ public sealed class Plugin : BasePlugin
         harmony = new Harmony(Id);
         try
         {
+            S2TowerCompatibility.Initialize();
             HallFirstContact.EnabledAtStartup = Options.EnableHallOfEchoes.Value && !UnityEngine.Application.isBatchMode &&
                 CheckPatchTargets(PatchTargets(DeclaredPatchTypes.Where(IsHallPatch)), hallOnly: true);
             if (!CheckCompatibility()) return;
@@ -165,7 +167,7 @@ public sealed class Plugin : BasePlugin
                 Logger.LogWarning("Hall of Echoes disabled: a verified trial patch target is unavailable.");
                 return false;
             }
-            var owners = Harmony.GetPatchInfo(target)?.Owners.Where(o => o != Id).ToArray();
+            var owners = S2TowerCompatibility.ForeignConflicts(target, Id);
             if (owners is not { Length: > 0 }) continue;
             var message = $"overlapping Harmony patch on {target.DeclaringType?.Name}.{target.Name}: {string.Join(", ", owners)}.";
             if (hallOnly) Logger.LogWarning($"Hall of Echoes disabled: {message}");

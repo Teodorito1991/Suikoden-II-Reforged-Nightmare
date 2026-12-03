@@ -1,5 +1,25 @@
 # Development history
 
+## 9.0.2-s2tower.1 — real walkable-dungeon dependency
+
+- Add a separate, credited **S2Tower 0.9.0 by dimirkoden** dependency for Sajah's
+  actual cut dungeon. No third-party code, artwork, pack or event bytes bundled.
+  Include original download, exact package metadata and a no-overwrite installer.
+- Order S2Tower before Reforged; accept only the verified complete package's
+  reviewed shared hooks with debug options off. Unknown hooks and other packages
+  retain fail-closed rejection. Initial Trace-hook overlap was caught and resolved
+  narrowly; both plugins and the isolation guard now load in the protected copy.
+- Guild names the real walkable Sajah destination and labels the old logical
+  Spire as menu content. Existing challenge mechanics/rewards and scene gates
+  remain intact. Tower traversal and New Game+ are not accepted together yet.
+- Include the Ironclad sidecar repair: failed replacement cannot first overwrite
+  the valid backup; memory association publishes only after successful disk
+  write. Failed sidecar writes show a Guild warning without falsifying native
+  save completion. Windows disk-failure/retry regressions pass.
+- Record exact .4 native association, earned nine-commander save/reload/rollback
+  and .5 advanced guardian victory separately from this changed binary's startup.
+  [Dungeon dependency](docs/S2TOWER-INTEGRATION.md) · [Ironclad evidence](docs/OPERATION-IRONCLAD-REPORT.md).
+
 ## First Contact current-DLL owner acceptance — no rebuild
 
 - On the unchanged 9.0.1-resurrection.4 DLL, Pest Rat Original rendered, fought

@@ -24,6 +24,12 @@ was checked independently.
 
 ## Runtime and development
 
+- [S2Tower — Tower of Circulating Paths](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34),
+  **dimirkoden**: separate dependency for the real walkable Sajah dungeon,
+  room artwork, map repairs, guardians, orbs and New Game+. Reviewed 0.9.0.
+  Its code and assets are not bundled, relicensed under MIT or redistributed here.
+  [Installation and evidence](docs/S2TOWER-INTEGRATION.md).
+
 - [BepInEx](https://github.com/BepInEx/BepInEx), LGPL2.1: loader, installed separately.
 - [Il2CppInterop](https://github.com/BepInEx/Il2CppInterop), LGPL3: local interoperation.
 - [HarmonyX](https://github.com/BepInEx/HarmonyX), MIT, building on

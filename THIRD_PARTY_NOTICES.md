@@ -1,5 +1,16 @@
 # License and distribution inventory
 
+## Separately installed S2Tower dependency
+
+The walkable Sajah dungeon requires **S2Tower 0.9.0 by dimirkoden**, available
+from [the original author](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34).
+The DLL, pack, room artwork and event data are not included in this repository
+or licensed under our MIT license. Attribution/dependency listing is not
+permission to copy, modify or redistribute that material. Install the author's
+unmodified package separately. [Exact package and compatibility limits](docs/S2TOWER-INTEGRATION.md).
+
+## Original project and other dependencies
+
 Original mod code/documentation uses MIT with the owner's explicit approval.
 See LICENSE. This does not license KONAMI content, runtime dependencies or screenshots.
 

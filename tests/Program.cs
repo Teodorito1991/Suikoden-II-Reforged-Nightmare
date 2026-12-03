@@ -159,3 +159,4 @@ BossCombatQualityTests.Run();
 ArmyProgressionTests.Run();
 
 OperationResurrectionTests.Run();
+S2TowerDependencyTests.Run();

@@ -1,5 +1,33 @@
 # Known issues and validation limits
 
+## Current — S2Tower dependency and Ironclad follow-up
+
+- **Actual walkable dungeon:** requires the separate unmodified S2Tower 0.9.0
+  package by dimirkoden. Current 9.0.2-s2tower.1 accepts its reviewed shared hooks
+  and both plugins load in the protected copy. Cave entry, room rendering,
+  guardians, post-visit Guild/Hall and dungeon save/reload are not yet accepted
+  together. [Setup and exact package](docs/S2TOWER-INTEGRATION.md).
+- The old logical Spire menu and `vc12` ordinary Sindar warp do **not** restore
+  Sajah's cut dungeon. Old room/actor gates stay closed; no completion claim.
+- S2Tower intentionally saves its dungeon flags and offers a campaign-resetting
+  New Game+ crystal. This is separate from zero-story-write Hall encounters.
+  Reforged progression transfer through that reset is unverified. Debug warps,
+  Trace and one-hit kills must remain off for supported integration.
+- Exact .4 native save association, genuinely earned nine-commander XP retention
+  and old/new save rollback now pass. The sidecar disk-failure fix preserves valid
+  backups and delays in-memory publication until durable write; targeted tests
+  pass. Native save/reload of the changed repair DLL still needs acceptance.
+- Exact .5 Sindar Plague King victory returned, rewarded and cleaned up with
+  protected state unchanged. Ordinary physical/normal magic ownership and shield
+  break/stagger were observed. Charge/Defend, multihit/AoE/counter completeness and
+  ultrawide battle overlays remain unverified. No full-campaign certificate.
+- The disappearing-Riou report stopped after private collision-observer detours
+  were removed, without changing .4/save/profile. Individual hook cause remains
+  unresolved. Other native-script, interop, character 26/30 and shutdown warnings
+  are classified in the [Ironclad report](docs/OPERATION-IRONCLAD-REPORT.md).
+
+Sections below preserve the earlier hash-specific status and its original limits.
+
 ## Current repair candidate — 9.0.1-resurrection.4
 
 - [Exact .4 Pest Rat acceptance](docs/FIRST-CONTACT-CURRENT-STATUS.md): earned victory/reward/Guild return, repeat-entry defeat, resource cleanup and Retry/Guild recovery passed. Second victory and live borrowed-pack preservation were not played in this run. This does not certify every Hall trial or the broader optional v9 rework.

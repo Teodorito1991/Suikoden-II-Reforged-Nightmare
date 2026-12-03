@@ -137,9 +137,10 @@ internal static class CastleDialogueScripts
         }
 
         var choices = new List<DialogueChoiceSpec>(8);
+        choices.Add(new DialogueChoiceSpec("Sajah Tower · Walkable Dungeon", "s2tower-info"));
         if (PortalIntegrationEnabled)
             choices.Add(new DialogueChoiceSpec("Visit Sindar entrance (experimental)", "warp-sajah"));
-        string sajahTag = ledger.CirculatingCycleRank > 0 ? $" [Cycle {ledger.CirculatingCycleRank}]" : " [6-Floor Dungeon]";
+        string sajahTag = ledger.CirculatingCycleRank > 0 ? $" [Cycle {ledger.CirculatingCycleRank}]" : " [6 stages · menu challenge]";
         if (WalkableDungeonEnabled)
         {
             choices.Add(new DialogueChoiceSpec($"Enter Sindar Ruins (Portal Warp){sajahTag}", "warp-sajah"));

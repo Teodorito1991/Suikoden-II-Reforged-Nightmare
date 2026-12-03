@@ -17,6 +17,7 @@ internal static class ArmyProgressionRuntime
     internal static ArmyStance ActiveStance { get; set; } = ArmyStance.Balanced;
     internal static WarMutator ActiveMutator { get; set; } = WarMutator.Standard;
     internal static string LastAwardNotice { get; private set; } = "";
+    internal static string PersistenceNotice { get; private set; } = "";
     static string LedgerPath => Path.Combine(Paths.BepInExRootPath, "NightmareRebalance", "army-ledger.json");
 
     internal static bool Enabled => Plugin.Options?.EnableArmyProgression.Value == true;
@@ -35,6 +36,7 @@ internal static class ArmyProgressionRuntime
             var load = ArmyProgressionRules.LoadIndexFromDisk(LedgerPath);
             index = load.Index;
             ledgerWriteBlocked = load.WriteBlocked;
+            PersistenceNotice = load.WriteBlocked ? ArmyProgressionRules.SaveFailureNotice : "";
             if (load.WriteBlocked || load.RecoveredFromBackup)
                 Plugin.Logger.LogWarning("Army progression ledger: " + load.Note);
         }
@@ -72,12 +74,6 @@ internal static class ArmyProgressionRuntime
         return ArmyProgressionRules.ComputeFingerprint(records, flags);
     }
 
-    static void PersistIndexLocked()
-    {
-        if (!ArmyProgressionRules.SaveIndexToDisk(LedgerPath, index, ledgerWriteBlocked, out string? error))
-            Plugin.Logger.LogWarning("Army progression ledger write skipped/failed: " + (error ?? "unknown error"));
-    }
-
     internal static ArmyProgressionRules.PendingCampaignSave? CapturePendingSave(string path, string? nativeJson = null)
     {
         if (!Enabled && !SynergyEnabled) return null;
@@ -101,9 +97,17 @@ internal static class ArmyProgressionRuntime
         if (!TrainingPersistenceRules.IsCampaignPath(pending.Path)) return;
         lock (Sync)
         {
-            if (!ArmyProgressionRules.TryCommitPendingSave(index, pending, ref boundCampaignOwner, succeeded))
+            if (!ArmyProgressionRules.TryPersistPendingSave(LedgerPath, ref index, pending,
+                ref boundCampaignOwner, succeeded, ledgerWriteBlocked, out string? error))
+            {
+                if (error != null)
+                {
+                    PersistenceNotice = ArmyProgressionRules.SaveFailureNotice;
+                    Plugin.Logger.LogWarning("Army progression ledger write skipped/failed: " + error);
+                }
                 return;
-            PersistIndexLocked();
+            }
+            PersistenceNotice = "";
             ExportChronicleLocked();
         }
         Plugin.Debug($"Army progression ledger bound frozen snapshot to save fingerprint {pending.SaveHash[..12]}... (slot={pending.SaveSlot})");

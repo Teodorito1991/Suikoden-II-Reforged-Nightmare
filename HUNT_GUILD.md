@@ -1,5 +1,17 @@
 # The Castle Hunt Guild
 
+## Current dungeon distinction
+
+On 9.0.2-s2tower.1, **Sindar & Secret Trials → Sajah Tower · Walkable Dungeon**
+shows S2Tower dependency status and directions. The real entrance is the cave
+in Sajah, not a Guild menu battle. Install S2Tower 0.9.0 by dimirkoden with its
+complete pack. The retained logical Spire is labelled as menu content. Existing
+Hunts, Hall and Army Training remain separate services. Combined startup is
+verified; actual tower traversal is not yet a Reforged gameplay acceptance.
+[Setup and credits](docs/S2TOWER-INTEGRATION.md).
+
+The versioned acceptance summary below is historical.
+
 Current v1.53: Army Training's normal-build Commander Rout Standard victory,
 autosave/readback/reload and Guild reopening passed. Full Preview selects four
 independent drills and supported tiers/rewards; defeat redirect stays OFF. No

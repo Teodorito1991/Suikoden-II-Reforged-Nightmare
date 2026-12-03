@@ -1,5 +1,19 @@
 # Configuration
 
+## Walkable Sajah dungeon — separate dependency
+
+Install **S2Tower 0.9.0 by dimirkoden** separately for this part of Full Content.
+It uses `BepInEx/config/dimir.s2tower.cfg`, not Reforged's old Sindar warp option.
+Use `Tower.RoomArt=true`, `Tower.UnlockRule=Always`, the original guardian list
+and all `Debug` options false. `Always` opens the entrance; it does not unlock
+travel or teleport the player. Enter the Sajah cave normally. Our installer
+preserves an existing dependency configuration and all personal Reforged settings.
+[Installation and evidence](docs/S2TOWER-INTEGRATION.md).
+
+The old experimental `vc12` actor/warp gates below remain closed; S2Tower does
+not need them. Summit New Game+ deliberately resets campaign progression and
+has not been tested with the Reforged ledger.
+
 ## Resurrection integration candidate
 
 Personal configurations are never migrated or overwritten by these changes.

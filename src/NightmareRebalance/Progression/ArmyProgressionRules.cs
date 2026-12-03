@@ -464,6 +464,28 @@ internal static class ArmyProgressionRules
         return true;
     }
 
+    internal const string SaveFailureNotice = "Reforged progression save failed. Native save is valid; see log.";
+
+    // Publish the in-memory association only after its frozen snapshot is durable.
+    // A failed sidecar write must not appear restored merely because this process
+    // still holds an index entry that never reached disk.
+    internal static bool TryPersistPendingSave(string path, ref ArmyLedgerIndex index,
+        PendingCampaignSave? pending, ref IntPtr owner, bool nativeSucceeded,
+        bool writeBlocked, out string? error)
+    {
+        error = null;
+        var candidate = new ArmyLedgerIndex {
+            SchemaVersion = index.SchemaVersion,
+            Snapshots = new(index.Snapshots, index.Snapshots.Comparer)
+        };
+        IntPtr candidateOwner = owner;
+        if (!TryCommitPendingSave(candidate, pending, ref candidateOwner, nativeSucceeded)) return false;
+        if (!SaveIndexToDisk(path, candidate, writeBlocked, out error)) return false;
+        index = candidate;
+        owner = candidateOwner;
+        return true;
+    }
+
     internal readonly record struct LedgerDiskLoadResult(ArmyLedgerIndex Index, LedgerParseStatus Status, bool RecoveredFromBackup, bool WriteBlocked, string Note);
 
     internal readonly record struct LedgerRepairResult(bool Succeeded, string? Error);
@@ -570,26 +592,30 @@ internal static class ArmyProgressionRules
         }
         if (!TrySerializeIndex(index, out string payload, out error))
             return false;
+        string tmp = ledgerPath + ".tmp." + Guid.NewGuid().ToString("N");
         try
         {
             string dir = Path.GetDirectoryName(ledgerPath)!;
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            string tmp = ledgerPath + ".tmp";
             string bak = ledgerPath + ".bak";
             File.WriteAllText(tmp, payload, Encoding.UTF8);
             if (File.Exists(ledgerPath))
             {
                 // Only promote the existing primary to .bak if it parses cleanly,
                 // so a corrupt/oversized primary can never overwrite a known-good backup.
+                bool validPrimary = false;
                 try
                 {
                     string existingRaw = File.ReadAllText(ledgerPath, Encoding.UTF8);
-                    if (TryParseIndex(existingRaw, out _, out var existingStatus) && existingStatus == LedgerParseStatus.Ok)
-                        File.Copy(ledgerPath, bak, overwrite: true);
+                    validPrimary = TryParseIndex(existingRaw, out _, out var existingStatus) && existingStatus == LedgerParseStatus.Ok;
                 }
                 catch { }
+                // Replace primary and promote its old contents as one native
+                // operation. A failed replacement must not first clobber .bak.
+                if (validPrimary) File.Replace(tmp, ledgerPath, bak);
+                else File.Move(tmp, ledgerPath, overwrite: true);
             }
-            File.Move(tmp, ledgerPath, overwrite: true);
+            else File.Move(tmp, ledgerPath);
             error = null;
             return true;
         }
@@ -598,6 +624,7 @@ internal static class ArmyProgressionRules
             error = ex.Message;
             return false;
         }
+        finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
     }
 
     internal static XpAwardSummary AwardTrainingXp(

@@ -1,5 +1,15 @@
 # Features and evidence levels
 
+## Walkable dungeon dependency — 9.0.2-s2tower.1
+
+The real Sajah Tower of Circulating Paths is supplied by **S2Tower 0.9.0 by
+dimirkoden**, downloaded separately with its complete pack. Reforged recognizes
+that exact package and its reviewed shared hooks. Combined copied startup
+passes; actual exploration and New Game+ remain unaccepted together. Enter from
+Sajah's cave through normal gameplay. No dependency assets are included here.
+The old logical Sindar Spire remains a separate menu challenge, not the cut
+dungeon. [Download, credit and evidence](docs/S2TOWER-INTEGRATION.md).
+
 ## Current v1.55 story-boss coverage
 
 Full Content selects22 source-audited encounter records:10 BossTactics,6 Boss

@@ -138,9 +138,7 @@ internal static class CastleGuildRuntime
  {
   for(int i=0;i<targets.Length;i++)
   {
-   var info=Harmony.GetPatchInfo(targets[i]);
-   if(info==null)continue;
-   foreach(var owner in info.Owners)if(owner!=Plugin.Id)return false;
+   if(targets[i]==null||S2TowerCompatibility.ForeignConflicts(targets[i]!,Plugin.Id).Length!=0)return false;
   }
   return true;
  }
@@ -443,6 +441,9 @@ internal static class CastleGuildRuntime
   {
    PlayGuildAudio(Plugin.Options.GuildAudioConfirmId.Value);
    if(act=="close"){Dialogue.Close();}
+   else if(act=="s2tower-info")Dialogue.Open(new("Tower of Circulating Paths","Walkable dungeon · Sajah",new[]{S2TowerCompatibility.Status,
+    "Travel to Sajah in Highland. The cave above the village leads into the tower. Explore its rooms, collect eight red orbs and face six guardians.",
+    "The summit crystal offers New Game+. Accepting it replaces your current campaign progress. Save in a separate slot before choosing it."},new[]{new DialogueChoiceSpec("Close","close")}));
    else if(act.StartsWith("lore-"))Dialogue.Open(CastleDialogueScripts.LoreScript(act));
    else if(act=="export-chronicle"){Dialogue.Close();TrainingFeedback(ArmyProgressionRuntime.ExportChronicle());}
    else if(act=="toggle-chronicle-view"){Dialogue.Close();Reforged2Runtime.ToggleBestiary();TrainingFeedback("Chronicle ledger opened (press F5 to cycle Bestiary / Honors / Dossier or close).");}

@@ -34,6 +34,31 @@ internal static class OperationResurrectionTests
             Check(denied.RecoveredFromBackup && denied.WriteBlocked,"nonreplaceable primary blocks writes");
             Check(File.ReadAllText(directory+".bak")==valid,"nonreplaceable primary preserves backup");
             Check(!Directory.EnumerateFiles(root,"*.repair.*.tmp").Any(),"owned repair temporaries cleaned");
+            if (OperatingSystem.IsWindows())
+            {
+                string transaction=Path.Combine(root,"transaction.json");
+                ArmyLedgerIndex At(int value)
+                {
+                    var state=new ArmyLedgerState{Commendations=value};var result=new ArmyLedgerIndex();
+                    ArmyProgressionRules.BindSnapshot(result,new string((char)('A'+value),64),state,value,"Data1");
+                    return result;
+                }
+                Check(ArmyProgressionRules.SaveIndexToDisk(transaction,At(1),false,out _),"prepare oldest transaction snapshot");
+                Check(ArmyProgressionRules.SaveIndexToDisk(transaction,At(2),false,out _),"prepare distinct primary and backup");
+                string primaryBefore=File.ReadAllText(transaction),backupBefore=File.ReadAllText(transaction+".bak");
+                using(var held=new FileStream(transaction,FileMode.Open,FileAccess.Read,FileShare.Read))
+                    Check(!ArmyProgressionRules.SaveIndexToDisk(transaction,At(3),false,out _),"locked primary replacement fails visibly");
+                Check(File.ReadAllText(transaction)==primaryBefore,"failed replacement preserves primary");
+                Check(File.ReadAllText(transaction+".bak")==backupBefore,"IRONCLAD: failed replacement must not clobber the previous valid backup");
+                Check(!Directory.EnumerateFiles(root,"transaction.json.tmp.*").Any(),"failed write retires its own temporary payload");
+                var committed=At(2);var same=committed;IntPtr owner=(IntPtr)51;
+                var pending=ArmyProgressionRules.CapturePendingSaveSnapshot("gsd2/Data2",new string('F',64),owner,new ArmyLedgerState{Commendations=3},20);
+                using(var held=new FileStream(transaction,FileMode.Open,FileAccess.Read,FileShare.Read))
+                    Check(!ArmyProgressionRules.TryPersistPendingSave(transaction,ref committed,pending,ref owner,true,false,out var writeFailure)&&writeFailure!=null,"sidecar failure is reported after native success");
+                Check(ReferenceEquals(same,committed)&&!committed.Snapshots.ContainsKey(new string('F',64)),"failed disk commit cannot publish a memory-only snapshot");
+                Check(ArmyProgressionRules.TryPersistPendingSave(transaction,ref committed,pending,ref owner,true,false,out _)&&committed.Snapshots.ContainsKey(new string('F',64)),"retry publishes the frozen snapshot after disk success");
+                Check(ArmyProgressionRules.TryParseIndex(File.ReadAllText(transaction),out var disk,out _)&&disk.Snapshots[new string('F',64)].Commendations==3,"published frozen state matches durable state");
+            }
         }
         finally {Directory.Delete(root,true);}
         var guard=new WarpTransitionGuard();
