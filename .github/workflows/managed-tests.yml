@@ -25,3 +25,6 @@ jobs:
       - name: Verify repair configuration profiles
         shell: pwsh
         run: ./tools/test-resurrection-profiles.ps1
+      - name: Verify Homecoming campaign configuration
+        shell: pwsh
+        run: ./tools/test-homecoming.ps1

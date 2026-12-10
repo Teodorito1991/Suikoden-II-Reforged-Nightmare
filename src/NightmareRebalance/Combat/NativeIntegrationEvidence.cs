@@ -20,6 +20,7 @@ internal static class NativeIntegrationEvidence
         rows.Add(new { Stage = "native-reaction", Work = w.Pointer.ToInt64(), Action = action.Pointer.ToInt64(),
             Actor = actor.Pointer.ToInt64(), Target = target?.Pointer.ToInt64(), Turn = w.battle_kaisuu,
             Magic = magic, Player = actor.IsPlayer, Owned = owned, Damage = damage,
+            Command = actor.c_koudou, ActionType = action.action_type,
             TargetHpAfterNative = target?.hp, Pending = Reforged2Runtime.PendingEffectCount });
     }
     internal static void ScopeEnded()

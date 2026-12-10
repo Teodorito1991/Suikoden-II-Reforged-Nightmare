@@ -518,6 +518,14 @@ internal static class ArmyProgressionTests
         Check(broke2 && intr2 && sr.Shields == 0 && sr.IsStaggered(2), "Second legitimate same-turn attack commits, staggers, and interrupts charge");
         Check(sr.CalculatePlayerDamage(100, currentTurn: 2) == 150 && sr.CalculatePlayerDamage(100, currentTurn: 2) == 150,
             "Post-stagger repeated calculations consistently return +50% damage");
+        Check(sr.CalculatePlayerDamage(100, currentTurn: 4) == 65,
+            "Expired stagger query projects the restored shields");
+        Check(sr.Shields == 0 && sr.StaggeredUntilTurn == 3,
+            "HOMECOMING: damage query must not refill shields or erase stagger state");
+        Check(sr.CalculatePlayerDamage(100, currentTurn: 3) == 150,
+            "Future-turn query must not corrupt current staggered damage");
+        Check(!sr.CommitPlayerHit(4,false,false,false,out _) && sr.Shields==1 && sr.StaggeredUntilTurn==-1,
+            "Committed next-turn hit restores shields once then consumes one");
 
         // Finding 2: Frozen PendingCampaignSave snapshot protects against live mutation, interleaved/failed saves, and stale owners
         var asyncIdx = new ArmyLedgerIndex();

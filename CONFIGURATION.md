@@ -1,5 +1,21 @@
 # Configuration
 
+## Homecoming campaign candidate — 9.1
+
+```powershell
+./tools/prepare-homecoming.ps1 -OutputDirectory '<new empty output directory>'
+```
+
+This produces separate Full Content settings plus explicit tactical/progression,
+Nightmare, bounty and Guild opt-ins and a `dimir.s2tower.cfg` example. It does not
+install plugins, bundle S2Tower, change saves or overwrite an existing profile.
+Choose Normal. Anti-overlevel scaling, Spoiler Mode, developer/selftests, unsafe
+scene insertion/warp, extra wars and experimental defeat return start OFF.
+S2Tower `UnlockRule=Always` opens the cave only after legitimate Sajah arrival;
+it does not unlock travel. Supported optional tiers remain player-selected.
+[Selection, exact build and pending native acceptance](docs/OPERATION-HOMECOMING.md).
+
+
 ## Walkable Sajah dungeon — separate dependency
 
 Install **S2Tower 0.9.0 by dimirkoden** separately for this part of Full Content.

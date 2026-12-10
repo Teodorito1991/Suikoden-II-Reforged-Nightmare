@@ -5,6 +5,7 @@ internal sealed class EnemyTacticalState
     internal readonly ShieldReactionState Reaction = new();
     internal int MaxShields { get => Reaction.MaxShields; set => Reaction.MaxShields = value; }
     internal int Shields { get => Reaction.Shields; set => Reaction.Shields = value; }
+    internal int ShieldsAt(int turn) => Reaction.ShieldsAt(turn);
     internal int StaggeredUntilTurn { get => Reaction.StaggeredUntilTurn; set => Reaction.StaggeredUntilTurn = value; }
     internal EnemyChargeTracker Charge => Reaction.Charge;
     internal bool Charging => Charge.IsChargingForUi(Framework.Singleton<BATTLE_WORK>.instance?.battle_kaisuu ?? 0);
@@ -86,17 +87,7 @@ internal static class NightmareReworkRuntime
     internal static EnemyTacticalState? StateFor(PM_DATA? enemy) =>
         Enabled && enemy != null && states.TryGetValue(enemy.Pointer, out var st) ? st : null;
 
-    internal static bool IsStaggered(EnemyTacticalState st, int currentTurn)
-    {
-        if (st.StaggeredUntilTurn < 0) return false;
-        if (currentTurn > st.StaggeredUntilTurn)
-        {
-            st.StaggeredUntilTurn = -1;
-            if (st.MaxShields > 0) st.Shields = st.MaxShields;
-            return false;
-        }
-        return true;
-    }
+    internal static bool IsStaggered(EnemyTacticalState st, int currentTurn) => st.Reaction.IsStaggered(currentTurn);
 
     internal static bool HasAnyActiveMechanics =>
         Enabled && (ActivePackTrait != PackTrait.None || ActiveZoneHazard != ZoneHazard.Calm ||
@@ -169,9 +160,9 @@ internal static class NightmareReworkRuntime
             }
         }
         if (SuperbossRuntime.BattleInProgress)
-            result = SuperbossRuntime.ApplySuperbossDamageModifier(enemy, result, isMagic);
+            result = SuperbossRuntime.ApplySuperbossDamageModifier(w, enemy, result, isMagic);
         if (CirculatingPathsRuntime.BattleInProgress)
-            result = CirculatingPathsRuntime.ApplyGuardianDamageModifier(enemy, result, isMagic);
+            result = CirculatingPathsRuntime.ApplyGuardianDamageModifier(w, enemy, result, isMagic);
         return result;
     }
 
@@ -256,8 +247,8 @@ internal static class NightmareReworkRuntime
                     attacker.hp = (short)Math.Min(attacker.max_hp, attacker.hp + leech);
             }
         }
-        SuperbossRuntime.OnSuperbossDealtDamage(attacker, committedDamage);
-        CirculatingPathsRuntime.OnGuardianDealtDamage(attacker, committedDamage);
+        SuperbossRuntime.OnSuperbossDealtDamage(w, attacker, committedDamage);
+        CirculatingPathsRuntime.OnGuardianDealtDamage(w, attacker, committedDamage);
         if (attacker != null)
             Reforged2Runtime.ObservePlayerHit(w, attacker.chara_no, defenderSlot, committedDamage);
     }

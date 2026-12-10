@@ -1,0 +1,42 @@
+{
+  "version": "9.1.0-homecoming.1",
+  "sourceBaseline": "ca423a074255f51c694e5e1b340ba3ca53363bb2",
+  "dllSha256": "49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E",
+  "repeatedReleaseBuild": "identical SHA256, zero warnings/errors",
+  "managedRegression": "pass, including four shield-query cases and retained transactional disk tests",
+  "profiles": [
+    "fresh-campaign: pass",
+    "full-content: pass",
+    "repair profiles: pass",
+    "homecoming: pass"
+  ],
+  "nativeStartup": {
+    "scope": "protected copied runtime; combined exact S2Tower and Reforged",
+    "chainloaderComplete": true,
+    "compatibilityRejectionObserved": false,
+    "campaignLoads": 0,
+    "nativeCampaignSaveCalls": 0
+  },
+  "nativeCommanderComponents": {
+    "nativeSourcePreserved": true,
+    "clonesMatch": true,
+    "inputs": "synthetic XP 100,250,500; Vanguard/Bulwark/Tactician",
+    "campaignAccessed": false,
+    "earnedXpInjected": false
+  },
+  "pending": [
+    "genuine Sajah entrance/rooms/orb/guardian/exit/save/reload",
+    "current candidate native sidecar write/reload and branch checks",
+    "rendered shield repair and broader tactical ownership cases"
+  ],
+  "ownerGameplay": "unavailable this pass; historical .4 earned progression and .5 guardian results retained on their own hashes",
+  "publication": {
+    "sourceOnly": true,
+    "steamInstallationChanged": false,
+    "personalSavesChanged": false,
+    "personalConfigChanged": false,
+    "releasePublished": false,
+    "thirdPartyAssetsIncluded": false
+  },
+  "report": "docs/OPERATION-HOMECOMING.md"
+}

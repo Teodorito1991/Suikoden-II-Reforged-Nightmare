@@ -183,7 +183,7 @@ internal static class NativePhysicalReactionCommitPatch
             Reforged2Runtime.CommitPlayerHit(w, player, target, __result, magic);
             NightmareReworkRuntime.CommitPlayerHit(w, player, target, __result, magic);
             SuperbossRuntime.CommitSuperbossPlayerHit(w, player, target, __result, magic);
-            CirculatingPathsRuntime.CommitGuardianPlayerHit(player, target, __result, magic);
+            CirculatingPathsRuntime.CommitGuardianPlayerHit(w, player, target, __result, magic);
         }
         else if (!__instance.IsPlayer)
             NightmareReworkRuntime.CommitEnemyHit(w, __instance, mokuhyo, __result);

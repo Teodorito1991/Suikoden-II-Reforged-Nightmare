@@ -1,5 +1,17 @@
 # Features and evidence levels
 
+## Homecoming — 9.1.0-homecoming.1
+
+A separate combined campaign profile selects existing tactical systems, permanent
+commander progression, all ten Hunts, 22 Original Hall encounters, optional
+Nightmare, four supported training drills, bounties and Guild services. It keeps
+unsafe scene/extra-war/defeat options off and requires the separate S2Tower package
+for the actual walkable dungeon. Shield/stagger damage/HUD queries are now
+read-only; refills occur on committed hits. Managed checks, native startup and
+standalone native commander clones pass. Actual Sajah exploration and changed-DLL
+save/reload remain pending. [Exact evidence](docs/OPERATION-HOMECOMING.md).
+
+
 ## Walkable dungeon dependency — 9.0.2-s2tower.1
 
 The real Sajah Tower of Circulating Paths is supplied by **S2Tower 0.9.0 by

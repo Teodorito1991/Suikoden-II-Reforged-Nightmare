@@ -1,5 +1,19 @@
 # Permanent project rule — GitHub synchronization
 
+## Current — Homecoming campaign candidate
+
+9.1.0-homecoming.1 SHA256 49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E.
+Read docs/OPERATION-HOMECOMING.md. Owner is unavailable: finish unblocked work,
+leave native dungeon/current-save/combined tactical acceptance pending; no further
+manual test request now. Fix preview shield/stagger mutation, retain exact native
+hook/admission bounds. Homecoming generation is separate/no-overwrite; source-only
+PUBLIC repository, no Release/beta/dependency assets. Steam/saves/config unchanged.
+Standalone promoted native clones use synthetic XP, not earned progression.
+Do not repeat accepted Luca/Beast/Plague King just for new version. Real walkable
+Sajah is unmodified S2Tower, logical Spire is menu content, old scene gates remain
+closed. New Game+ outside scope. Preserve .4/.5 and 9.0.2 fallbacks.
+
+
 Development repository: https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare
 
 The owner has approved public visibility for this source repository. Keep the

@@ -1,5 +1,22 @@
 # Development history
 
+## 9.1.0-homecoming.1 — campaign integration candidate
+
+- Fix shield/stagger damage and HUD queries mutating state before a committed hit;
+  guardian/superboss modifiers share a read-only turn projection. Regression first
+  reproduced the defect, then passed. No new native hooks or balance multipliers.
+- Add separate no-overwrite Homecoming configuration generation and CI checks:
+  Full Content, tactical systems, progression, bounties, optional Nightmare and
+  credited external S2Tower settings; unsupported scene/defeat/extra-war gates off.
+- Preserve accepted .4 earned progression and .5 guardian evidence. Final combined
+  native startup and standalone native promoted-record clones pass; fixture XP is
+  not earned promotion. Real Sajah exploration, current native save/reload and
+  broader rendered tactical acceptance remain pending while owner is unavailable.
+- Exact deterministic DLL SHA256: `49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E`.
+  [Results and later consolidated checklist](docs/OPERATION-HOMECOMING.md).
+  Steam/personal saves/config unchanged; no public playable artifact or Release.
+
+
 ## 9.0.2-s2tower.1 — real walkable-dungeon dependency
 
 - Add a separate, credited **S2Tower 0.9.0 by dimirkoden** dependency for Sajah's

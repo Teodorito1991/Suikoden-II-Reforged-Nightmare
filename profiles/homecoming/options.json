@@ -1,0 +1,37 @@
+{
+  "Difficulty": { "AllowAllDifficulties": false },
+  "Combat Reforged": {
+    "EnableTrueNightmareRework": true,
+    "EnableCombatCombos": true,
+    "EnableWeaponMilestonePerks": true,
+    "EnableBossTelegraphs": true,
+    "EnableApexEncounters": true,
+    "EnableDesperationSurge": true,
+    "EnableMomentumOverdrive": true,
+    "EnableBattleTacticalHud": true,
+    "EnableAntiOverlevelScaling": false,
+    "RunCombatSelfTest": false
+  },
+  "Army Progression": {
+    "EnableArmyProgression": true,
+    "EnableDrillDirectives": true,
+    "EnableCrossTheaterSynergy": true
+  },
+  "Castle Guild": {
+    "EnableExpandedCastleNpcs": true,
+    "EnableFieldBounties": true,
+    "EnableHuntModifiers": true,
+    "EnableExperimentalCastleRoomNpcs": false,
+    "EnableExperimentalSindarDungeonWarp": false
+  },
+  "Hall of Echoes": {
+    "EnableNightmareEchoes": true,
+    "EnableNightmareStoneRewards": true,
+    "UnlockAllBosses": false
+  },
+  "Native War": {
+    "EnableTrainingExtendedWars": false,
+    "EnableTrainingDefeatReturn": false,
+    "RunNativeWarSelfTest": false
+  }
+}

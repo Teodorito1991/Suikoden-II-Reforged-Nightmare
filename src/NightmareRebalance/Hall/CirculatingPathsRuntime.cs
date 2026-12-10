@@ -176,11 +176,11 @@ internal static class CirculatingPathsRuntime
     }
 
     // PURE damage modifier only: never mutates actor HP, phase flags, or Guard Shields.
-    internal static int ApplyGuardianDamageModifier(PM_DATA? target, int damage, bool isMagic)
+    internal static int ApplyGuardianDamageModifier(BATTLE_WORK? w, PM_DATA? target, int damage, bool isMagic)
     {
         if (!BattleInProgress || damage <= 0 || target == null) return damage;
         var st = NightmareReworkRuntime.StateFor(target);
-        bool shielded = st != null && st.Shields > 0;
+        bool shielded = st != null && st.ShieldsAt(w?.battle_kaisuu ?? 0) > 0;
 
         // Floor 2 Stone Aegis: -15% physical taken while shielded
         if (CurrentFloor == 2 && !isMagic && shielded)
@@ -190,11 +190,11 @@ internal static class CirculatingPathsRuntime
     }
 
     // Committed native reaction hit: applies Floor 3 Mirror Reflection and Floor 6 Chrono Cataclysm at native reaction construction.
-    internal static void CommitGuardianPlayerHit(BattlePlayerCharacter actor, PM_DATA? target, int committedDamage, bool isMagic)
+    internal static void CommitGuardianPlayerHit(BATTLE_WORK? w, BattlePlayerCharacter actor, PM_DATA? target, int committedDamage, bool isMagic)
     {
         if (!BattleInProgress || committedDamage <= 0 || target == null) return;
         var st = NightmareReworkRuntime.StateFor(target);
-        bool shielded = st != null && st.Shields > 0;
+        bool shielded = st != null && st.ShieldsAt(w?.battle_kaisuu ?? 0) > 0;
 
         // Floor 3 Mirror Reflection: reflects 8% magic while shielded
         if (CurrentFloor == 3 && isMagic && shielded && actor.hp > 1)
@@ -221,12 +221,12 @@ internal static class CirculatingPathsRuntime
         }
     }
 
-    internal static void OnGuardianDealtDamage(PM_DATA? attacker, int dealtDamage)
+    internal static void OnGuardianDealtDamage(BATTLE_WORK? w, PM_DATA? attacker, int dealtDamage)
     {
         if (!BattleInProgress || CurrentFloor != 4 || attacker == null || dealtDamage <= 0 || attacker.hp <= 0 || attacker.hp >= attacker.max_hp)
             return;
         var st = NightmareReworkRuntime.StateFor(attacker);
-        if (st == null || st.Shields <= 0) return;
+        if (st == null || st.ShieldsAt(w?.battle_kaisuu ?? 0) <= 0) return;
         // Floor 4 Abyssal Drain: heals 10% of damage dealt while shielded
         int heal = Math.Max(1, (int)Math.Round(dealtDamage * 0.10, MidpointRounding.AwayFromZero));
         attacker.hp = (short)Math.Min(attacker.max_hp, attacker.hp + heal);

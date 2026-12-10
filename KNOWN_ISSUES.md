@@ -1,5 +1,22 @@
 # Known issues and validation limits
 
+## Current — Homecoming 9.1 candidate
+
+- No current-build Sajah exploration, guardian/exit/dungeon-save acceptance yet:
+  unattended original launcher/title controls did not reach a normal campaign
+  load, and the owner is unavailable. Test later using the prepared checkpoint.
+- Transactional disk repair passes regressions; new native write/reload on this
+  DLL is pending. Historical .4 earned XP/save/rollback is preserved, not repeated.
+- Shield preview mutation is fixed and covered. Rendered multihit/AoE/counter,
+  charge/Defend, special spell and nested-command completeness remains unproven.
+- Native promoted/doctrine record clones pass with synthetic XP; no earned rank
+  or story-war promotion gameplay claim. No XP was injected into a campaign.
+- Additional castle-room NPCs and old Sindar warp remain unavailable; centralized
+  Guild services remain. S2Tower is the real walkable dungeon, logical Spire is not.
+- Full Content/Homecoming is an opt-in experimental campaign candidate, not a
+  full-playthrough certificate. [Results and pending checklist](docs/OPERATION-HOMECOMING.md).
+
+
 ## Current — S2Tower dependency and Ironclad follow-up
 
 - **Actual walkable dungeon:** requires the separate unmodified S2Tower 0.9.0

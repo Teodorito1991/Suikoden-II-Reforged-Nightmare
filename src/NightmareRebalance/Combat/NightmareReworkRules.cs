@@ -186,16 +186,21 @@ internal sealed class ShieldReactionState
     internal bool IsBoss { get; set; }
     internal bool IsElite { get; set; }
 
-    internal bool IsStaggered(int currentTurn)
+    internal bool IsStaggered(int currentTurn) =>
+        StaggeredUntilTurn >= 0 && currentTurn <= StaggeredUntilTurn;
+
+    // Read-only projection. A damage/UI query for another turn must not erase
+    // current stagger or consume/refill shields before a native hit commits.
+    internal int ShieldsAt(int currentTurn) =>
+        StaggeredUntilTurn >= 0 && currentTurn > StaggeredUntilTurn && MaxShields > 0 ? MaxShields : Shields;
+
+    void AdvanceCommittedTurn(int currentTurn)
     {
-        if (StaggeredUntilTurn < 0) return false;
-        if (currentTurn > StaggeredUntilTurn)
+        if (StaggeredUntilTurn >= 0 && currentTurn > StaggeredUntilTurn)
         {
             StaggeredUntilTurn = -1;
             if (MaxShields > 0) Shields = MaxShields;
-            return false;
         }
-        return true;
     }
 
     // Pure damage calculation: never mutates shields, stagger, or charge state.
@@ -203,13 +208,14 @@ internal sealed class ShieldReactionState
     {
         if (baseDamage <= 0) return baseDamage;
         bool staggered = IsStaggered(currentTurn);
-        return NightmareReworkRules.ApplyShieldAndStaggerDamage(baseDamage, Shields, staggered);
+        return NightmareReworkRules.ApplyShieldAndStaggerDamage(baseDamage, ShieldsAt(currentTurn), staggered);
     }
 
     // Committed native reaction hit: mutates shields/stagger/interrupt once per actual committed hit.
     internal bool CommitPlayerHit(int currentTurn, bool hitWeak, bool comboProcced, bool hasDragonTrophy, out bool interruptedCharge)
     {
         interruptedCharge = false;
+        AdvanceCommittedTurn(currentTurn);
         if (IsStaggered(currentTurn) || Shields <= 0) return false;
         int breakAmt = NightmareReworkRules.ShieldBreakAmount(hitWeak, comboProcced);
         if (comboProcced && hasDragonTrophy) breakAmt++;

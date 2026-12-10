@@ -974,8 +974,9 @@ public sealed class HuntGuildOverlay:MonoBehaviour
         var ce=activeEnemies[ci]!;
         var st=NightmareReworkRuntime.StateFor(ce)!;
         bool stag=NightmareReworkRuntime.IsStaggered(st,liveBw.battle_kaisuu);
+        int shields=st.ShieldsAt(liveBw.battle_kaisuu);
         string eName=Reforged2Runtime.ResolveEnemyDisplayName(ce,out _);
-        string pips=stag?"[STAGGERED +50% DMG]":st.Charging?"[⚠ CHARGING — BREAK/DEFEND]":new string('◆',st.Shields)+new string('◇',Math.Max(0,st.MaxShields-st.Shields));
+        string pips=stag?"[STAGGERED +50% DMG]":st.Charging?"[⚠ CHARGING — BREAK/DEFEND]":new string('◆',shields)+new string('◇',Math.Max(0,st.MaxShields-shields));
         Label(new(new(30,38+ci*24,cw-60,22),$"{eName}  {pips}",13,stag?"success":st.Charging?"alert":"gold"),cbox.x,cbox.y,1);
        }
       }
@@ -1008,10 +1009,12 @@ public sealed class HuntGuildOverlay:MonoBehaviour
         if(brk>0)statusTag+=$" [BRK x{brk}]";
         if(NightmareReworkRuntime.StateFor(e) is {} nst)
         {
-         bool stag=NightmareReworkRuntime.IsStaggered(nst,Framework.Singleton<BATTLE_WORK>.instance?.battle_kaisuu??0);
+         int turn=Framework.Singleton<BATTLE_WORK>.instance?.battle_kaisuu??0;
+         bool stag=NightmareReworkRuntime.IsStaggered(nst,turn);
+         int shields=nst.ShieldsAt(turn);
          if(stag)statusTag+=" [STAGGERED]";
          else if(nst.Charging)statusTag+=" [⚠ CHARGING]";
-         else if(nst.Shields>0)statusTag+=" "+new string('◆',nst.Shields);
+         else if(shields>0)statusTag+=" "+new string('◆',shields);
         }
         float hpFrac=e.max_hp>0?Math.Clamp((float)e.hp/e.max_hp,0f,1f):0f;
         float ry=50+i*56;

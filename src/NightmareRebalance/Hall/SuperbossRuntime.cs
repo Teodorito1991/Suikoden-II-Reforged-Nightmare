@@ -65,13 +65,13 @@ internal static class SuperbossRuntime
         BattleInProgress && Active != null ? Active.InitialShields : 0;
 
     // PURE damage modifier only: never mutates actor HP, CurrentPhase, or Guard Shields.
-    internal static int ApplySuperbossDamageModifier(PM_DATA? target, int damage, bool isMagic)
+    internal static int ApplySuperbossDamageModifier(BATTLE_WORK? w, PM_DATA? target, int damage, bool isMagic)
     {
         if (!BattleInProgress || Active == null || damage <= 0 || target == null) return damage;
         int result = damage;
 
         var st = NightmareReworkRuntime.StateFor(target);
-        bool shielded = st != null && st.Shields > 0;
+        bool shielded = st != null && st.ShieldsAt(w?.battle_kaisuu ?? 0) > 0;
 
         // Awakened Bone Dragon: Sindar Carapace (-15% incoming while shields intact)
         if (Active.Id == "awakened-dragon" && shielded)
@@ -90,7 +90,7 @@ internal static class SuperbossRuntime
         if (!BattleInProgress || Active == null || w == null || committedDamage <= 0 || target == null) return;
 
         var st = NightmareReworkRuntime.StateFor(target);
-        bool shielded = st != null && st.Shields > 0;
+        bool shielded = st != null && st.ShieldsAt(w.battle_kaisuu) > 0;
 
         // True Luca Phase 1: Flame Barrier reflects 8% of physical damage while shields are intact
         if (Active.Id == "true-luca" && CurrentPhase == 1 && !isMagic && shielded && actor.hp > 1)
@@ -135,12 +135,12 @@ internal static class SuperbossRuntime
         }
     }
 
-    internal static void OnSuperbossDealtDamage(PM_DATA? attacker, int dealtDamage)
+    internal static void OnSuperbossDealtDamage(BATTLE_WORK? w, PM_DATA? attacker, int dealtDamage)
     {
         if (!BattleInProgress || Active == null || attacker == null || dealtDamage <= 0 || attacker.hp <= 0 || attacker.hp >= attacker.max_hp)
             return;
         var st = NightmareReworkRuntime.StateFor(attacker);
-        bool shielded = st != null && st.Shields > 0;
+        bool shielded = st != null && st.ShieldsAt(w?.battle_kaisuu ?? 0) > 0;
         double leechRate = 0.0;
         if (Active.Id == "eternal-neclord" && shielded) leechRate = 0.12;
         else if (Active.Id == "true-luca" && CurrentPhase >= 2) leechRate = 0.10;

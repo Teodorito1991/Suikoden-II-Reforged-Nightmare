@@ -10,7 +10,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.0.2-s2tower.1` | Separate S2Tower walkable-dungeon dependency integrated; combined copied startup passes. Tower exploration is not yet accepted together | [S2Tower installation, credit and evidence](docs/S2TOWER-INTEGRATION.md) · [Ironclad results](docs/OPERATION-IRONCLAD-REPORT.md) |
+| **Latest Source (Development)** | `9.1.0-homecoming.1` | Shield/stagger preview repair and coherent combined profile; copied native startup passes. Dungeon/current-save/tactical acceptance pending | [Homecoming results and later checklist](docs/OPERATION-HOMECOMING.md) · [S2Tower dependency](docs/S2TOWER-INTEGRATION.md) |
 | **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
@@ -23,14 +23,16 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | **Core RPG Rebalance, Star Bonds, Hunts, Original Hall (22), Luca Gauntlet, Story Wars, Native Army Training** | Preserved (`config.example.cfg`) | Managed + profile + historical native/gameplay checkpoints (`v1.53`–`v1.55`) | Retains strict `vk07` Hall invariants and untouched native saves |
 | **Pest Rat / Original Echo** | Existing opt-in; copied profile ON for this check | Exact `.4` owner-earned victory, native 20,000 Potch/Poison Orb receipt, return, repeat-entry defeat and Retry/Guild recovery | One win, not two; no whole-Hall or combined tactical-rework certification |
 | **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Exact .4 native save association, earned nine-commander XP save/reload and pre-/post-award rollback passed | New transactional disk-failure repair has managed coverage; changed-binary native write/reload remains pending |
-| **Owned Optional Encounters (Tower of Dunan, 4 Secret Superbosses, Sindar Spire Guardians)** | Opt-in via Castle Hub / Hall | Managed `OptionalEncounterLease` regression tests (exact-once payout, unrelated-battle isolation, abort teardown) | Live in-game boss completion & Tower post-victory heal await copied-runtime playtest |
-| **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed rules/buffer coverage and static native call review; action ownership repaired | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
+| **Owned Optional Encounters (Tower of Dunan, 4 Secret Superbosses, Sindar Spire Guardians)** | Opt-in via Castle Hub / Hall | Managed `OptionalEncounterLease` regression tests (exact-once payout, unrelated-battle isolation, abort teardown) | Exact .5 Plague King victory passed; Tower post-victory heal and other bosses still need coverage |
+| **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed coverage; .5 ordinary physical/normal magic and shield break/stagger observed; 9.1 preview mutation fixed | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
 | **Sindar Spire Gauntlet (6 Logical Stages, 8 Red Orbs, Puzzles, Shrines)** | Accessible through main Guild → Sindar & Secret Trials | Managed rules & dialogue tests | **Mod-authored 6-stage logical gauntlet inspired by Sajah cut-dungeon lore** — NOT recovered original cut maps or 6 distinct native floors |
 | **Actual walkable Sajah dungeon** | Requires separate **S2Tower 0.9.0 by dimirkoden** | Unmodified package verified; combined native startup/compatibility passes | Enter the cave in Sajah. Author describes 32 rooms; exploration, guardian handoffs, save/reload and New Game+ remain untested together. [Download and setup](docs/S2TOWER-INTEGRATION.md) |
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | .3 copied normal-Guild selection, cancellation, native entry/movement, return API, fence and native save/reload passed | Return still privately initiated; no safe destination-backed person sprite. Added dungeon actors stay unavailable |
 
-The current DLL SHA256 is `184CE1EE932EDEB1FCC9F9DE9E1DBE7FFEB171B0C0E9DC07375F702833836690`.
+The current DLL SHA256 is `49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E`.
+Generate a separate combined campaign proposal with `tools/prepare-homecoming.ps1`;
+read [the exact evidence and pending acceptance](docs/OPERATION-HOMECOMING.md) first.
 S2Tower's DLL/artwork are **not bundled**; download them from their author.
 Compatibility accepts only the reviewed complete package and exact shared hook
 methods with debug options off. The Guild now distinguishes the real Sajah

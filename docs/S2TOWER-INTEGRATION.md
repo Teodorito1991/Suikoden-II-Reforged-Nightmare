@@ -115,3 +115,11 @@ handoffs, dungeon save/reload, field return, post-visit Guild/Hall and New Game+
 Do not advertise completed exploration or story-safety acceptance from startup.
 Managed regressions and profile/privacy checks supplement this evidence; no
 beta, Release or dependency asset upload is authorized.
+
+## Homecoming follow-up
+
+`9.1.0-homecoming.1` retains this exact dependency package and narrowly reviewed
+shared-hook policy. Combined startup passes again; no rendered tower traversal,
+orb/guardian handoff or dungeon-save acceptance is implied. A separate generated
+Homecoming profile is available, with author assets still downloaded separately.
+[Repair, evidence and pending owner checklist](OPERATION-HOMECOMING.md).

@@ -94,3 +94,10 @@ Run `tools/test-full-content.ps1` alongside the retained managed and Fresh Campa
 checks. Generate optional configuration with `tools/prepare-full-content.ps1` into
 an empty directory. This does not build/install a DLL or touch saves. Native checks
 require a privately owned game runtime; no game/interop assets are in this repository.
+
+## Homecoming configuration verification
+
+Run `./tools/test-homecoming.ps1` with PowerShell 7 alongside the retained profile
+checks. `./tools/prepare-homecoming.ps1 -OutputDirectory '<new empty directory>'`
+produces separate proposed settings only; it does not install a DLL or download
+S2Tower. Building Reforged does not build the external dungeon dependency.
