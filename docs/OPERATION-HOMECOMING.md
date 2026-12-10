@@ -81,6 +81,9 @@ reflection conversion; corrected in the observer only, then all three native
 clone cases passed. Earlier launcher attempts that exited before initialization
 are not counted as startup passes. Final startup used the established explicit
 Steam application identity for the copied executable. No campaign was started.
+Normal shutdown also recorded the previously seen `TMP_SubMeshUI.OnDisable` /
+`UpdateMaterial` null-reference exception. Startup completion is not an assertion
+of an error-free Unity shutdown; its underlying cause is not resolved here.
 
 Historical evidence is preserved: Resurrection `.4` earned nine-commander XP,
 real save/reload and pre-/post-award branch restoration; `.5` Plague King victory,

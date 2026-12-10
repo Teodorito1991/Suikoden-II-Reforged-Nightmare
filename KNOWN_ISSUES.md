@@ -2,6 +2,10 @@
 
 ## Current — Homecoming 9.1 candidate
 
+- Copied normal shutdown still records a `TMP_SubMeshUI` material/OnDisable
+  null reference, previously observed in unloaded graphical tests. No exception
+  was suppressed, and its cause is not established by this pass.
+
 - No current-build Sajah exploration, guardian/exit/dungeon-save acceptance yet:
   unattended original launcher/title controls did not reach a normal campaign
   load, and the owner is unavailable. Test later using the prepared checkpoint.

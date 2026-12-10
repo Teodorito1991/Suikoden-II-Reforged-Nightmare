@@ -15,7 +15,8 @@
     "chainloaderComplete": true,
     "compatibilityRejectionObserved": false,
     "campaignLoads": 0,
-    "nativeCampaignSaveCalls": 0
+    "nativeCampaignSaveCalls": 0,
+    "normalShutdown": "completed; previously seen TMP_SubMeshUI.OnDisable/UpdateMaterial null reference recorded, not resolved"
   },
   "nativeCommanderComponents": {
     "nativeSourcePreserved": true,
