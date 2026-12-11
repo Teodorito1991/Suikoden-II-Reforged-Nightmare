@@ -1,0 +1,103 @@
+{
+  "version": "9.2.0-reforged-treasures.1",
+  "source_baseline": "558616864ec7be49a916819737e8ab5a60d6814a",
+  "dll_sha256": "C4572F5153DCF2973F14E3EC60B0018F16D48A5AA1DC5681DF491625B51A45DC",
+  "deterministic_rebuild": true,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "fallback": {
+    "version": "9.1.2-homecoming.1",
+    "sha256": "822D7CDD8E9658222DBE4ECCD888336E0ED0072CD364D911D432B474FE18B5E8",
+    "preserved": true
+  },
+  "catalogue": {
+    "native_monster_region_records": 212,
+    "displayed_monster_names": 70,
+    "walking_tables": 43,
+    "habitat_labels": 19,
+    "curated_items": 76,
+    "new_monster_species_created": 0
+  },
+  "configuration": {
+    "homecoming_enabled": true,
+    "conservative_default_enabled": false,
+    "original_native_drop_priority": true,
+    "anti_overlevel_scaling": false,
+    "native_rng_used_by_treasure": false
+  },
+  "verification": {
+    "managed": {
+      "retained_suite": "PASS",
+      "targeted_treasure_checks": 1322,
+      "evidence": "Synthetic rules, real temporary-file save failures/branch snapshots, navigation and seeded frequency simulation"
+    },
+    "profiles": {
+      "homecoming": "PASS",
+      "fresh_campaign": "PASS",
+      "full_content": "PASS",
+      "eight_repair_profiles": "PASS",
+      "existing_output_overwrite_refused": true
+    },
+    "native_components": {
+      "status": "PASS",
+      "cases": 180,
+      "original_operations": [
+        "Item fingerprint and native base value for all 76 curated items",
+        "G2_min_item_move with consumable, equipment and rune through production receipt hooks",
+        "Full bag rejection, exact-once discovery, template and original RNG preservation"
+      ],
+      "admission_and_victory": "SYNTHETIC",
+      "rendered_battle": false,
+      "exact_final_dll": true,
+      "normal_quit": true,
+      "campaign_loads": 0,
+      "save_calls": 0,
+      "shutdown_diagnostics": "Existing TMP_SubMeshUI disable-time NullReferenceException and JobTempAlloc warning remain; component result passed before normal quit."
+    },
+    "actual_gameplay": {
+      "dll_sha256": "B26003AFEF4E17512F7C8A447025C99E77C95D7184FC32ECAEB0C7B2D6B7F9E9",
+      "owner_ordinary_victory": true,
+      "normal_difficulty": true,
+      "region": "Tinto Mines",
+      "native_table": "vg15_00",
+      "formation": "vg15_00_04",
+      "battle_number": -1,
+      "production_walking_proof_and_admission": true,
+      "extra_offer_rolled": false,
+      "live_treasure_receipt": false,
+      "live_discovery_reveal": false,
+      "field_return_and_cleanup": true,
+      "save_calls": 0,
+      "new_journal_save_reload": "NOT TESTED",
+      "protected_flag_equality": "NOT MEASURED in this ordinary-battle sample",
+      "owner_closed_normally": true,
+      "final_source_difference": "Codex navigation row text only"
+    },
+    "graphics": {
+      "automatic_preview": "TIMEOUT: zero repaint captures",
+      "owner_field_screenshot": "PASS: readable Neclordia/Tinto Mines, Defeated 2, four hidden rarity rows, 0/8 discovered",
+      "full_guild_journal_visual_acceptance": false,
+      "revealed_item_names_visual_acceptance": false,
+      "screenshot_uploaded": false
+    },
+    "limits": [
+      "No whole-campaign economy or fairness certification",
+      "Extra items only in the empty native slot",
+      "Unproven direct-to-character grant is not inferred as discovery",
+      "Unaudited/mixed or specialized encounters retain native behavior",
+      "No live rare/exceptional item receipt or new journal save/reload in this session",
+      "Older DLLs may omit new optional journal fields when resaving"
+    ],
+    "diagnostics": "Two campaign-free early-quit startup probes stalled; subsequent delayed native probes quit normally. Existing interop warnings and incompatible-character opt-outs remain; no global error-free claim."
+  },
+  "deployment": {
+    "protected_copy_only": true,
+    "steam_replaced": false,
+    "original_saves_changed": false,
+    "personal_configuration_changed": false,
+    "public_source_only": true,
+    "release_or_installable_beta_published": false
+  },
+  "economy_summary": "treasure-economy-9.2.json",
+  "sync": "Remote commit and exact-commit CI recorded in Git history, CI and local synchronization receipt; no self-referential commit hash embedded."
+}

@@ -1,10 +1,35 @@
 # Configuration
 
-## Homecoming campaign candidate — 9.1
+## Reforged Treasures — 9.2
 
-Recommended development candidate is now `9.1.2-homecoming.1`; see the
-[final integration evidence](docs/HOMECOMING-FINAL-INTEGRATION.md). Configuration
-selection and save format are unchanged. Existing personal settings are not migrated.
+The `[Reforged Treasures]` section is independent. A newly generated Homecoming
+profile enables the supported module; Full Content/Fresh/conservative profiles
+retain the default overall OFF. Existing personal configuration is not overwritten.
+
+| Option | General default | Actual effect |
+|---|---|---|
+| `EnableReforgedTreasures` | false | Enable ordinary walking-victory treasure and its discovery integration |
+| `EnableRegionalTreasureTables` | true | Use the curated field/monster tables; OFF gives native loot only, no generic substitute |
+| `EnableApexTreasureBonuses` | true | Rare/Exceptional weight x1.5 for Apex; x2 for Golden/Nemesis; preferences stay within the selected pool |
+| `EnableBestiaryTreasureDiscovery` | true | Record defeated profiles and reveal only accepted extra offers; uses existing campaign-associated saves even if Army Progression is OFF |
+| `EnableRareTreasureNotifications` | true | Notify Rare/Exceptional native bag receipts only |
+| `TreasureDropRateMultiplier` | 1 | Multiply all four weights; 0 disables extra offers |
+| `RareTreasureWeightMultiplier` | 1 | Multiply Rare weight only |
+| `ExceptionalTreasureWeightMultiplier` | 1 | Multiply Exceptional weight only |
+
+Multipliers accept 0–5; nonfinite/invalid values resolve safely. Total extra weight
+normalizes at 90%. Normal baseline weights are 30%,12%,4%,1% **conditional on an
+eligible victory with no native drop**, not guaranteed items or independent rolls.
+No player-level scaling/farming limit is introduced. Existing settings remain intact.
+[Ownership, discovery, rates and evidence](docs/REFORGED-TREASURES.md).
+
+## Homecoming campaign candidate — 9.2
+
+Recommended development candidate is `9.2.0-reforged-treasures.1`; see the
+[treasure guide and exact hash](docs/REFORGED-TREASURES.md). Accepted 9.1.2 remains
+an unchanged fallback. Homecoming now explicitly enables the treasure module;
+other existing content selections and the native save format are unchanged.
+Existing personal settings are not migrated or overwritten.
 
 ```powershell
 ./tools/prepare-homecoming.ps1 -OutputDirectory '<new empty output directory>'

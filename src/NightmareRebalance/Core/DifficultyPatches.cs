@@ -129,10 +129,11 @@ internal static class ExperiencePatch
 [HarmonyPatch(typeof(BattleManager), nameof(BattleManager.get_monster_okane))]
 internal static class PotchPatch
 {
-    [HarmonyPrefix]static void Prefix()=>HuntRuntime.RecalculateReward();
+    [HarmonyPrefix]static void Prefix(BATTLE_WORK battle_work){HuntRuntime.RecalculateReward();TreasureRuntime.Recalculation(battle_work);}
     [HarmonyPostfix] static void Postfix(BATTLE_WORK battle_work)
     {
         HallFirstContact.PrepareStone(battle_work,battle_work.exit_work);
+        try{TreasureRuntime.Prepare(battle_work);}catch(Exception e){TreasureRuntime.Clear();Plugin.Logger.LogWarning("Treasure preparation retained native rewards: "+e.Message);}
         Combat.Observe(nameof(BattleManager.get_monster_okane), battle_work);
         if (!Combat.Matches(battle_work)) return;
         var exit = battle_work.exit_work;

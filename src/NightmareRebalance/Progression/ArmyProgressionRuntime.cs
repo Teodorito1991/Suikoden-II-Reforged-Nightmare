@@ -44,6 +44,7 @@ internal static class ArmyProgressionRuntime
 
     internal static void Clear()
     {
+        TreasureRuntime.Clear();
         lock (Sync)
         {
             Current = new ArmyLedgerState();
@@ -76,7 +77,7 @@ internal static class ArmyProgressionRuntime
 
     internal static ArmyProgressionRules.PendingCampaignSave? CapturePendingSave(string path, string? nativeJson = null)
     {
-        if (!Enabled && !SynergyEnabled) return null;
+        if (!Enabled && !SynergyEnabled && !TreasureRuntime.DiscoveryEnabled) return null;
         if (!TrainingPersistenceRules.IsCampaignPath(path)) return null;
         var game = Framework.Singleton<GAME_WORK>.instance;
         string? hash = nativeJson == null ? ComputeLiveFingerprint(game) : ArmyProgressionRules.NativeSaveFingerprint(nativeJson);
@@ -144,6 +145,7 @@ internal static class ArmyProgressionRuntime
 
     internal static void ObserveCampaignLoad(string? nativePayloadHash = null)
     {
+        TreasureRuntime.Clear();
         var game = Framework.Singleton<GAME_WORK>.instance;
         string? hash = nativePayloadHash;
         string? legacyHash = ComputeLiveFingerprint(game);
@@ -597,6 +599,17 @@ internal static class ArmyProgressionRuntime
                 .ToArray();
         }
     }
+
+    internal static void RecordTreasureDefeat(string key)
+    {
+        lock(Sync){Current.TreasureJournal??=new(StringComparer.Ordinal);if(!Current.TreasureJournal.TryGetValue(key,out var entry)||entry==null)Current.TreasureJournal[key]=entry=new();entry.Defeated=Math.Min(int.MaxValue-1,entry.Defeated)+1;}
+    }
+    internal static void RecordTreasureDiscovery(string key,string item)
+    {
+        lock(Sync){Current.TreasureJournal??=new(StringComparer.Ordinal);if(!Current.TreasureJournal.TryGetValue(key,out var entry)||entry==null)Current.TreasureJournal[key]=entry=new();entry.Obtained??=new(StringComparer.Ordinal);entry.Obtained.Add(item);}
+    }
+    internal static TreasureJournalEntry TreasureSnapshot(string key)
+    {lock(Sync)return Current.TreasureJournal?.TryGetValue(key,out var entry)==true&&entry!=null?entry.Clone():new();}
 
     internal static string? AdvanceBounty(FieldBountyKind kind, int amount = 1)
     {

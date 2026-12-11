@@ -88,6 +88,7 @@ internal sealed class ArmyLedgerState
     public int CirculatingCycleRank { get; set; }
     public int CirculatingClears { get; set; }
     public Dictionary<string, BestiaryEntry> Bestiary { get; set; } = new(StringComparer.Ordinal);
+    public Dictionary<string, TreasureJournalEntry> TreasureJournal { get; set; } = new(StringComparer.Ordinal);
     public NemesisRecord? ActiveNemesis { get; set; }
     public int NemesesSlain { get; set; }
     public int HighestTowerFloor { get; set; }
@@ -157,6 +158,9 @@ internal sealed class ArmyLedgerState
         if (Bestiary != null)
             foreach (var kv in Bestiary)
                 copy.Bestiary[kv.Key] = kv.Value.Clone();
+        if (TreasureJournal != null)
+            foreach (var kv in TreasureJournal)
+                if(kv.Value!=null)copy.TreasureJournal[kv.Key]=kv.Value.Clone();
         return copy;
     }
 }

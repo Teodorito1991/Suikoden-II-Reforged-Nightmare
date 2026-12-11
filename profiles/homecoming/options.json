@@ -1,5 +1,7 @@
 {
-  "Difficulty": { "AllowAllDifficulties": false },
+  "Difficulty": {
+    "AllowAllDifficulties": false
+  },
   "Combat Reforged": {
     "EnableTrueNightmareRework": true,
     "EnableCombatCombos": true,
@@ -33,5 +35,15 @@
     "EnableTrainingExtendedWars": false,
     "EnableTrainingDefeatReturn": false,
     "RunNativeWarSelfTest": false
+  },
+  "Reforged Treasures": {
+    "EnableReforgedTreasures": true,
+    "EnableRegionalTreasureTables": true,
+    "EnableApexTreasureBonuses": true,
+    "EnableBestiaryTreasureDiscovery": true,
+    "EnableRareTreasureNotifications": true,
+    "TreasureDropRateMultiplier": 1,
+    "RareTreasureWeightMultiplier": 1,
+    "ExceptionalTreasureWeightMultiplier": 1
   }
 }

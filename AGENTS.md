@@ -1,6 +1,27 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — Homecoming final integration 9.1.2
+## Current — Reforged Treasures 9.2
+
+9.2.0-reforged-treasures.1 SHA256 C4572F5153DCF2973F14E3EC60B0018F16D48A5AA1DC5681DF491625B51A45DC.
+Read docs/REFORGED-TREASURES.md and publication/reforged-treasures-9.2.json.
+212 native monster/region records, 70 displayed names, 43 walking tables, 76 items.
+One empty-native-slot extra offer per earned ordinary victory; existing native
+loot and specialized rewards retain priority. Guarded native inventory receipt,
+exact-once discovery and existing campaign-payload ledger; no new save engine.
+Homecoming enables treasure options; conservative defaults remain OFF. No level
+scaling, farming limits, currency/stat rebalance, new scene insertion or debug.
+Owner played one Normal Tinto Mines victory on B260...7F9E9; walking admission,
+defeat counts, journal screenshot and cleanup passed. No extra offer rolled;
+actual treasure receipt/revealed-name visuals/save-reload remain component-only.
+Final differs only in Codex row label; no owner fight repeated. Automatic preview
+still has zero repaint captures; do not call it successful graphical coverage.
+Preserve accepted9.1.2 fallback822D...B5E8 and earlier dungeon/Luca/Beast evidence.
+Feature expansion complete: freeze new features and use campaign feedback.
+Protected copy ONLY. Steam/original saves/personal config untouched, no Release.
+Source-only PUBLIC sync and exact-commit CI required; never upload probes/logs/
+original assets/checkpoints or the owner screenshot.
+
+## Previous — Homecoming final integration 9.1.2
 
 9.1.2-homecoming.1 SHA256 822D7CDD8E9658222DBE4ECCD888336E0ED0072CD364D911D432B474FE18B5E8.
 Read docs/HOMECOMING-FINAL-INTEGRATION.md. Fixes charge/Overdrive forecast mutation

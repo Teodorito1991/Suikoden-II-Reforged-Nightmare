@@ -1,5 +1,30 @@
 # Known issues and validation limits
 
+## Current — Reforged Treasures 9.2
+
+- 212 source-backed monster/region profiles cover 70 names and 43 walking tables;
+  unaudited regular records and mixed/unknown contexts retain native rewards.
+- Extra treasure uses only the native empty loot slot. Original drops reduce the
+  observed additional rate and are never displaced. Specialized encounters remain
+  excluded. S2Tower ordinary tables require unchanged native signatures/variants;
+  guardians/events/orbs and dependency assets are untouched.
+- Discovery records the owned additional offer, not an ambiguous native-drop
+  source or an unproven direct-to-character grant without bag increase.
+- Statistical rates/value estimates are not earned campaign payouts or complete
+  economy/fairness certification. Shop resale transactions were not exercised;
+  native base value is an upper bound. Optional late-game farming is intentional.
+- Missing/old journal fields are supported. Earlier fallback DLLs do not understand
+  new fields and can omit that optional journal when resaving; keep its associated
+  ledger with the saves. No native save-format change is made.
+- Automatic preview timed out with zero repaint captures. A separate owner-played
+  ordinary Tinto Mines victory and supplied screenshot verified the field journal,
+  native walking admission and cleanup on candidate B260...7F9E9. The final DLL
+  changes only its Codex row label. No extra item rolled; live treasure receipt,
+  revealed names, full Guild journal visuals and treasure save/reload remain
+  unobserved. Native inventory components use synthetic admission/victory inputs.
+
+[Implementation, tested scope and remaining limits](docs/REFORGED-TREASURES.md).
+
 ## Current — 9.1.2 Homecoming integration
 
 Charge/Overdrive forecast mutations and retained-controller optional admission are

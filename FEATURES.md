@@ -1,5 +1,20 @@
 # Features and evidence levels
 
+## Reforged Treasures — 9.2.0
+
+76 source-audited consumables, growth stones, equipment/accessories and orbs are
+assigned to 212 ordinary native monster records across 43 walking tables. This
+represents 70 displayed monster names with regional variants, not new species.
+Native drops retain priority; one shared Common/Uncommon/Rare/Exceptional roll
+fills only an empty native slot. Apex rarity/affix preferences, native inventory
+receipts, exact-once discovery and existing save-payload ledger snapshots are
+integrated. The Guild journal and F5 treasure card conceal undiscovered names.
+Managed/statistical and original-engine inventory components pass. One owner-played
+ordinary Tinto victory verified admission, field journal rendering/counts and cleanup;
+no extra item rolled, so live receipt and journal save/reload remain untested. Final
+Codex label differs from that sample. No global HP/damage/economy multiplier changed.
+[Guide and limits](docs/REFORGED-TREASURES.md).
+
 ## Homecoming final integration — 9.1.2
 
 Charge/Defend and Overdrive forecasts no longer mutate committed state. Optional

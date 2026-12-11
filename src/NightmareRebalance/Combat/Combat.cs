@@ -24,6 +24,7 @@ internal static class Combat
     internal static BattleState? State;
     internal static void Clear(bool detachHunt=true)
     {
+        TreasureRuntime.Clear();
         CoverageRuntime.Emit(State?.Report, "closed-or-replaced");
         CombatReforgedDiagnostics.Finish(State);
         if(detachHunt)HuntRuntime.Detach();
@@ -114,6 +115,7 @@ internal static class Combat
         if (ownedOptional)
             Plugin.Logger.LogInfo($"Owned optional combat admitted: rules={s.Allowed}, stats={s.StatsAllowed}, native controllers retained.");
         MaintenanceRuntime.BaselineHp(w);
+        try{TreasureRuntime.Ready(s,w);}catch(Exception e){TreasureRuntime.Clear();Plugin.Logger.LogWarning("Treasure admission retained native rewards: "+e.Message);}
         CoverageRuntime.Emit(s.Report, "initialized");
     }
 

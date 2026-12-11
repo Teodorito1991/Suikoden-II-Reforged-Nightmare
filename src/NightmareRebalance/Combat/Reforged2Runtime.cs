@@ -514,7 +514,7 @@ internal static class Reforged2Runtime
     }
 
     internal static void ToggleHelpCard() => HelpCardVisible = !HelpCardVisible;
-    internal static void ToggleBestiary() => BestiaryViewMode = (BestiaryViewMode + 1) % 4;
+    internal static void ToggleBestiary() => BestiaryViewMode = (BestiaryViewMode + 1) % 5;
     internal static void ToggleCleanHud()
     {
         CleanHudMode = !CleanHudMode;

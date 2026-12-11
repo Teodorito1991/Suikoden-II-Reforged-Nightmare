@@ -30,11 +30,21 @@ internal sealed class Settings
     internal readonly ConfigEntry<bool> UnlockAllBosses;
     internal readonly ConfigEntry<string> LucaPartyDraft;
     internal readonly ConfigFile PreferenceFile;
+    internal readonly ConfigEntry<bool> EnableReforgedTreasures, EnableRegionalTreasureTables, EnableApexTreasureBonuses, EnableBestiaryTreasureDiscovery, EnableRareTreasureNotifications;
+    internal readonly ConfigEntry<double> TreasureDropRateMultiplier, RareTreasureWeightMultiplier, ExceptionalTreasureWeightMultiplier;
     internal readonly ConfigEntry<bool> EnableNightmareEchoes, EnableNightmareStoneRewards;
 
     internal Settings(ConfigFile config)
     {
         PreferenceFile=config;
+        EnableReforgedTreasures=config.Bind("Reforged Treasures",nameof(EnableReforgedTreasures),false,"Optional ordinary walking-victory treasure; preserves native and specialized loot priority.");
+        EnableRegionalTreasureTables=config.Bind("Reforged Treasures",nameof(EnableRegionalTreasureTables),true,"Use source-audited regional monster tables. OFF retains native rewards without a generic replacement.");
+        EnableApexTreasureBonuses=config.Bind("Reforged Treasures",nameof(EnableApexTreasureBonuses),true,"Apex Rare/Exceptional weight x1.5; Golden/Nemesis x2. One opportunity per eligible victory, not per enemy.");
+        EnableBestiaryTreasureDiscovery=config.Bind("Reforged Treasures",nameof(EnableBestiaryTreasureDiscovery),true,"Reveal treasures only after native inventory acceptance; persist through the existing native-payload-associated ledger.");
+        EnableRareTreasureNotifications=config.Bind("Reforged Treasures",nameof(EnableRareTreasureNotifications),true,"Announce Rare/Exceptional treasure only after actual inventory increase.");
+        TreasureDropRateMultiplier=config.Bind("Reforged Treasures",nameof(TreasureDropRateMultiplier),1d,new ConfigDescription("Multiply all extra treasure weights (0..5). Native loot takes priority; total extra chance capped at 90%.",new AcceptableValueRange<double>(0,5)));
+        RareTreasureWeightMultiplier=config.Bind("Reforged Treasures",nameof(RareTreasureWeightMultiplier),1d,new ConfigDescription("Multiply Rare weight (0..5), sharing one weighted distribution.",new AcceptableValueRange<double>(0,5)));
+        ExceptionalTreasureWeightMultiplier=config.Bind("Reforged Treasures",nameof(ExceptionalTreasureWeightMultiplier),1d,new ConfigDescription("Multiply Exceptional weight (0..5), sharing one weighted distribution.",new AcceptableValueRange<double>(0,5)));
         LucaPartyDraft=config.Bind("Hall of Echoes",nameof(LucaPartyDraft),"","Optional prepared team IDs. Always revalidated against the current native roster; not campaign progression.");
         UnlockAllBosses=config.Bind("Hall of Echoes",nameof(UnlockAllBosses),false,"Player-facing Spoiler Mode. Bypasses story locks only; preserves disabled trials and all safety guards.");
         foreach(var trial in HallTrialCatalogue.Entries.Skip(8))

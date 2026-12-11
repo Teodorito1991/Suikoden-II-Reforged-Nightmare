@@ -18,6 +18,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
   (GuildPage.Services,7,0,"34-specialist-services.png",false),
   (GuildPage.Codex,7,0,"35-tower-access.png",false),
   (GuildPage.Quartermaster,8,0,"36-quartermaster-supplies.png",false),
+  (GuildPage.TreasureJournal,0,0,"37-treasure-bestiary.png",false),
   (GuildPage.Hunts,2,0,"02-hunt-sun-king.png",false),
   (GuildPage.Hunts,3,0,"03-hunt-dreamer.png",false),
   (GuildPage.Hunts,6,0,"04-hunt-thornwake.png",false),
@@ -400,6 +401,24 @@ public sealed class HuntGuildOverlay:MonoBehaviour
        status, "Cycle Doctrine", back, preview, GuildMenuNavigation.Breadcrumb(page), progressFrac));
   }
 
+  if(page==GuildPage.TreasureJournal)
+  {
+   var profiles=preview?TreasureRuntime.Catalogue.Profiles.Take(5).ToArray():TreasureRuntime.KnownProfiles();
+   if(profiles.Length==0)return new("TREASURE BESTIARY",new[]{new GuildMenuRow("No regional records yet","Win ordinary walking battles")},0,"Hunter's Treasure Journal","Discover treasures through exploration",
+       !TreasureRuntime.Enabled?"Reforged Treasures is disabled. Select the Homecoming profile or enable the module and its Regional Treasure Tables option.":!TreasureRuntime.DiscoveryEnabled?"Treasure discovery tracking is disabled. Enable Bestiary Treasure Discovery to record habitats and obtained items.":"Defeat ordinary monsters to record their habitats and possible treasures. Item identities remain ??? until you actually receive them.",
+       "Common · Uncommon · Rare · Exceptional","Native drops take priority. Save normally to retain discoveries.",status,"Browse",back,preview);
+   focus=Math.Clamp(focus,0,profiles.Length-1);var profile=profiles[focus];
+   var entry=ArmyProgressionRuntime.TreasureSnapshot(profile.Key);
+   if(preview){entry=new(){Defeated=17,Obtained=new(profile.Rewards[0],StringComparer.Ordinal)};}
+   string Habitat(TreasureProfile p)=>TreasureRuntime.Catalogue.Regions.Single(r=>r.TableId==p.TableId).Name;
+   int total=profile.Rewards.SelectMany(p=>p).Distinct().Count();int known=profile.Rewards.SelectMany(p=>p).Distinct().Count(id=>entry.Obtained.Contains(id));
+   var rows=profiles.Select(p=>new GuildMenuRow(p.Name,Habitat(p))).ToArray();
+   string weak=ArmyProgressionRuntime.Current.Bestiary?.GetValueOrDefault(profile.MonsterId)?.WeaknessHint??"Prepare for the region's native enemies";
+   return GuildRebornScreen.Paginate(new("TREASURE BESTIARY",rows,focus,profile.Name,$"{Habitat(profile)} · Defeated: {entry.Defeated}",
+       string.Join("\n",TreasureRules.DiscoveryLines(TreasureRuntime.Catalogue,profile,entry.Obtained)),
+       $"Treasures discovered: {known}/{total} · {profile.Theme}",
+       $"{weak}. One weighted offer after eligible wins with no native drop; inventory acceptance required.",status,"Browse",back,preview));
+  }
   if (page == GuildPage.Quartermaster)
   {
    var upgrades = Reforged2Rules.CastleUpgrades;
@@ -545,7 +564,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
     new GuildMenuRow("Army Campaign", $"{ledger.TotalDrillsWon} drills · {ledger.Commendations} Commendations"),
     new GuildMenuRow("Allied Stance", Reforged2Rules.StanceTitle(ArmyProgressionRuntime.ActiveStance)),
     new GuildMenuRow("Hunt Guild", $"{Reforged2Rules.HunterRankTitle(hRank)} · {ArmyProgressionRules.HuntModifierTitle(ArmyProgressionRuntime.ActiveHuntModifier)}"),
-    new GuildMenuRow("Active Star Bonds", $"{activeBonds} active · Bestiary: {ledger.Bestiary?.Count ?? 0}"),
+    new GuildMenuRow("Hunter's Bestiary", $"Treasure journal · {activeBonds} active Star Bonds"),
     new GuildMenuRow("War Mutator", Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)),
     new GuildMenuRow("Dunan Honors", $"{ledger.UnlockedHonors?.Count ?? 0} / {Reforged2Rules.Honors.Length} unlocked"),
     new GuildMenuRow("Party Talents", $"{ledger.PartyMastery?.Count ?? 0} heroes · Build Trees"),
@@ -571,7 +590,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
     3 => ("Star Bonds & Hunter's Bestiary", $"{activeBonds}/{StarBondRules.Catalogue.Length} Bonds · {ledger.Bestiary?.Count ?? 0} Species Catalogued",
           "Press F5 anytime to inspect your Hunter's Bestiary. Every 10 unique species catalogued pays +1 Dunan Commendation.",
           $"Bounties Completed: {ledger.BountiesCompleted}   ·   Nemeses Slain: {ledger.NemesesSlain}",
-          "Check Party Strategy from the main Guild menu for exact Star Bond triggers."),
+          "Confirm opens the regional Treasure Bestiary; F5 retains the compact field reference."),
     4 => ($"War Mutator · {Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)}", "Applies to Army Training & Custom Skirmishes",
           Reforged2Rules.MutatorDescription(ArmyProgressionRuntime.ActiveMutator),
           ArmyProgressionRuntime.ActiveMutator != WarMutator.Standard ? "+1 Bonus Dunan Commendation on Drill/Skirmish Victory!" : "No extra bonus under Standard Battlefield.",
@@ -763,7 +782,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
      Window(hbox);
      Label(new(new(32,16,hw-64,26),"REFORGED NIGHTMARE GUIDE   (F3)",17,"gold"),hbox.x,hbox.y,1);
      Label(new(new(32,50,hw-64,124),
-         "F2   Toggle Clean HUD Mode\nF4   Battle Scanner · Turn Order · Buffs · DPS\nF5   Cycle Bestiary -> Honors -> Dossier -> Off\nF6   Accept Local Field Hunt\n←/→  Fast Page-Flip in Castle Guild",15),hbox.x,hbox.y,1);
+         "F2   Toggle Clean HUD Mode\nF4   Battle Scanner · Turn Order · Buffs · DPS\nF5   Bestiary -> Honors -> Dossier -> Treasures -> Off\nF6   Accept Local Field Hunt\n←/→  Fast Page-Flip in Castle Guild",15),hbox.x,hbox.y,1);
      string nemLine=led.ActiveNemesis is {} an?$"☠ Wanted: {an.Name} {an.Title} (T{an.Tier} · +{Reforged5Rules.NemesisCommendationReward(an.Tier)} Comm.)":$"Bounty: {bounty.Title} ({led.ActiveBountyProgress}/{bounty.Target})";
      Label(new(new(32,180,hw-64,44),nemLine,14,led.ActiveNemesis!=null?"alert":"gold"),hbox.x,hbox.y,1);
      Label(new(new(32,228,hw-64,72),
@@ -772,7 +791,24 @@ public sealed class HuntGuildOverlay:MonoBehaviour
     if(bestiaryCard)
     {
      var led=ArmyProgressionRuntime.Current;
-     if(Reforged2Runtime.BestiaryViewMode==3)
+     if(Reforged2Runtime.BestiaryViewMode==4)
+     {
+      string? key=led.TreasureJournal?.Keys.LastOrDefault();var p=TreasureRuntime.Catalogue.Profiles.FirstOrDefault(x=>x.Key==key);
+      var box=new Rect(18,68,580,358);Window(box);
+      Label(new(new(28,16,524,30),"TREASURE BESTIARY",21,"gold"),box.x,box.y,1);
+      if(p==null)Label(new(new(28,62,524,160),"Win ordinary walking battles to record regional treasures.\n\nFull journal: Guild → Tactician's Codex → Bestiary.\n\nUnknown items stay ??? until native inventory acceptance.",17),box.x,box.y,1);
+      else
+      {
+       var entry=ArmyProgressionRuntime.TreasureSnapshot(p.Key);string habitat=TreasureRuntime.Catalogue.Regions.Single(r=>r.TableId==p.TableId).Name;
+       Label(new(new(28,53,524,30),p.Name,20),box.x,box.y,1);
+       Label(new(new(28,86,524,36),$"{habitat} · Defeated: {entry.Defeated}",16,"muted"),box.x,box.y,1);
+       var lines=TreasureRules.DiscoveryLines(TreasureRuntime.Catalogue,p,entry.Obtained);
+       for(int i=0;i<4;i++)Label(new(new(28,130+i*39,524,38),lines[i],16,i==3?"gold":"body"),box.x,box.y,1);
+       int total=p.Rewards.SelectMany(x=>x).Distinct().Count(),known=p.Rewards.SelectMany(x=>x).Distinct().Count(id=>entry.Obtained.Contains(id));
+       Label(new(new(28,293,524,43),$"Discovered: {known}/{total} · Full journal at the Guild · F5: close",15,"muted"),box.x,box.y,1);
+      }
+     }
+     else if(Reforged2Runtime.BestiaryViewMode==3)
      {
       var roster=ArmyProgressionRuntime.RosterSnapshot().Take(6).ToArray();
       int hallClears=led.HallRecords?.Values.Count(r=>r.OriginalCleared||r.NightmareCleared)??0;
@@ -824,7 +860,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
       var bbox=new Rect(18,68,bw,bh);
       Window(bbox);
       Label(new(new(32,16,bw-64,26),$"HUNTER'S BESTIARY  ({totalSpecies} Species · Next +1 Comm: {totalSpecies}/{nextMilestone})",16,"gold"),bbox.x,bbox.y,1);
-      Label(new(new(32,44,bw-64,20),$"Lifetime Kills: {totalKills:N0}  ·  Apex: {totalApex}  ·  F5 again for Honors",13,"muted"),bbox.x,bbox.y,1);
+      Label(new(new(32,44,bw-64,20),$"Kills: {totalKills:N0} · Apex: {totalApex} · Guild Codex: Treasure Bestiary",13,"muted"),bbox.x,bbox.y,1);
       if(shown==0)
        Label(new(new(32,76,bw-64,24),"No enemies catalogued yet. Win battles to fill your Bestiary!",15),bbox.x,bbox.y,1);
       else

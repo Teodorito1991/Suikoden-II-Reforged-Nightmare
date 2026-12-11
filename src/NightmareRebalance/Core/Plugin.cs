@@ -7,7 +7,7 @@ using HarmonyLib;
 
 namespace NightmareRebalance;
 
-[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.1.2")]
+[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.2.0")]
 [BepInDependency("dimir.s2tower", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("d3xMachina.suikoden_fix", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("faospark.pkcore", BepInDependency.DependencyFlags.SoftDependency)]
@@ -15,7 +15,7 @@ namespace NightmareRebalance;
 [BepInDependency("s2_character_mod", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string BuildLabel = "9.1.2-homecoming.1";
+    internal const string BuildLabel = "9.2.0-reforged-treasures.1";
     public const string Id = "nightmare.suikoden2.reforged";
     internal static Settings Options = null!;
     internal static ManualLogSource Logger = null!;
@@ -56,6 +56,7 @@ public sealed class Plugin : BasePlugin
             LegendaryBossRuntime.Initialize();
             NativeWarWitness.Initialize();
             ArmyProgressionRuntime.Initialize();
+            TreasureRuntime.Initialize();
             if(NativeMapInspectionProbe.Requested)AddComponent<NativeMapInspectionProbe>();
             if(NativeFieldObserver.Requested)AddComponent<NativeFieldObserver>();
             if(HuntGuildRuntime.RenderSmoke||(HuntGuildRuntime.Config.EnableSelector&&Options.EnableDeveloperTools.Value)||CastleGuildRuntime.Config.Enabled)AddComponent<HuntGuildOverlay>();

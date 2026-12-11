@@ -240,6 +240,7 @@ internal static class CastleGuildRuntime
   Menu.SpoilerRow=HallTrialCatalogue.Entries.Length;
   Menu.ArmyRosterCount = Math.Max(1, ArmyProgressionRuntime.RosterSnapshot().Length);
   Menu.PartyMasteryCount = Math.Max(1, ArmyProgressionRuntime.PartyMasterySnapshot().Length);
+  Menu.TreasureRowCount = Math.Max(1,TreasureRuntime.KnownProfiles().Length);
   Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
   if(ActiveNpc is CastleNpcRole.TowerKeeper or CastleNpcRole.FieldScout or CastleNpcRole.WarChronicler or CastleNpcRole.SuperbossSeer)
   {
@@ -295,6 +296,7 @@ internal static class CastleGuildRuntime
    Status=HallAvailability.Reason(Menu.Focus);
   Menu.ArmyRosterCount = Math.Max(1, ArmyProgressionRuntime.RosterSnapshot().Length);
   Menu.PartyMasteryCount = Math.Max(1, ArmyProgressionRuntime.PartyMasterySnapshot().Length);
+  Menu.TreasureRowCount = Math.Max(1,TreasureRuntime.KnownProfiles().Length);
   Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
   var prevPage=Menu.Page;
   var choice=Menu.Confirm(decide,Held(GRInputManager.Type.Decide),Quest.State,restriction.Length==0

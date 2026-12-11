@@ -10,12 +10,13 @@ foreach($line in ($cfg -split '\r?\n')){
   $keys[$Matches[1]]=$Matches[2]
  }
 }
-foreach($key in @('EnableTrueNightmareRework','EnableCombatCombos','EnableWeaponMilestonePerks','EnableBossTelegraphs','EnableApexEncounters','EnableDesperationSurge','EnableMomentumOverdrive','EnableBattleTacticalHud','EnableArmyProgression','EnableDrillDirectives','EnableCrossTheaterSynergy','EnableFieldBounties','EnableHuntModifiers','EnableNightmareEchoes','EnableNightmareStoneRewards','EnableTrainingWar','EnableTrainingNormalBuild','EnableTrainingChallenge','EnableTrainingWar2','EnableTrainingWar3','EnableTrainingVeteran','EnableTrainingRewards')){
+foreach($key in @('EnableReforgedTreasures','EnableRegionalTreasureTables','EnableApexTreasureBonuses','EnableBestiaryTreasureDiscovery','EnableRareTreasureNotifications','EnableTrueNightmareRework','EnableCombatCombos','EnableWeaponMilestonePerks','EnableBossTelegraphs','EnableApexEncounters','EnableDesperationSurge','EnableMomentumOverdrive','EnableBattleTacticalHud','EnableArmyProgression','EnableDrillDirectives','EnableCrossTheaterSynergy','EnableFieldBounties','EnableHuntModifiers','EnableNightmareEchoes','EnableNightmareStoneRewards','EnableTrainingWar','EnableTrainingNormalBuild','EnableTrainingChallenge','EnableTrainingWar2','EnableTrainingWar3','EnableTrainingVeteran','EnableTrainingRewards')){
  if($keys[$key] -ne 'true'){throw "Missing campaign module: $key"}
 }
 foreach($key in @('EnableAntiOverlevelScaling','AllowAllDifficulties','EnableTrainingExtendedWars','EnableTrainingDefeatReturn','EnableExperimentalCastleRoomNpcs','EnableExperimentalSindarDungeonWarp','EnableBossProfiles','EnableScriptedBossOverrides','EnableDeveloperTools','EnableHuntDebugTools','RunCombatSelfTest','RunNativeWarSelfTest','EnableWarArena','UnlockAllBosses')){
  if($keys[$key] -ne 'false'){throw "Unsupported campaign option: $key"}
 }
+foreach($key in @('TreasureDropRateMultiplier','RareTreasureWeightMultiplier','ExceptionalTreasureWeightMultiplier')){if($keys[$key] -ne '1'){throw "Unexpected treasure weight: $key"}}
 if($keys.RuneRecoveryMaxLevel -ne '2' -or $keys.HallUnlockPolicy -ne 'StoryProgression'){throw 'Native story gates or rune recovery changed.'}
 $hunts=Get-Content (Join-Path $root 'ReforgedNightmare/hunt-catalogue.json') -Raw|ConvertFrom-Json
 if(@($hunts.Hunts|Where-Object Enabled).Count -ne 10){throw 'Hunt selection incomplete.'}

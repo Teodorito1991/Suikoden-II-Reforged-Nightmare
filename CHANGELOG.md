@@ -1,5 +1,25 @@
 # Development history
 
+## 9.2.0-reforged-treasures.1 — Operation Treasure Hunter
+
+- Add authored regional reward profiles for 212 audited ordinary native monster
+  records (70 displayed names), 43 walking tables and 76 eligible original items.
+- Preserve native drops; one weighted extra offer per eligible empty-slot victory,
+  with Common/Uncommon/Rare/Exceptional bands and isolated treasure RNG.
+- Integrate Apex rarity bonuses and affix preferences without changing existing
+  enemy stats, Potch/EXP, native loot probabilities or farming freedom.
+- Confirm native bag receipt before discovery/notification. Recalculation,
+  repeated callbacks, escape, defeat, full bags and unknown ownership cannot
+  create duplicate or falsely reported rewards.
+- Add native-style paginated Guild treasure journal and F5 reference; discoveries
+  use optional deep-copied fields in the existing save-associated sidecar.
+- Enable the supported module in newly generated Homecoming settings; preserve
+  conservative defaults, original Steam/saves/configuration, S2Tower and fallbacks.
+- Managed/statistical/native inventory component checks pass. Owner ordinary Tinto
+  victory and readable field journal confirmed; no extra offer rolled. Final label
+  update verified separately. Automatic preview produced no captures.
+  [Treasure guide](docs/REFORGED-TREASURES.md) · [Build evidence](publication/reforged-treasures-9.2.json).
+
 ## 9.1.2-homecoming.1 — final integration corrections
 
 - Make charge/Defend forecasts and Overdrive expiry queries read-only; advance

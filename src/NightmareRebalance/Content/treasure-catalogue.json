@@ -1,0 +1,7828 @@
+{
+  "SchemaVersion": 1,
+  "Items": [
+    {
+      "Id": "medicine",
+      "Name": "Medicine",
+      "Kind": 0,
+      "Number": 1,
+      "UseCount": 6,
+      "MinimumTier": 1,
+      "NativeValue": 100,
+      "Signature": "745D247E82867B232FDF266A401C647F7AA18B4D90B00962CADFF060EE1571BD"
+    },
+    {
+      "Id": "mega-medicine",
+      "Name": "Mega Medicine",
+      "Kind": 0,
+      "Number": 2,
+      "UseCount": 3,
+      "MinimumTier": 2,
+      "NativeValue": 500,
+      "Signature": "D1ACF470139B3CD7AEB5E6507B696EA26D16B6900E11A96344C4C41C0BECE1DA"
+    },
+    {
+      "Id": "antitoxin",
+      "Name": "Antitoxin",
+      "Kind": 0,
+      "Number": 3,
+      "UseCount": 4,
+      "MinimumTier": 1,
+      "NativeValue": 200,
+      "Signature": "0721A8857AFA86D9ABE521BEFD9B79E30F28DE1F0A49A59E171FADBC23EE8085"
+    },
+    {
+      "Id": "throat-drop",
+      "Name": "Throat Drop",
+      "Kind": 0,
+      "Number": 4,
+      "UseCount": 4,
+      "MinimumTier": 1,
+      "NativeValue": 200,
+      "Signature": "86AAC325AECCAC71F1E6017D057917C01E913E7574BC0ACCED82EE774D17E2A4"
+    },
+    {
+      "Id": "needle",
+      "Name": "Needle",
+      "Kind": 0,
+      "Number": 5,
+      "UseCount": 4,
+      "MinimumTier": 1,
+      "NativeValue": 200,
+      "Signature": "60E1F1E872A27122F22DFDF5A5B4771C687B17D6D3D0A6FCA49F5A2A0A089853"
+    },
+    {
+      "Id": "protection-mist",
+      "Name": "Protection Mist",
+      "Kind": 0,
+      "Number": 10,
+      "UseCount": 1,
+      "MinimumTier": 2,
+      "NativeValue": 1000,
+      "Signature": "15F03020B04E92E721DB7F6D1E6E57B98EBC05595A5AE4F98FECCCF4CE6720B7"
+    },
+    {
+      "Id": "rain-of-kindness",
+      "Name": "Rain of Kindness",
+      "Kind": 0,
+      "Number": 11,
+      "UseCount": 1,
+      "MinimumTier": 3,
+      "NativeValue": 3000,
+      "Signature": "A84C6E7BCE160D423635012F4A6AA8F6CAE25E3E87F3A9E7B9C9097DBFD1ED82"
+    },
+    {
+      "Id": "healing-wind",
+      "Name": "Healing Wind",
+      "Kind": 0,
+      "Number": 13,
+      "UseCount": 1,
+      "MinimumTier": 2,
+      "NativeValue": 1000,
+      "Signature": "7D2FC6D96050B20382703D2A0D29E1DE38953FC26012D3D8325AC7CFCE6225EF"
+    },
+    {
+      "Id": "clay-guardian",
+      "Name": "Clay Guardian",
+      "Kind": 0,
+      "Number": 15,
+      "UseCount": 2,
+      "MinimumTier": 1,
+      "NativeValue": 700,
+      "Signature": "6995BB5513C39B098C9A426B584669F83F3783DEF43AE333A44F42054E723DC5"
+    },
+    {
+      "Id": "canopy-defense",
+      "Name": "Canopy Defense",
+      "Kind": 0,
+      "Number": 17,
+      "UseCount": 1,
+      "MinimumTier": 3,
+      "NativeValue": 2000,
+      "Signature": "EBE5D0F2B003CA48627E33AA35B3AA7E5C2CD834A368308313D3EF5379275BFF"
+    },
+    {
+      "Id": "sacrificial-jizo",
+      "Name": "Sacrificial Jizo",
+      "Kind": 0,
+      "Number": 30,
+      "UseCount": 1,
+      "MinimumTier": 3,
+      "NativeValue": 5000,
+      "Signature": "906A0C99EC7AE75DC68C7E87860A7E0C546DEC83AC009ECF50CABEF19F0BDEE7"
+    },
+    {
+      "Id": "escape-talisman",
+      "Name": "Escape Talisman",
+      "Kind": 0,
+      "Number": 34,
+      "UseCount": 1,
+      "MinimumTier": 1,
+      "NativeValue": 500,
+      "Signature": "03CB1A96869210754ED8FD7AD3CDD8CDDB2CE52A3980D06D3E9368C24477894D"
+    },
+    {
+      "Id": "stone-of-power",
+      "Name": "Stone of Power",
+      "Kind": 0,
+      "Number": 21,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "D300CE2C56744488DC02DDA33629575B56BB05D9F658A401C2EDB229C1268CAB"
+    },
+    {
+      "Id": "stone-of-magic",
+      "Name": "Stone of Magic",
+      "Kind": 0,
+      "Number": 22,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "C5DFC26DBF58099EFBD3369D8F93F610DEBF2FF7F1FB30A654DDC3E3E2789479"
+    },
+    {
+      "Id": "stone-of-protection",
+      "Name": "Stone of Protection",
+      "Kind": 0,
+      "Number": 23,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "5173C36E5352994597047D2A5C211DEC853F033B4BAC620F2E1E2AE32495E4AF"
+    },
+    {
+      "Id": "stone-of-magic-protection",
+      "Name": "Stone of Magic Protection",
+      "Kind": 0,
+      "Number": 24,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "00EECF0B0324781FC5DF4E147BCB1C7102A1470F4340C8C9630C2DBD4C6CA4F8"
+    },
+    {
+      "Id": "stone-of-skill",
+      "Name": "Stone of Skill",
+      "Kind": 0,
+      "Number": 25,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "A5FCF64D279CD353C69A728AC351F1BCEB25DB4F6414FA65D91A1AE34375D96F"
+    },
+    {
+      "Id": "stone-of-speed",
+      "Name": "Stone of Speed",
+      "Kind": 0,
+      "Number": 26,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "1A62E21CA395A8050716D5AACB622ABD8472F9412E0DD394D413333A73D07901"
+    },
+    {
+      "Id": "stone-of-luck",
+      "Name": "Stone of Luck",
+      "Kind": 0,
+      "Number": 27,
+      "UseCount": 1,
+      "MinimumTier": 4,
+      "NativeValue": 2000,
+      "Signature": "4C4C15A2273691DDADF32DF65291B1CB9BADA47EEE4A49ED17C4352831F085A9"
+    },
+    {
+      "Id": "wind-feather-ornament",
+      "Name": "Wind Feather Ornament",
+      "Kind": 1,
+      "Number": 3,
+      "UseCount": 16,
+      "MinimumTier": 1,
+      "NativeValue": 500,
+      "Signature": "9876AA529D28858FBC704319152B431B15C706EE8A626D9CC6F893A28798422F"
+    },
+    {
+      "Id": "boots",
+      "Name": "Boots",
+      "Kind": 1,
+      "Number": 46,
+      "UseCount": 16,
+      "MinimumTier": 1,
+      "NativeValue": 800,
+      "Signature": "BCC5435A22EE2029BE1B021F12631245906E36B08C284FE9E497D60B230C76A3"
+    },
+    {
+      "Id": "gloves",
+      "Name": "Gloves",
+      "Kind": 1,
+      "Number": 50,
+      "UseCount": 16,
+      "MinimumTier": 1,
+      "NativeValue": 300,
+      "Signature": "17CA9F9B6DB85748D913C3EFB02227E080302C0FA369ED2B79BCA5D0F9A34F4A"
+    },
+    {
+      "Id": "leather-cape",
+      "Name": "Leather Cape",
+      "Kind": 1,
+      "Number": 56,
+      "UseCount": 16,
+      "MinimumTier": 1,
+      "NativeValue": 1300,
+      "Signature": "87639B594644E7CF6F23A745E0479EF1B80E98F74D0A93058F89B8547B734862"
+    },
+    {
+      "Id": "guard-robe",
+      "Name": "Guard Robe",
+      "Kind": 1,
+      "Number": 17,
+      "UseCount": 16,
+      "MinimumTier": 2,
+      "NativeValue": 1700,
+      "Signature": "75358E46B4A44DFE1C7C4B8C4087842F47C1DC64182928A24D6DB8C9F90C7AF9"
+    },
+    {
+      "Id": "chain-mail",
+      "Name": "Chain Mail",
+      "Kind": 1,
+      "Number": 20,
+      "UseCount": 16,
+      "MinimumTier": 2,
+      "NativeValue": 6500,
+      "Signature": "15F0650E8EDFE8799D9D4DCD8D459143D0931012E337303A73F211296A3AC7AE"
+    },
+    {
+      "Id": "gauntlets",
+      "Name": "Gauntlets",
+      "Kind": 1,
+      "Number": 51,
+      "UseCount": 16,
+      "MinimumTier": 2,
+      "NativeValue": 1700,
+      "Signature": "C7CFC9373B464852C3A3DD0119070AD61EC793E412CBAAB72D88B438B7014396"
+    },
+    {
+      "Id": "belt-of-strength",
+      "Name": "Belt of Strength",
+      "Kind": 1,
+      "Number": 68,
+      "UseCount": 16,
+      "MinimumTier": 2,
+      "NativeValue": 4800,
+      "Signature": "6FF0AB3036A51951E5C2A175D667FB0CEB2F0EE9DB3A773A09DBC20BE4550407"
+    },
+    {
+      "Id": "blue-ribbon",
+      "Name": "Blue Ribbon",
+      "Kind": 1,
+      "Number": 71,
+      "UseCount": 16,
+      "MinimumTier": 2,
+      "NativeValue": 6600,
+      "Signature": "1F62A5DB33ABCF13BF0B415220101CAC7BE6565950A8C401FE5385CDE6B4609A"
+    },
+    {
+      "Id": "wind-hat",
+      "Name": "Wind Hat",
+      "Kind": 1,
+      "Number": 10,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 35000,
+      "Signature": "4250E64E9EE0794FF60C570D73395BE26F92DC4544879144241443A8405F9837"
+    },
+    {
+      "Id": "magic-robe",
+      "Name": "Magic Robe",
+      "Kind": 1,
+      "Number": 23,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 20000,
+      "Signature": "2A8F4161AFA6D2D38DA7A696886D86106E0BC2D5AC4F3811A69AC9C6225D080E"
+    },
+    {
+      "Id": "scale-mail",
+      "Name": "Scale Mail",
+      "Kind": 1,
+      "Number": 25,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 22000,
+      "Signature": "9B3311103294B671A71FEE801A5F42D2F1976883B9B969D7809FCB673F948FF2"
+    },
+    {
+      "Id": "silver-shield",
+      "Name": "Silver Shield",
+      "Kind": 1,
+      "Number": 42,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 10000,
+      "Signature": "EA0CE1B4C058613704245B70B46B2972448610D3449FA40AE4680C9BD84CD930"
+    },
+    {
+      "Id": "winged-boots",
+      "Name": "Winged Boots",
+      "Kind": 1,
+      "Number": 48,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 10200,
+      "Signature": "F13323F108EB6EA143370BC31A8357384984F5D92AE64CD5F035DF0BCF584A3D"
+    },
+    {
+      "Id": "silverlets",
+      "Name": "Silverlets",
+      "Kind": 1,
+      "Number": 52,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 7000,
+      "Signature": "B9EF2AE4E1DF0A946617ACA7074AA5342436EE2811F7438368BE82A8BCC1325C"
+    },
+    {
+      "Id": "wind-amulet",
+      "Name": "Wind Amulet",
+      "Kind": 1,
+      "Number": 78,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 13000,
+      "Signature": "7A075880F6B5E54476AD4C94D6216A8126BF1AD0F0C7FB2481332E82AB0F3995"
+    },
+    {
+      "Id": "guard-ring",
+      "Name": "Guard Ring",
+      "Kind": 1,
+      "Number": 79,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 8500,
+      "Signature": "3EA7735AE2AE6F7CA4E6640FC9F6D415CC7415CE7037B22C7C496FE5D537870B"
+    },
+    {
+      "Id": "magic-ring",
+      "Name": "Magic Ring",
+      "Kind": 1,
+      "Number": 80,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 13000,
+      "Signature": "030D3A313D1F346C4D52749723CA0E00A4DE4025265875531FF136CB3BB55467"
+    },
+    {
+      "Id": "speed-ring",
+      "Name": "Speed Ring",
+      "Kind": 1,
+      "Number": 81,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 16000,
+      "Signature": "16A438EDC5CDA510E7E1A3D9D0DF464FFB7600D360C172C000EBBCC5992E891A"
+    },
+    {
+      "Id": "power-ring",
+      "Name": "Power Ring",
+      "Kind": 1,
+      "Number": 82,
+      "UseCount": 16,
+      "MinimumTier": 3,
+      "NativeValue": 14000,
+      "Signature": "DA0922E3217292E9B4C1BE38CCC96DE9D78DF756033EF41D48F71113D9B1D330"
+    },
+    {
+      "Id": "full-plate",
+      "Name": "Full Plate",
+      "Kind": 1,
+      "Number": 28,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 26000,
+      "Signature": "B31C18F1F7CC3CB44B0B8C8D7C409B4EC1EA33763986FFD6E9AEA6298D6F6B20"
+    },
+    {
+      "Id": "master-s-garb",
+      "Name": "Master's Garb",
+      "Kind": 1,
+      "Number": 30,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 37000,
+      "Signature": "E6678FB7B598FD920776D4BA35DED8C803BB0FB132C73E6F491625016086CE1B"
+    },
+    {
+      "Id": "fog-robe",
+      "Name": "Fog Robe",
+      "Kind": 1,
+      "Number": 31,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 54000,
+      "Signature": "3B0D18872F5FEEF9B86E1F94AB900AB04E55574AD20DF6575454565D1FE9CA09"
+    },
+    {
+      "Id": "earth-armor",
+      "Name": "Earth Armor",
+      "Kind": 1,
+      "Number": 32,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 67000,
+      "Signature": "BDA481169AC7C20A4C34BD1FAD3B653EC22C15844EF029B322451B0666D8BFCE"
+    },
+    {
+      "Id": "earth-shield",
+      "Name": "Earth Shield",
+      "Kind": 1,
+      "Number": 44,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 32000,
+      "Signature": "24C053985B1EE42643688C40DBE34AE6A107C3E2EED8F828B0B1E54F845E9FCF"
+    },
+    {
+      "Id": "power-gloves",
+      "Name": "Power Gloves",
+      "Kind": 1,
+      "Number": 53,
+      "UseCount": 16,
+      "MinimumTier": 4,
+      "NativeValue": 16500,
+      "Signature": "A3E0D26E2D6B95E015382699689C8D979084D3A4EBB232D64F0FA692CA88EE38"
+    },
+    {
+      "Id": "silver-dragon-armor",
+      "Name": "Silver Dragon Armor",
+      "Kind": 1,
+      "Number": 34,
+      "UseCount": 16,
+      "MinimumTier": 5,
+      "NativeValue": 120000,
+      "Signature": "6EE769360C1FA467529B46495AF2371C8C331C778C42840BC5E5E90280E58BC9"
+    },
+    {
+      "Id": "knight-armor",
+      "Name": "Knight Armor",
+      "Kind": 1,
+      "Number": 35,
+      "UseCount": 16,
+      "MinimumTier": 5,
+      "NativeValue": 180000,
+      "Signature": "F5F699BA6AEF27FDA2D5517FB29541AC35343F31DF6D0DA9AC3C135A9A91D32B"
+    },
+    {
+      "Id": "windspun-armor",
+      "Name": "Windspun Armor",
+      "Kind": 1,
+      "Number": 37,
+      "UseCount": 16,
+      "MinimumTier": 5,
+      "NativeValue": 210000,
+      "Signature": "E57E0A7D470EBA3ABB1A5869CF2572679993406596CB90F422B1D4151CFAC783"
+    },
+    {
+      "Id": "fire-orb",
+      "Name": "Fire Orb",
+      "Kind": 2,
+      "Number": 1,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 6000,
+      "Signature": "718F698903B4C57DA936CF7A5B645332F83794428F286907481652962A902AD6"
+    },
+    {
+      "Id": "water-orb",
+      "Name": "Water Orb",
+      "Kind": 2,
+      "Number": 3,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 7000,
+      "Signature": "5242C9AC7C0620D98A939419B80FA3BAD937CAB78C3C431E50F820B7D79B46F1"
+    },
+    {
+      "Id": "wind-orb",
+      "Name": "Wind Orb",
+      "Kind": 2,
+      "Number": 5,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 5000,
+      "Signature": "2BAFACBFCFB9DFA3D500B62352573E4F0872F055382E2F264BCB1F18D3026350"
+    },
+    {
+      "Id": "earth-orb",
+      "Name": "Earth Orb",
+      "Kind": 2,
+      "Number": 7,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 4000,
+      "Signature": "760E6AA99615A0124A3A623DB6FB23F02F50A02D519AE1BCCD808276499301FD"
+    },
+    {
+      "Id": "kite-orb",
+      "Name": "Kite Orb",
+      "Kind": 2,
+      "Number": 23,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 8000,
+      "Signature": "988529E0803DBAA6770EDE43C7B297B41953F3C200670765EC1DF3EAE0BDA647"
+    },
+    {
+      "Id": "double-jab-orb",
+      "Name": "Double-Jab Orb",
+      "Kind": 2,
+      "Number": 65,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 8000,
+      "Signature": "C2A5F71F7DD2C7F4F820B9F3FCD3F2F9587E36B36AA14448CC61930488EC4593"
+    },
+    {
+      "Id": "killer-orb",
+      "Name": "Killer Orb",
+      "Kind": 2,
+      "Number": 66,
+      "UseCount": 32,
+      "MinimumTier": 2,
+      "NativeValue": 9500,
+      "Signature": "7B2A3D71EF396D04A160B0DE14BAC3F3AC2506EF67211D28C164089516F32521"
+    },
+    {
+      "Id": "counter-orb",
+      "Name": "Counter Orb",
+      "Kind": 2,
+      "Number": 67,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 5000,
+      "Signature": "ED56AE2CCA895ED7B49D41D85D4541F34BF8282CD36F5417B62DD6E15F0F011E"
+    },
+    {
+      "Id": "spark-orb",
+      "Name": "Spark Orb",
+      "Kind": 2,
+      "Number": 68,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 4000,
+      "Signature": "B383085492EA819133558EB968DD6E8266E6DB953BCD5C60839F6A81A2023AB4"
+    },
+    {
+      "Id": "gale-orb",
+      "Name": "Gale Orb",
+      "Kind": 2,
+      "Number": 69,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 6000,
+      "Signature": "E6F41782710D67E596061F4004FE215C20FB7A63DFED019EF17EE4CFBBB817C6"
+    },
+    {
+      "Id": "wall-orb",
+      "Name": "Wall Orb",
+      "Kind": 2,
+      "Number": 73,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 3500,
+      "Signature": "EFD9F5403790D973AFE58C35DDF1D591F6FF1F7ECF1954807A404BD2CBB6D86E"
+    },
+    {
+      "Id": "haziness-orb",
+      "Name": "Haziness Orb",
+      "Kind": 2,
+      "Number": 74,
+      "UseCount": 32,
+      "MinimumTier": 1,
+      "NativeValue": 5000,
+      "Signature": "1BC527126BD6DC280B2DAB585E1AEF67269845B2F275F92D363AF63B662E5DC3"
+    },
+    {
+      "Id": "firefly-orb",
+      "Name": "Firefly Orb",
+      "Kind": 2,
+      "Number": 80,
+      "UseCount": 32,
+      "MinimumTier": 2,
+      "NativeValue": 9000,
+      "Signature": "7F39C2CC3AA37C2060A2142801AF0D32D32307FF6444B7F7578A3A6043385A03"
+    },
+    {
+      "Id": "poison-orb",
+      "Name": "Poison Orb",
+      "Kind": 2,
+      "Number": 97,
+      "UseCount": 32,
+      "MinimumTier": 2,
+      "NativeValue": 8000,
+      "Signature": "9609BF7DDFBDBE8822F429155E0166A15531636A210BD29414EF4B018C772FF0"
+    },
+    {
+      "Id": "rage-orb",
+      "Name": "Rage Orb",
+      "Kind": 2,
+      "Number": 2,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 18000,
+      "Signature": "8EFAD002F1A851A9030AF97CCB5372AB09D75105CF6167EE13F9BB520B8D4F8E"
+    },
+    {
+      "Id": "flowing-orb",
+      "Name": "Flowing Orb",
+      "Kind": 2,
+      "Number": 4,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 22000,
+      "Signature": "9F06CB9D461035E8AE6014BA145A8C4D2AB4BB32054EDE800C269DE95365314E"
+    },
+    {
+      "Id": "cyclone-orb",
+      "Name": "Cyclone Orb",
+      "Kind": 2,
+      "Number": 6,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 18000,
+      "Signature": "13E5D956DE45430ABE8BEE7999B5F46A9CF02E2FDA240FE4D927296EA236CE3F"
+    },
+    {
+      "Id": "mother-earth-orb",
+      "Name": "Mother Earth Orb",
+      "Kind": 2,
+      "Number": 8,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 16000,
+      "Signature": "B4972F6AFA96584CCFFC82FF5B739C420E5B1023A11EF91E85E928D76695DD3C"
+    },
+    {
+      "Id": "thunder-orb",
+      "Name": "Thunder Orb",
+      "Kind": 2,
+      "Number": 10,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 19000,
+      "Signature": "C08536B4EE0BCC94D88C687D605AAE35C3392859C7822F8E43707AD19501AB40"
+    },
+    {
+      "Id": "sylph-orb",
+      "Name": "Sylph Orb",
+      "Kind": 2,
+      "Number": 28,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 12000,
+      "Signature": "685FCE5DEF549CF8B54797A6EFB2AB28A5135FDDB1A64ADBE0ED43C301635BBF"
+    },
+    {
+      "Id": "barrier-orb",
+      "Name": "Barrier Orb",
+      "Kind": 2,
+      "Number": 76,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 15000,
+      "Signature": "6A6FA076EF04C99F3A0033F676FAE8143FA5885C11B909C461EBA09A73998DF6"
+    },
+    {
+      "Id": "double-edged-orb",
+      "Name": "Double-Edged Orb",
+      "Kind": 2,
+      "Number": 82,
+      "UseCount": 32,
+      "MinimumTier": 3,
+      "NativeValue": 6000,
+      "Signature": "FDB337418CFAA95A48E9534C436FE852B80713F19AD739BC2C93E00785E03180"
+    },
+    {
+      "Id": "pale-gate-orb",
+      "Name": "Pale Gate Orb",
+      "Kind": 2,
+      "Number": 17,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 30000,
+      "Signature": "417700BEF12D3552A21199C60E4968DC6DD3F94EB833946C19AC61C2E6574E4A"
+    },
+    {
+      "Id": "wizard-orb",
+      "Name": "Wizard Orb",
+      "Kind": 2,
+      "Number": 83,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 22000,
+      "Signature": "1634043CA2CB496D76BB5FEBC89D9173D3B33181BEE86599BCE5C16E7D299354"
+    },
+    {
+      "Id": "warrior-orb",
+      "Name": "Warrior Orb",
+      "Kind": 2,
+      "Number": 84,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 32000,
+      "Signature": "4899ADCC2E5513C46E5CD59BD48A0E962667B32277E3D4A33B24A0D9AC21E94A"
+    },
+    {
+      "Id": "fury-orb",
+      "Name": "Fury Orb",
+      "Kind": 2,
+      "Number": 87,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 15000,
+      "Signature": "E4B07D78FF314A5E98779E0DF4B8E2D6ED1AA71D9D3EEAA99A72E807B605A99A"
+    },
+    {
+      "Id": "violence-orb",
+      "Name": "Violence Orb",
+      "Kind": 2,
+      "Number": 88,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 18000,
+      "Signature": "51DB8C310D81DF645327A942C068F7367076DDD2964A145BDA83536DF1AE0CB2"
+    },
+    {
+      "Id": "magic-drain-orb",
+      "Name": "Magic Drain Orb",
+      "Kind": 2,
+      "Number": 93,
+      "UseCount": 32,
+      "MinimumTier": 4,
+      "NativeValue": 30000,
+      "Signature": "44A0677BD7BB0DCD2B954726A2F81229EC7FBA5A588A74F7A43A96F8BC77E60E"
+    }
+  ],
+  "Regions": [
+    {
+      "FieldId": "va11",
+      "Name": "Tenzan Pass",
+      "TableId": "va11_00",
+      "WalkingVariants": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "FieldId": "vb07",
+      "Name": "Unnamed wilderness",
+      "TableId": "vb07_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "FieldId": "vb08",
+      "Name": "North Swallow Pass",
+      "TableId": "vb08_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "FieldId": "vb17",
+      "Name": "North Swallow Pass",
+      "TableId": "vb17_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "FieldId": "vb21",
+      "Name": "Trial Road",
+      "TableId": "vb21_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "FieldId": "vc02",
+      "Name": "Muse City",
+      "TableId": "vc02_00",
+      "WalkingVariants": [
+        1
+      ]
+    },
+    {
+      "FieldId": "vc07",
+      "Name": "Muse-Highland Checkpoint",
+      "TableId": "vc07_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "FieldId": "vc12",
+      "Name": "Sindar Ruins",
+      "TableId": "vc12_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "FieldId": "vc16",
+      "Name": "Muse City",
+      "TableId": "vc16_00",
+      "WalkingVariants": [
+        2
+      ]
+    },
+    {
+      "FieldId": "vd06",
+      "Name": "Cave of the Wind",
+      "TableId": "vd06_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "FieldId": "vd10",
+      "Name": "North Window",
+      "TableId": "vd10_00",
+      "WalkingVariants": [
+        0,
+        1
+      ]
+    },
+    {
+      "FieldId": "vd11",
+      "Name": "North Window",
+      "TableId": "vd11_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vd12",
+      "Name": "North Window",
+      "TableId": "vd12_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vd13",
+      "Name": "North Window",
+      "TableId": "vd13_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "FieldId": "ve03",
+      "Name": "Greenhill City",
+      "TableId": "ve03_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "FieldId": "ve04",
+      "Name": "Path to Matilda",
+      "TableId": "ve04_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "ve08",
+      "Name": "Greenhill City",
+      "TableId": "ve08_00",
+      "WalkingVariants": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "FieldId": "ve14",
+      "Name": "Greenhill City",
+      "TableId": "ve14_00",
+      "WalkingVariants": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "FieldId": "ve15",
+      "Name": "Greenhill City",
+      "TableId": "ve15_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "FieldId": "vf06",
+      "Name": "Banner Pass",
+      "TableId": "vf06_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vf07",
+      "Name": "Banner Pass",
+      "TableId": "vf07_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vg02",
+      "Name": "Tinto Mines",
+      "TableId": "vg02_00",
+      "WalkingVariants": [
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vg04",
+      "Name": "Twin Head Pass",
+      "TableId": "vg04_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vg11",
+      "Name": "Tinto Mines",
+      "TableId": "vg11_00",
+      "WalkingVariants": [
+        0,
+        1
+      ]
+    },
+    {
+      "FieldId": "vg15",
+      "Name": "Tinto Mines",
+      "TableId": "vg15_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "FieldId": "vg16",
+      "Name": "Twin Head Pass",
+      "TableId": "vg16_00",
+      "WalkingVariants": [
+        0,
+        1
+      ]
+    },
+    {
+      "FieldId": "vh04",
+      "Name": "Two River City",
+      "TableId": "vh04_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "FieldId": "vh10",
+      "Name": "Unnamed wilderness",
+      "TableId": "vh10_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "FieldId": "vi06",
+      "Name": "Rockaxe",
+      "TableId": "vi06_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vi08",
+      "Name": "Rockaxe",
+      "TableId": "vi08_00",
+      "WalkingVariants": [
+        0
+      ]
+    },
+    {
+      "FieldId": "vi13",
+      "Name": "Rakutei Mountain",
+      "TableId": "vi13_00",
+      "WalkingVariants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "FieldId": "vj02",
+      "Name": "L'Renouille",
+      "TableId": "vj02_00",
+      "WalkingVariants": [
+        0
+      ]
+    },
+    {
+      "FieldId": "vj03",
+      "Name": "L'Renouille",
+      "TableId": "vj03_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vj04",
+      "Name": "L'Renouille",
+      "TableId": "vj04_00",
+      "WalkingVariants": [
+        0
+      ]
+    },
+    {
+      "FieldId": "vj05",
+      "Name": "L'Renouille",
+      "TableId": "vj05_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "FieldId": "vj06",
+      "Name": "L'Renouille",
+      "TableId": "vj06_00",
+      "WalkingVariants": [
+        0
+      ]
+    },
+    {
+      "FieldId": "vj11",
+      "Name": "L'Renouille",
+      "TableId": "vj11_00",
+      "WalkingVariants": [
+        0
+      ]
+    },
+    {
+      "FieldId": "vj18",
+      "Name": "Sajah Tower",
+      "TableId": "vj18_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "FieldId": "vj20",
+      "Name": "Sajah Tower",
+      "TableId": "vj20_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vj21",
+      "Name": "Sajah Tower",
+      "TableId": "vj21_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vj22",
+      "Name": "Sajah Tower",
+      "TableId": "vj22_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vj23",
+      "Name": "Sajah Tower",
+      "TableId": "vj23_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "FieldId": "vj24",
+      "Name": "Sajah Tower",
+      "TableId": "vj24_00",
+      "WalkingVariants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "Profiles": [
+    {
+      "MonsterId": "va11_00_00",
+      "Name": "Minotaurus",
+      "TableId": "va11_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "va11_00_01",
+      "Name": "Magus",
+      "TableId": "va11_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb07_00_00",
+      "Name": "Wild Boar",
+      "TableId": "vb07_00",
+      "Tier": 1,
+      "Theme": "Armored trophies",
+      "Rewards": [
+        [
+          "needle",
+          "medicine"
+        ],
+        [
+          "boots",
+          "gloves"
+        ],
+        [
+          "counter-orb",
+          "wall-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb07_00_01",
+      "Name": "Giant Snail",
+      "TableId": "vb07_00",
+      "Tier": 1,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "throat-drop",
+          "needle"
+        ],
+        [
+          "wind-feather-ornament",
+          "boots"
+        ],
+        [
+          "wind-orb",
+          "haziness-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb07_00_02",
+      "Name": "Spider",
+      "TableId": "vb07_00",
+      "Tier": 1,
+      "Theme": "Armored trophies",
+      "Rewards": [
+        [
+          "medicine",
+          "antitoxin"
+        ],
+        [
+          "gloves",
+          "leather-cape"
+        ],
+        [
+          "wall-orb",
+          "counter-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb07_00_03",
+      "Name": "Woodpecker",
+      "TableId": "vb07_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "throat-drop",
+          "needle"
+        ],
+        [
+          "wind-feather-ornament",
+          "boots"
+        ],
+        [
+          "counter-orb",
+          "haziness-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_00",
+      "Name": "Wolf",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "haziness-orb",
+          "counter-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_01",
+      "Name": "Bandit A",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "medicine",
+          "antitoxin"
+        ],
+        [
+          "gloves",
+          "leather-cape"
+        ],
+        [
+          "counter-orb",
+          "wall-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_02",
+      "Name": "Bandit B",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "wind-orb",
+          "haziness-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_03",
+      "Name": "Bandit C",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "throat-drop",
+          "needle"
+        ],
+        [
+          "wind-feather-ornament",
+          "boots"
+        ],
+        [
+          "wall-orb",
+          "fire-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_04",
+      "Name": "Killer Bee",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "throat-drop",
+          "needle"
+        ],
+        [
+          "wind-feather-ornament",
+          "boots"
+        ],
+        [
+          "counter-orb",
+          "haziness-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_05",
+      "Name": "Furball",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "medicine",
+          "antitoxin"
+        ],
+        [
+          "gloves",
+          "leather-cape"
+        ],
+        [
+          "counter-orb",
+          "haziness-orb"
+        ],
+        [
+          "gale-orb",
+          "spark-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb08_00_06",
+      "Name": "Blade Bunny",
+      "TableId": "vb08_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "medicine",
+          "antitoxin"
+        ],
+        [
+          "gloves",
+          "leather-cape"
+        ],
+        [
+          "counter-orb",
+          "haziness-orb"
+        ],
+        [
+          "gale-orb",
+          "spark-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_00",
+      "Name": "Wolf",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "haziness-orb",
+          "counter-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_01",
+      "Name": "Bandit A",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "wind-orb",
+          "haziness-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_02",
+      "Name": "Bandit B",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "needle",
+          "medicine"
+        ],
+        [
+          "boots",
+          "gloves"
+        ],
+        [
+          "fire-orb",
+          "wind-orb"
+        ],
+        [
+          "gale-orb",
+          "spark-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_04",
+      "Name": "Killer Bee",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "haziness-orb",
+          "counter-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_05",
+      "Name": "Furball",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "throat-drop",
+          "needle"
+        ],
+        [
+          "wind-feather-ornament",
+          "boots"
+        ],
+        [
+          "counter-orb",
+          "haziness-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb17_00_06",
+      "Name": "Blade Bunny",
+      "TableId": "vb17_00",
+      "Tier": 1,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "antitoxin",
+          "throat-drop"
+        ],
+        [
+          "leather-cape",
+          "wind-feather-ornament"
+        ],
+        [
+          "haziness-orb",
+          "counter-orb"
+        ],
+        [
+          "spark-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb21_00_00",
+      "Name": "Salamander",
+      "TableId": "vb21_00",
+      "Tier": 2,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "poison-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb21_00_01",
+      "Name": "Flying Squirrel",
+      "TableId": "vb21_00",
+      "Tier": 2,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "belt-of-strength",
+          "killer-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb21_00_02",
+      "Name": "Zombie Slug",
+      "TableId": "vb21_00",
+      "Tier": 2,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "water-orb",
+          "earth-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vb21_00_03",
+      "Name": "Shadow",
+      "TableId": "vb21_00",
+      "Tier": 2,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "belt-of-strength",
+          "killer-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc02_00_00",
+      "Name": "Highland Soldier",
+      "TableId": "vc02_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "water-orb",
+          "poison-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc02_00_01",
+      "Name": "Highland Soldier",
+      "TableId": "vc02_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "killer-orb",
+          "firefly-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc02_00_02",
+      "Name": "Highland Soldier",
+      "TableId": "vc02_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "water-orb",
+          "poison-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc02_00_03",
+      "Name": "Commander",
+      "TableId": "vc02_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "poison-orb",
+          "chain-mail"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc07_00_00",
+      "Name": "Armadillon",
+      "TableId": "vc07_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "water-orb"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc07_00_01",
+      "Name": "Armadilloid",
+      "TableId": "vc07_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "blue-ribbon",
+          "belt-of-strength"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc07_00_02",
+      "Name": "Killer Bunny",
+      "TableId": "vc07_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "poison-orb",
+          "chain-mail"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc12_00_01",
+      "Name": "Nightmare",
+      "TableId": "vc12_00",
+      "Tier": 2,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "poison-orb"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc12_00_02",
+      "Name": "Mega Watt",
+      "TableId": "vc12_00",
+      "Tier": 2,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "killer-orb",
+          "poison-orb"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc12_00_03",
+      "Name": "Creeper",
+      "TableId": "vc12_00",
+      "Tier": 1,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "needle",
+          "medicine"
+        ],
+        [
+          "boots",
+          "gloves"
+        ],
+        [
+          "wall-orb",
+          "fire-orb"
+        ],
+        [
+          "gale-orb",
+          "spark-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc16_00_00",
+      "Name": "Highland Soldier",
+      "TableId": "vc16_00",
+      "Tier": 3,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "flowing-orb",
+          "rage-orb"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc16_00_01",
+      "Name": "Highland Soldier",
+      "TableId": "vc16_00",
+      "Tier": 3,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "magic-ring",
+          "speed-ring"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vc16_00_02",
+      "Name": "Highland Soldier",
+      "TableId": "vc16_00",
+      "Tier": 3,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd06_00_00",
+      "Name": "Griffin",
+      "TableId": "vd06_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "killer-orb",
+          "firefly-orb"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd06_00_01",
+      "Name": "Minos",
+      "TableId": "vd06_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "killer-orb",
+          "firefly-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd06_00_02",
+      "Name": "Sun King",
+      "TableId": "vd06_00",
+      "Tier": 2,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "poison-orb",
+          "fire-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd06_00_03",
+      "Name": "Sorcerer",
+      "TableId": "vd06_00",
+      "Tier": 2,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "poison-orb",
+          "fire-orb"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd10_00_00",
+      "Name": "Sorcerer",
+      "TableId": "vd10_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "rage-orb",
+          "magic-ring"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd10_00_01",
+      "Name": "Zombie",
+      "TableId": "vd10_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "water-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd10_00_02",
+      "Name": "Zombie",
+      "TableId": "vd10_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "chain-mail",
+          "blue-ribbon"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd10_00_03",
+      "Name": "Shadow Man",
+      "TableId": "vd10_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "firefly-orb",
+          "earth-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd11_00_00",
+      "Name": "Sorcerer",
+      "TableId": "vd11_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "magic-robe",
+          "flowing-orb"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd11_00_01",
+      "Name": "Zombie",
+      "TableId": "vd11_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "water-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd11_00_02",
+      "Name": "Zombie",
+      "TableId": "vd11_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "escape-talisman",
+          "protection-mist"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "chain-mail",
+          "blue-ribbon"
+        ],
+        [
+          "gale-orb",
+          "kite-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd11_00_03",
+      "Name": "Shadow Man",
+      "TableId": "vd11_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "killer-orb",
+          "firefly-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd12_00_00",
+      "Name": "Sorcerer",
+      "TableId": "vd12_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "flowing-orb",
+          "rage-orb"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd12_00_01",
+      "Name": "Zombie",
+      "TableId": "vd12_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "firefly-orb",
+          "earth-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd12_00_02",
+      "Name": "Zombie",
+      "TableId": "vd12_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "belt-of-strength",
+          "killer-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd12_00_03",
+      "Name": "Shadow Man",
+      "TableId": "vd12_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "chain-mail",
+          "blue-ribbon"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd13_00_00",
+      "Name": "Sorcerer",
+      "TableId": "vd13_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "rage-orb",
+          "magic-ring"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd13_00_01",
+      "Name": "Zombie",
+      "TableId": "vd13_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "throat-drop",
+          "guard-robe"
+        ],
+        [
+          "poison-orb",
+          "chain-mail"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd13_00_02",
+      "Name": "Zombie",
+      "TableId": "vd13_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "firefly-orb",
+          "earth-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vd13_00_03",
+      "Name": "Shadow Man",
+      "TableId": "vd13_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "leather-cape",
+          "protection-mist"
+        ],
+        [
+          "earth-orb",
+          "water-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve03_00_00",
+      "Name": "Holly Boy",
+      "TableId": "ve03_00",
+      "Tier": 2,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "guard-robe",
+          "leather-cape"
+        ],
+        [
+          "chain-mail",
+          "blue-ribbon"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve03_00_01",
+      "Name": "Monwer",
+      "TableId": "ve03_00",
+      "Tier": 3,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "gauntlets"
+        ],
+        [
+          "wind-amulet",
+          "winged-boots"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve03_00_02",
+      "Name": "Melonzoo",
+      "TableId": "ve03_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve03_00_03",
+      "Name": "Holly Elf",
+      "TableId": "ve03_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "power-ring",
+          "winged-boots"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_00",
+      "Name": "Holly Boy",
+      "TableId": "ve04_00",
+      "Tier": 2,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "escape-talisman"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "water-orb",
+          "poison-orb"
+        ],
+        [
+          "double-jab-orb",
+          "gale-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_01",
+      "Name": "Papa Holly",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Armored trophies",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_02",
+      "Name": "Zombie Slug",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "magic-robe",
+          "flowing-orb"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_03",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "magic-ring",
+          "magic-robe"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_04",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "magic-robe",
+          "flowing-orb"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_05",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "flowing-orb",
+          "rage-orb"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_06",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "magic-ring",
+          "magic-robe"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_07",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "flowing-orb",
+          "rage-orb"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve04_00_08",
+      "Name": "DoReMi Elf",
+      "TableId": "ve04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "magic-ring",
+          "magic-robe"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_00",
+      "Name": "Holly Boy",
+      "TableId": "ve08_00",
+      "Tier": 3,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "escape-talisman"
+        ],
+        [
+          "wind-hat",
+          "speed-ring"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_01",
+      "Name": "Holly Master",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_02",
+      "Name": "Grand Holly",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Armored trophies",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "full-plate",
+          "earth-shield"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_03",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_04",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_05",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_06",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_07",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_08",
+      "Name": "DoReMi Elf",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve08_00_09",
+      "Name": "Target Girl",
+      "TableId": "ve08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve14_00_00",
+      "Name": "Holly Boy",
+      "TableId": "ve14_00",
+      "Tier": 2,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "protection-mist",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "throat-drop"
+        ],
+        [
+          "belt-of-strength",
+          "killer-orb"
+        ],
+        [
+          "kite-orb",
+          "double-jab-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve14_00_01",
+      "Name": "Monwer",
+      "TableId": "ve14_00",
+      "Tier": 3,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "escape-talisman",
+          "healing-wind"
+        ],
+        [
+          "wind-amulet",
+          "winged-boots"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve14_00_02",
+      "Name": "Melonzoo",
+      "TableId": "ve14_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "winged-boots",
+          "speed-ring"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve14_00_03",
+      "Name": "Holly Elf",
+      "TableId": "ve14_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_00",
+      "Name": "Holly Boy",
+      "TableId": "ve15_00",
+      "Tier": 3,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "gauntlets"
+        ],
+        [
+          "winged-boots",
+          "wind-hat"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_01",
+      "Name": "Holly Master",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "power-gloves",
+          "full-plate"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_02",
+      "Name": "Grand Holly",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Armored trophies",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "full-plate",
+          "earth-shield"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_03",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_04",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_05",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_06",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_07",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_08",
+      "Name": "DoReMi Elf",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "ve15_00_09",
+      "Name": "Target Girl",
+      "TableId": "ve15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf06_00_00",
+      "Name": "RanRan",
+      "TableId": "vf06_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "clay-guardian",
+          "mega-medicine"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf06_00_01",
+      "Name": "TenTen",
+      "TableId": "vf06_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "power-ring",
+          "winged-boots"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf06_00_02",
+      "Name": "RinRin",
+      "TableId": "vf06_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "mega-medicine",
+          "gauntlets"
+        ],
+        [
+          "barrier-orb",
+          "scale-mail"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf06_00_03",
+      "Name": "Tiger",
+      "TableId": "vf06_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "clay-guardian"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf06_00_04",
+      "Name": "Samurai",
+      "TableId": "vf06_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "winged-boots",
+          "speed-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf07_00_00",
+      "Name": "RanRan",
+      "TableId": "vf07_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "mega-medicine",
+          "gauntlets"
+        ],
+        [
+          "barrier-orb",
+          "scale-mail"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf07_00_01",
+      "Name": "TenTen",
+      "TableId": "vf07_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf07_00_02",
+      "Name": "RinRin",
+      "TableId": "vf07_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "clay-guardian",
+          "mega-medicine"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf07_00_03",
+      "Name": "Tiger",
+      "TableId": "vf07_00",
+      "Tier": 3,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "clay-guardian"
+        ],
+        [
+          "guard-ring",
+          "barrier-orb"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vf07_00_04",
+      "Name": "Samurai",
+      "TableId": "vf07_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "power-ring",
+          "winged-boots"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_00",
+      "Name": "Zombie",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_01",
+      "Name": "Zombie",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "full-plate",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_02",
+      "Name": "Zombie Unicorn",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_03",
+      "Name": "Neclordia",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "wizard-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_04",
+      "Name": "Skeleton",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "guard-ring",
+          "barrier-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg02_00_05",
+      "Name": "Skeleton",
+      "TableId": "vg02_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "scale-mail",
+          "silver-shield"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg04_00_00",
+      "Name": "Air Lizard",
+      "TableId": "vg04_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg04_00_01",
+      "Name": "Killer Dog",
+      "TableId": "vg04_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "power-gloves",
+          "full-plate"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_00",
+      "Name": "Zombie",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "silver-shield",
+          "stone-of-protection"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_01",
+      "Name": "Zombie",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "stone-of-protection",
+          "full-plate"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_02",
+      "Name": "Zombie Unicorn",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "wizard-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_03",
+      "Name": "Neclordia",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_04",
+      "Name": "Skeleton",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "earth-shield",
+          "guard-ring"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg11_00_05",
+      "Name": "Skeleton",
+      "TableId": "vg11_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "stone-of-protection",
+          "full-plate"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_00",
+      "Name": "Zombie",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "full-plate",
+          "earth-shield"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_01",
+      "Name": "Zombie",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "earth-shield",
+          "guard-ring"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_02",
+      "Name": "Zombie Unicorn",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_03",
+      "Name": "Neclordia",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_04",
+      "Name": "Skeleton",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "earth-shield",
+          "guard-ring"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg15_00_05",
+      "Name": "Skeleton",
+      "TableId": "vg15_00",
+      "Tier": 4,
+      "Theme": "Mountain defenses",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "silverlets"
+        ],
+        [
+          "silver-shield",
+          "stone-of-protection"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg16_00_00",
+      "Name": "Air Lizard",
+      "TableId": "vg16_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vg16_00_01",
+      "Name": "Killer Dog",
+      "TableId": "vg16_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "power-gloves",
+          "full-plate"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh04_00_00",
+      "Name": "Siren",
+      "TableId": "vh04_00",
+      "Tier": 3,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "flowing-orb",
+          "rage-orb"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh04_00_01",
+      "Name": "Shadow",
+      "TableId": "vh04_00",
+      "Tier": 3,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "silver-shield",
+          "winged-boots"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh04_00_02",
+      "Name": "Devil Eye",
+      "TableId": "vh04_00",
+      "Tier": 3,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "power-ring",
+          "magic-ring"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh04_00_03",
+      "Name": "Land Shark",
+      "TableId": "vh04_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh10_00_00",
+      "Name": "Eagle Man",
+      "TableId": "vh10_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "winged-boots",
+          "speed-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vh10_00_01",
+      "Name": "Mirage",
+      "TableId": "vh10_00",
+      "Tier": 3,
+      "Theme": "Woodland agility",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "healing-wind",
+          "gauntlets"
+        ],
+        [
+          "wind-amulet",
+          "winged-boots"
+        ],
+        [
+          "mother-earth-orb",
+          "sylph-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_00",
+      "Name": "Cockatrice",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_01",
+      "Name": "Hippogriff",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "full-plate",
+          "double-edged-orb"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_02",
+      "Name": "Highland Soldier",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_05",
+      "Name": "Commander",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "wizard-orb",
+          "barrier-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi06_00_06",
+      "Name": "Matilda Knight",
+      "TableId": "vi06_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "fog-robe",
+          "earth-armor"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_00",
+      "Name": "Cockatrice",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_01",
+      "Name": "Hippogriff",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_02",
+      "Name": "Highland Soldier",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "double-edged-orb",
+          "power-gloves"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "full-plate",
+          "double-edged-orb"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_05",
+      "Name": "Commander",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "fog-robe",
+          "earth-armor"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi08_00_06",
+      "Name": "Matilda Knight",
+      "TableId": "vi08_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "double-edged-orb",
+          "fog-robe"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi13_00_00",
+      "Name": "Hawk Man",
+      "TableId": "vi13_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "healing-wind"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "winged-boots",
+          "speed-ring"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi13_00_01",
+      "Name": "Spiker",
+      "TableId": "vi13_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "power-ring",
+          "winged-boots"
+        ],
+        [
+          "cyclone-orb",
+          "mother-earth-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi13_00_02",
+      "Name": "Assassin",
+      "TableId": "vi13_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "protection-mist",
+          "gauntlets"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "thunder-orb",
+          "cyclone-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vi13_00_03",
+      "Name": "Pixie",
+      "TableId": "vi13_00",
+      "Tier": 3,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "healing-wind",
+          "sacrificial-jizo"
+        ],
+        [
+          "healing-wind",
+          "protection-mist"
+        ],
+        [
+          "speed-ring",
+          "power-ring"
+        ],
+        [
+          "sylph-orb",
+          "thunder-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_01",
+      "Name": "Magus",
+      "TableId": "vj02_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_02",
+      "Name": "Chimera",
+      "TableId": "vj02_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj02_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj02_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "earth-shield",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj02_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "full-plate"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj02_00_06",
+      "Name": "Commander",
+      "TableId": "vj02_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "stone-of-skill",
+          "knight-armor"
+        ],
+        [
+          "windspun-armor",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj03_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_01",
+      "Name": "Magus",
+      "TableId": "vj03_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "magic-ring"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_02",
+      "Name": "Chimera",
+      "TableId": "vj03_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "wizard-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj03_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj03_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "double-edged-orb",
+          "fog-robe"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj03_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "double-edged-orb",
+          "fog-robe"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj03_00_06",
+      "Name": "Commander",
+      "TableId": "vj03_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "knight-armor",
+          "silver-dragon-armor"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj04_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_01",
+      "Name": "Magus",
+      "TableId": "vj04_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_02",
+      "Name": "Chimera",
+      "TableId": "vj04_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj04_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj04_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj04_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "earth-shield",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj04_00_06",
+      "Name": "Commander",
+      "TableId": "vj04_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "stone-of-protection",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-speed",
+          "stone-of-luck"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj05_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_01",
+      "Name": "Magus",
+      "TableId": "vj05_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_02",
+      "Name": "Chimera",
+      "TableId": "vj05_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "wizard-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj05_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "master-s-garb",
+          "power-gloves"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj05_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "magic-drain-orb",
+          "full-plate"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj05_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "wizard-orb",
+          "barrier-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj05_00_06",
+      "Name": "Commander",
+      "TableId": "vj05_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ],
+        [
+          "stone-of-luck",
+          "windspun-armor"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj06_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "pale-gate-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_01",
+      "Name": "Magus",
+      "TableId": "vj06_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "pale-gate-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_02",
+      "Name": "Chimera",
+      "TableId": "vj06_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "wizard-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj06_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj06_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "double-edged-orb",
+          "fog-robe"
+        ],
+        [
+          "fury-orb",
+          "violence-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj06_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "silverlets",
+          "gauntlets"
+        ],
+        [
+          "fog-robe",
+          "earth-armor"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj06_00_06",
+      "Name": "Commander",
+      "TableId": "vj06_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ],
+        [
+          "stone-of-luck",
+          "windspun-armor"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj11_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "pale-gate-orb",
+          "magic-drain-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_01",
+      "Name": "Magus",
+      "TableId": "vj11_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "magic-ring"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_02",
+      "Name": "Chimera",
+      "TableId": "vj11_00",
+      "Tier": 4,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "pale-gate-orb",
+          "fog-robe"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_03",
+      "Name": "Highland Soldier",
+      "TableId": "vj11_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "gauntlets",
+          "mega-medicine"
+        ],
+        [
+          "power-gloves",
+          "earth-shield"
+        ],
+        [
+          "violence-orb",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_04",
+      "Name": "Highland Soldier",
+      "TableId": "vj11_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "canopy-defense",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "silverlets"
+        ],
+        [
+          "wizard-orb",
+          "barrier-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_05",
+      "Name": "Highland Soldier",
+      "TableId": "vj11_00",
+      "Tier": 4,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "mega-medicine",
+          "rain-of-kindness"
+        ],
+        [
+          "barrier-orb",
+          "double-edged-orb"
+        ],
+        [
+          "stone-of-speed",
+          "fury-orb"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj11_00_06",
+      "Name": "Commander",
+      "TableId": "vj11_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "stone-of-skill",
+          "knight-armor"
+        ],
+        [
+          "windspun-armor",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj18_00_00",
+      "Name": "Holly Boy",
+      "TableId": "vj18_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-drain-orb",
+          "warrior-orb"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj18_00_01",
+      "Name": "FurFur",
+      "TableId": "vj18_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "stone-of-protection",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-speed",
+          "stone-of-luck"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj18_00_02",
+      "Name": "Blade Bunny",
+      "TableId": "vj18_00",
+      "Tier": 5,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "stone-of-speed",
+          "warrior-orb"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj20_00_00",
+      "Name": "RanRan",
+      "TableId": "vj20_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "knight-armor",
+          "silver-dragon-armor"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj20_00_01",
+      "Name": "TenTen",
+      "TableId": "vj20_00",
+      "Tier": 5,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "stone-of-speed",
+          "warrior-orb"
+        ],
+        [
+          "windspun-armor",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj20_00_02",
+      "Name": "RinRin",
+      "TableId": "vj20_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "knight-armor",
+          "silver-dragon-armor"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj20_00_03",
+      "Name": "Tiger",
+      "TableId": "vj20_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "warrior-orb",
+          "stone-of-protection"
+        ],
+        [
+          "stone-of-skill",
+          "stone-of-speed"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj20_00_04",
+      "Name": "Samurai",
+      "TableId": "vj20_00",
+      "Tier": 5,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "stone-of-speed",
+          "warrior-orb"
+        ],
+        [
+          "stone-of-speed",
+          "stone-of-luck"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj21_00_00",
+      "Name": "Iron Moon",
+      "TableId": "vj21_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj21_00_01",
+      "Name": "Copper Sun",
+      "TableId": "vj21_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "knight-armor",
+          "silver-dragon-armor"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj21_00_02",
+      "Name": "Fisheye",
+      "TableId": "vj21_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "stone-of-protection",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-speed",
+          "stone-of-luck"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_00",
+      "Name": "Zombie",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "silverlets",
+          "sacrificial-jizo"
+        ],
+        [
+          "knight-armor",
+          "silver-dragon-armor"
+        ],
+        [
+          "stone-of-power",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_01",
+      "Name": "Zombie",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ],
+        [
+          "stone-of-luck",
+          "windspun-armor"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_02",
+      "Name": "Zombie Unicorn",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_03",
+      "Name": "Neclordia",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "magic-ring"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_04",
+      "Name": "Skeleton",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ],
+        [
+          "stone-of-luck",
+          "windspun-armor"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj22_00_05",
+      "Name": "Skeleton",
+      "TableId": "vj22_00",
+      "Tier": 5,
+      "Theme": "Campaign provisions",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "stone-of-skill",
+          "knight-armor"
+        ],
+        [
+          "windspun-armor",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj23_00_00",
+      "Name": "Phantom",
+      "TableId": "vj23_00",
+      "Tier": 5,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "warrior-orb",
+          "stone-of-skill"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-skill"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj23_00_01",
+      "Name": "Pink Bird",
+      "TableId": "vj23_00",
+      "Tier": 5,
+      "Theme": "Predator spoils",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "stone-of-skill",
+          "stone-of-speed"
+        ],
+        [
+          "windspun-armor",
+          "stone-of-power"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj24_00_00",
+      "Name": "Bronzem",
+      "TableId": "vj24_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "canopy-defense",
+          "silverlets"
+        ],
+        [
+          "magic-ring",
+          "pale-gate-orb"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj24_00_01",
+      "Name": "Magus",
+      "TableId": "vj24_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "mega-medicine",
+          "sacrificial-jizo"
+        ],
+        [
+          "sacrificial-jizo",
+          "rain-of-kindness"
+        ],
+        [
+          "magic-drain-orb",
+          "stone-of-magic-protection"
+        ],
+        [
+          "stone-of-magic",
+          "stone-of-magic-protection"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    },
+    {
+      "MonsterId": "vj24_00_02",
+      "Name": "Chimera",
+      "TableId": "vj24_00",
+      "Tier": 5,
+      "Theme": "Arcane relics",
+      "Rewards": [
+        [
+          "rain-of-kindness",
+          "mega-medicine"
+        ],
+        [
+          "rain-of-kindness",
+          "canopy-defense"
+        ],
+        [
+          "stone-of-magic-protection",
+          "magic-ring"
+        ],
+        [
+          "stone-of-magic-protection",
+          "stone-of-magic"
+        ]
+      ],
+      "Weights": [
+        0.3,
+        0.12,
+        0.04,
+        0.01
+      ]
+    }
+  ]
+}

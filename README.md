@@ -10,13 +10,21 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.1.2-homecoming.1` | Charge/Overdrive forecast and owned optional admission corrections; real advanced dragon initialization/escape passed, victory remains unverified. Accepted 9.1.1 Sajah fallback preserved | [Final integration](docs/HOMECOMING-FINAL-INTEGRATION.md) · [Staircase evidence](docs/SAJAH-STAIRCASE-REPAIR.md) |
+| **Latest Source (Development)** | `9.2.0-reforged-treasures.1` | Regional treasures and save-bound discovery; ordinary Tinto victory/field journal sampled; native inventory components pass. Live extra-item receipt/save-reload and campaign economy remain unproven | [Reforged Treasures](docs/REFORGED-TREASURES.md) · [Accepted Homecoming fallback](docs/HOMECOMING-FINAL-INTEGRATION.md) |
 | **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Army Training Acceptance Reference** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
 
 ## Feature status — repair candidate
+
+**Reforged Treasures:** 212 native monster/region records (70 displayed names),
+43 walking tables and 76 curated items. One weighted extra offer per eligible
+empty-slot victory; native loot keeps priority. Apex rarity bonuses, original
+inventory acceptance and a save-associated discovery journal are integrated.
+Homecoming enables it; conservative profiles leave the module OFF. Use Guild →
+Tactician's Codex → Hunter's Bestiary, or the expanded F5 cycle.
+[Rates, ownership, examples and actual evidence](docs/REFORGED-TREASURES.md).
 
 | Subsystem | Default | Verification Level | Known Limits / Notes |
 |---|---|---|---|

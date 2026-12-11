@@ -1,6 +1,6 @@
 namespace NightmareRebalance;
 
-internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads, Secrets }
+internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads, Secrets, TreasureJournal }
 internal enum GuildChoice { None, Accept, Start, Report, Withdraw, Leave, StartEcho, SetSpoilers, RestoreStory, ChooseLuca, CycleDoctrine, CycleDirective, CycleHuntModifier, BuyQuartermaster, CycleStance, CycleMutator, CycleTalent, CycleBranch, TowerAction, ExportChronicle, OpenSecrets }
 internal enum CastleNpcRole { GuildAttendant, DrillSergeant, EchoArchivist, Quartermaster, TowerKeeper, FieldScout, WarChronicler, SuperbossSeer }
 
@@ -66,6 +66,7 @@ internal sealed class GuildMenuNavigation
     internal const int CodexRow = 19;
     internal int ArmyRosterCount { get; set; } = 1;
     internal int PartyMasteryCount { get; set; } = 1;
+    internal int TreasureRowCount { get; set; } = 1;
     internal int TowerRowCount { get; set; } = 2;
 
     internal int LucaChoiceCount;
@@ -76,6 +77,7 @@ internal sealed class GuildMenuNavigation
         GuildPage.Training => 20,
         GuildPage.ArmyRoster or GuildPage.WarSquads => Math.Max(1, ArmyRosterCount),
         GuildPage.PartyTalents => Math.Max(1, PartyMasteryCount),
+        GuildPage.TreasureJournal => Math.Max(1, TreasureRowCount),
         GuildPage.TowerOfDunan => Math.Max(1, TowerRowCount),
         GuildPage.Quartermaster => Reforged2Rules.CastleUpgrades.Length + Reforged2Rules.QuartermasterStock.Length,
         GuildPage.Codex => 9,
@@ -137,6 +139,7 @@ internal sealed class GuildMenuNavigation
         GuildPage.Quartermaster => "Army Training  >  Quartermaster",
         GuildPage.Codex => "Army Training  >  Codex",
         GuildPage.PartyTalents => "Tactician's Codex  >  Party Talents",
+        GuildPage.TreasureJournal => "Tactician's Codex  >  Treasure Bestiary",
         GuildPage.TowerOfDunan => "Tactician's Codex  >  Tower of Dunan",
         GuildPage.WarSquads => "Tactician's Codex  >  War Squads",
         GuildPage.Status => "Dunan Castle  ·  Guild Status",
@@ -161,6 +164,7 @@ internal sealed class GuildMenuNavigation
             case GuildPage.Quartermaster: Enter(GuildPage.Training, QuartermasterRow); break;
             case GuildPage.Codex: Enter(GuildPage.Training, CodexRow); break;
             case GuildPage.PartyTalents: Enter(GuildPage.Codex, 6); break;
+            case GuildPage.TreasureJournal: Enter(GuildPage.Codex, 3); break;
             case GuildPage.TowerOfDunan: Enter(GuildPage.Codex, 7); break;
             case GuildPage.WarSquads: Enter(GuildPage.Codex, 8); break;
             case GuildPage.Hunts: Enter(GuildPage.Services, 0); break;
@@ -218,6 +222,9 @@ internal sealed class GuildMenuNavigation
                 return GuildChoice.CycleStance;
             case GuildPage.Codex when Focus == 2:
                 return GuildChoice.CycleHuntModifier;
+            case GuildPage.Codex when Focus == 3:
+                Enter(GuildPage.TreasureJournal,0);
+                return GuildChoice.None;
             case GuildPage.Codex when Focus == 4:
                 return GuildChoice.CycleMutator;
             case GuildPage.Codex when Focus == 5:

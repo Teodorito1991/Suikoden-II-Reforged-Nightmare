@@ -1,0 +1,162 @@
+{
+  "Catalogue": {
+    "Profiles": 212,
+    "NativeMonsterRecords": 212,
+    "DisplayedMonsterNames": 70,
+    "NativeTables": 43,
+    "HabitatLabels": 19,
+    "EligibleItems": 76
+  },
+  "OneOpportunityPerEmptySlotVictory": true,
+  "BaselinePer100": [
+    30,
+    12,
+    4,
+    1,
+    53
+  ],
+  "SingleAffixApexPer100": [
+    30,
+    12,
+    6,
+    1.5,
+    50.5
+  ],
+  "GoldenOrNemesisPer100": [
+    30,
+    12,
+    8,
+    2,
+    48
+  ],
+  "RepresentativeEstimates": [
+    {
+      "Table": "vb07_00",
+      "Habitat": "Unnamed wilderness",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Wild Boar"
+      ],
+      "EnemyCount": 3,
+      "EstimatedNativeEmptyProbability": 0.91989,
+      "EstimatedAdditionalItemsPer100": 43.23,
+      "EstimatedRarePer100": 3.68,
+      "EstimatedExceptionalPer100": 0.92,
+      "AdditionalNativeBaseValuePer100": 31368,
+      "NativeBasePotchPer100": 75000,
+      "BaselineConfiguredPotchPer100": 63750,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 217
+    },
+    {
+      "Table": "vb08_00",
+      "Habitat": "North Swallow Pass",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Bandit A",
+        "Bandit C",
+        "Bandit B"
+      ],
+      "EnemyCount": 6,
+      "EstimatedNativeEmptyProbability": 0.58907,
+      "EstimatedAdditionalItemsPer100": 27.69,
+      "EstimatedRarePer100": 2.36,
+      "EstimatedExceptionalPer100": 0.59,
+      "AdditionalNativeBaseValuePer100": 23307,
+      "NativeBasePotchPer100": 90000,
+      "BaselineConfiguredPotchPer100": 76500,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 340
+    },
+    {
+      "Table": "vc12_00",
+      "Habitat": "Sindar Ruins",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Nightmare"
+      ],
+      "EnemyCount": 2,
+      "EstimatedNativeEmptyProbability": 0.87111,
+      "EstimatedAdditionalItemsPer100": 40.94,
+      "EstimatedRarePer100": 3.48,
+      "EstimatedExceptionalPer100": 0.87,
+      "AdditionalNativeBaseValuePer100": 58626,
+      "NativeBasePotchPer100": 50000,
+      "BaselineConfiguredPotchPer100": 42500,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 230
+    },
+    {
+      "Table": "ve03_00",
+      "Habitat": "Greenhill City",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Monwer"
+      ],
+      "EnemyCount": 2,
+      "EstimatedNativeEmptyProbability": 0.92311,
+      "EstimatedAdditionalItemsPer100": 43.39,
+      "EstimatedRarePer100": 3.69,
+      "EstimatedExceptionalPer100": 0.92,
+      "AdditionalNativeBaseValuePer100": 91480,
+      "NativeBasePotchPer100": 160000,
+      "BaselineConfiguredPotchPer100": 136000,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 217
+    },
+    {
+      "Table": "vg15_00",
+      "Habitat": "Tinto Mines",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Zombie Unicorn"
+      ],
+      "EnemyCount": 1,
+      "EstimatedNativeEmptyProbability": 0.98039,
+      "EstimatedAdditionalItemsPer100": 46.08,
+      "EstimatedRarePer100": 3.92,
+      "EstimatedExceptionalPer100": 0.98,
+      "AdditionalNativeBaseValuePer100": 253627,
+      "NativeBasePotchPer100": 400000,
+      "BaselineConfiguredPotchPer100": 340000,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 204
+    },
+    {
+      "Table": "vj03_00",
+      "Habitat": "L'Renouille",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Bronzem"
+      ],
+      "EnemyCount": 1,
+      "EstimatedNativeEmptyProbability": 0.98039,
+      "EstimatedAdditionalItemsPer100": 46.08,
+      "EstimatedRarePer100": 3.92,
+      "EstimatedExceptionalPer100": 0.98,
+      "AdditionalNativeBaseValuePer100": 220098,
+      "NativeBasePotchPer100": 2000000,
+      "BaselineConfiguredPotchPer100": 1700000,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 204
+    },
+    {
+      "Table": "vj18_00",
+      "Habitat": "Sajah Tower",
+      "NativeFormationIndex": 1,
+      "Monsters": [
+        "Holly Boy"
+      ],
+      "EnemyCount": 2,
+      "EstimatedNativeEmptyProbability": 0.84929,
+      "EstimatedAdditionalItemsPer100": 39.92,
+      "EstimatedRarePer100": 3.4,
+      "EstimatedExceptionalPer100": 0.85,
+      "AdditionalNativeBaseValuePer100": 222938,
+      "NativeBasePotchPer100": 1000,
+      "BaselineConfiguredPotchPer100": 850,
+      "SpecificExceptionalMeanVictoriesWhenTwoChoices": 235
+    }
+  ],
+  "Limitations": [
+    "Estimates, not player-earned loot totals",
+    "Native loot priority reduces extra rates; original probabilities are unchanged",
+    "Base item value is not a verified shop resale transaction; treat as an upper bound",
+    "Baseline native threshold enumeration ignores loot-altering runes and special native item eligibility",
+    "No enemy-count multiplication, player-level scaling or farming caps"
+  ]
+}
