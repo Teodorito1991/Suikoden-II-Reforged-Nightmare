@@ -28,9 +28,10 @@
   },
   "historicalGameplay": "9.1.0: owner Sajah cave entry, vj18 rooms 0\u20135, ordinary battles/returns; staircase crash",
   "pending": [
-    "exact-build guardian/staircase gameplay",
-    "orb progress and exit",
-    "current native sidecar write/reload"
+    "later tower parts/guardians and final door",
+    "New Game+",
+    "broader tactical special/multihit/counter/charge cases",
+    "current-hash earned promotion/nonempty commander branch sample"
   ],
   "unchanged": [
     "S2Tower package",
@@ -38,5 +39,51 @@
     "personal saves/configuration",
     "hunt/source/story/reward/resource guards"
   ],
-  "report": "docs/SAJAH-STAIRCASE-REPAIR.md"
+  "report": "docs/SAJAH-STAIRCASE-REPAIR.md",
+  "gameplayAcceptance": {
+    "exactDll": true,
+    "ownerEarnedGuardian": "Golden Wolf / boss_gol appended index72",
+    "nativeVictoryAndReturn": true,
+    "nextSection": "vj20",
+    "orbCollected": true,
+    "normalExitAndHeadquartersReturn": true,
+    "saveSlot": "Data15",
+    "nativeWriteAndCallback": true,
+    "diskSnapshotMatchesFrozenBody": true,
+    "nativePayloadReloadMatchesDisk": true,
+    "movementAndGuildAfterReload": true,
+    "commanderCountInSavedSnapshot": 0,
+    "trainingWinsInSavedSnapshot": 0,
+    "noNewEarnedCommanderProof": true
+  },
+  "savedStateComparison": {
+    "exactLoadedBaseline": true,
+    "unchangedFlagArrays": [
+      "chara_flag",
+      "town_flag",
+      "scpoi_flag",
+      "t_box_flag"
+    ],
+    "eventChanges": [
+      {
+        "byte": "0xDD",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "byte": "0xE0",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "byte": "0xE2",
+        "before": 0,
+        "after": 1
+      }
+    ],
+    "warDataEqual": true,
+    "difficulty": 0,
+    "fullSerializedStateEqual": false,
+    "scope": "non-flag timers/hon bookkeeping, message speed, profile initialization, EXP and MP differ; full write attribution not claimed"
+  }
 }

@@ -10,9 +10,9 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.1.1-staircase.1` | Native zero-range selector crash repaired; actual Sajah rooms observed on 9.1.0. Guardian retry/current-save acceptance pending | [Staircase evidence](docs/SAJAH-STAIRCASE-REPAIR.md) · [Homecoming profile](docs/OPERATION-HOMECOMING.md) |
+| **Latest Source (Development)** | `9.1.1-staircase.1` | Native selector crash repaired; real Sajah guardian/orb/exit/save/reload/Guild sample passed. Later parts and broader tactical coverage remain experimental | [Staircase evidence](docs/SAJAH-STAIRCASE-REPAIR.md) · [Homecoming profile](docs/OPERATION-HOMECOMING.md) |
 | **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
-| **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
+| **Army Training Acceptance Reference** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
 
@@ -22,11 +22,11 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 |---|---|---|---|
 | **Core RPG Rebalance, Star Bonds, Hunts, Original Hall (22), Luca Gauntlet, Story Wars, Native Army Training** | Preserved (`config.example.cfg`) | Managed + profile + historical native/gameplay checkpoints (`v1.53`–`v1.55`) | Retains strict `vk07` Hall invariants and untouched native saves |
 | **Pest Rat / Original Echo** | Existing opt-in; copied profile ON for this check | Exact `.4` owner-earned victory, native 20,000 Potch/Poison Orb receipt, return, repeat-entry defeat and Retry/Guild recovery | One win, not two; no whole-Hall or combined tactical-rework certification |
-| **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Exact .4 native save association, earned nine-commander XP save/reload and pre-/post-award rollback passed | New transactional disk-failure repair has managed coverage; changed-binary native write/reload remains pending |
+| **Army Progression Ledger (`army-ledger.json`)** | `EnableArmyProgression = false` | Exact .4 native save association, earned nine-commander XP save/reload and pre-/post-award rollback passed | 9.1.1 native save completion, disk snapshot and exact-payload reload pass on an empty commander ledger; nonempty earned XP retains .4 evidence |
 | **Owned Optional Encounters (Tower of Dunan, 4 Secret Superbosses, Sindar Spire Guardians)** | Opt-in via Castle Hub / Hall | Managed `OptionalEncounterLease` regression tests (exact-once payout, unrelated-battle isolation, abort teardown) | Exact .5 Plague King victory passed; Tower post-victory heal and other bosses still need coverage |
 | **True Nightmare Combat Rework & Pure Calc / Commit Separation** | `EnableTrueNightmareRework = false` | Managed coverage; .5 ordinary physical/normal magic and shield break/stagger observed; 9.1 preview mutation fixed | `EnableAntiOverlevelScaling` is independently configurable (`false` default); live multihit/AoE/counter check pending |
 | **Sindar Spire Gauntlet (6 Logical Stages, 8 Red Orbs, Puzzles, Shrines)** | Accessible through main Guild → Sindar & Secret Trials | Managed rules & dialogue tests | **Mod-authored 6-stage logical gauntlet inspired by Sajah cut-dungeon lore** — NOT recovered original cut maps or 6 distinct native floors |
-| **Actual walkable Sajah dungeon** | Requires separate **S2Tower 0.9.0 by dimirkoden** | Unmodified package verified; combined native startup/compatibility passes | Enter the cave in Sajah. Author describes 32 rooms; exploration, guardian handoffs, save/reload and New Game+ remain untested together. [Download and setup](docs/S2TOWER-INTEGRATION.md) |
+| **Actual walkable Sajah dungeon** | Requires separate **S2Tower 0.9.0 by dimirkoden** | 9.1.1 actual rooms, first guardian, orb, exit/HQ return and No.15 save/reload/Guild passed | Enter the cave in Sajah. Later guardians, final door and New Game+ remain unaccepted. [Download and setup](docs/S2TOWER-INTEGRATION.md) |
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | .3 copied normal-Guild selection, cancellation, native entry/movement, return API, fence and native save/reload passed | Return still privately initiated; no safe destination-backed person sprite. Added dungeon actors stay unavailable |
 
@@ -46,7 +46,8 @@ The older First Contact mission already has historical rendered acceptance.
 owner-played Pest Rat win, repeat defeat and Retry recovery after normal loading.
 No Steam installation was changed by these copied-runtime checks. Native .4
 sidecar association/earned XP and .5 advanced guardian victory now have evidence;
-broader combat cases and the combined S2Tower playthrough remain separate gates.
+broader combat cases and later S2Tower parts remain separate gates. The 9.1.1
+representative dungeon/save loop passed; see the staircase follow-up.
 
 ---
 

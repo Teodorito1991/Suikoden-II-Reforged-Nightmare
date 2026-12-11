@@ -2,13 +2,20 @@
 
 ## 9.1.1-staircase.1 — native single-formation crash
 
+- **Real gameplay follow-up on the same DLL:** owner passed the formerly crashing
+  staircase, Golden Wolf guardian, next section, orb pickup, normal exit/HQ return,
+  No.15 manual save/title/reload and Guild/movement. Native callback, durable
+  sidecar association/readback and retained guardian/orb flags confirmed.
+  Other protected flag arrays and war data matched the exact loaded checkpoint.
+  Later parts/New Game+/broader tactical coverage are not inferred from this.
+
 - Reproduce the reported Sajah staircase crash at the same native fault offset
   with a campaign-free zero-bound call to the production hunt selector.
 - Preserve the native zero/no-RNG result before its failing short trampoline;
   nonzero bounds and all hunt/story/resource guards remain native and unchanged.
 - Add this boundary to the existing native Hall fixture so explicit formation
   selection no longer hides it. Private exact-DLL native result/RNG probe passes;
-  managed suites and deterministic Release pass. Guardian retry still pending.
+  managed suites and deterministic Release pass. The retry result is recorded above.
 - Owner observed actual S2Tower rooms 0–5 and two ordinary wins on 9.1.0. No claim
   of complete dungeon acceptance. Correct copied slot to No.1 and Sajah directions;
   private owner launcher opens visibly. S2Tower/Steam/personal saves untouched.

@@ -4,14 +4,17 @@
 
 The owner reached actual Sajah tower rooms and completed ordinary battles on
 9.1.0, then hit a native crash at the first guardian staircase. A direct zero-bound
-selector reproduced the exact fault. 9.1.1 repairs that boundary and passes native
-result/RNG checks; the complete guardian transition still awaits gameplay retry.
-Orb progress, tower exit and current native save/reload remain unaccepted.
+selector reproduced the exact fault. 9.1.1 repairs it; the owner then passed the
+staircase, Golden Wolf, next section, orb, exit/HQ return, No.15 save/title/reload
+and Guild/movement. The measured flag-array differences are only reserved tower
+bytes; war data is equal. Later parts/guardians, New Game+ and broader tactical
+cases remain unaccepted. Current save association/readback passes on an empty
+commander ledger; nonempty earned XP keeps historical .4 acceptance only.
 [Exact evidence](docs/SAJAH-STAIRCASE-REPAIR.md). Copied checkpoint is No.1, not18;
 Sajah has no direct Viki entry. Keep the unmodified dependency and scene guards.
 
 
-## Current — Homecoming 9.1 candidate
+## Earlier 9.1.0 candidate limits (read current 9.1.1 results above)
 
 - Copied normal shutdown still records a `TMP_SubMeshUI` material/OnDisable
   null reference, previously observed in unloaded graphical tests. No exception

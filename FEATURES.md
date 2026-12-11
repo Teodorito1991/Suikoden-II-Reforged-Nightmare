@@ -4,8 +4,10 @@
 
 Actual S2Tower rooms/movement/transitions and two ordinary battles were observed
 on 9.1.0. A guardian-staircase native selector crash was reproduced independently
-and repaired in 9.1.1; direct result/RNG checks pass, complete guardian retry and
-save/reload remain pending. [Evidence](docs/SAJAH-STAIRCASE-REPAIR.md).
+and repaired in 9.1.1. The owner then passed the guardian, next section, orb,
+exit/HQ return and real No.15 save/title/reload/Guild. Only reserved tower event
+bytes changed among protected arrays; war data matched. Later parts, New Game+
+and broader tactical special cases remain experimental. [Evidence](docs/SAJAH-STAIRCASE-REPAIR.md).
 
 
 ## Homecoming — 9.1.0-homecoming.1

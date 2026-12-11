@@ -46,9 +46,11 @@ as a rendered battle in this pass. No S2Tower bytes or assets were changed.
   zero warnings/errors. Publication source audit passes.
 - Corrected copied startup passes with unchanged S2Tower and guards. Steam,
   personal saves/configurations and accepted fallback DLLs remain unchanged.
-- **Guardian/staircase gameplay retry, orb use, exit and current-build native
-  save/reload remain pending** until observed on this exact hash. A selector
-  component PASS does not certify the complete dungeon.
+- Owner gameplay on this exact hash now passed the previously crashing staircase,
+  native Golden Wolf guardian victory, return and progression to `vj20`.
+- Orb interaction, normal exit to Sajah, return to headquarters, manual No.15
+  save, Return to Title, exact-slot reload, movement and Guild reopening passed.
+  This is representative dungeon acceptance, not a complete six-part clear.
 
 ## Corrected acceptance instructions
 
@@ -63,3 +65,50 @@ New Game+ or use dependency debug warps. Combine the pending native save/reload
 and later Guild check with this trip where practical. The private launcher now
 opens visibly for owner sessions; its earlier hidden-window setting left a live
 background process and was a separate launch-helper error, not this native crash.
+
+## Genuine acceptance — 11 December follow-up
+
+The owner replayed the failing route on the exact unchanged 9.1.1 DLL. Native
+records show the `boss_gol` guardian (appended native index72), VictorySignal,
+field return, and entry from `vj18` into `vj20`. The guardian bit changed from
+0 to1 in byte `0xDD`. The owner then collected a real orb; byte `0xE0` became2.
+The cave's intended `0xE2` open bit remained1 after leaving and reloading.
+No direct launch, injected outcome, debug warp or New Game+ was used.
+
+The copied runtime recorded one native autosave followed by the owner's manual
+**Data15** write. The original async completion returned true; the corresponding
+sidecar entry was durable on disk. Its body matches the captured pre-save state
+after accounting for the intended save-slot/timestamp metadata. On loading the
+exact native payload, the restored state matches the persisted snapshot. This
+closes the changed-build transactional write/readback gate for this sample.
+This checkpoint had **zero commanders and zero training wins**: nonempty earned
+commander retention remains the separate historical `.4` result, not a new XP
+or promotion demonstration. No training replay was requested or performed.
+
+A read-only decode compared the exact loaded checkpoint with the real Data15:
+
+| State | Result |
+|---|---|
+| Character/recruitment, town, scpoi and treasure flag arrays | Unchanged |
+| Event flags | Only `0xDD: 0→1`, `0xE0: 0→2`, `0xE2: 0→1`; the intended dungeon progress |
+| War data | Equal |
+| Normal difficulty / major compared progression scalars | Retained |
+| Guardian/orb flags after actual title/reload | Retained |
+| Sidecar native-payload association and disk/readback | Matched |
+| Owner movement / Guild after reload | Passed |
+
+This does **not** mean all serialized fields were identical: native time/event
+and `hon_flag` bookkeeping, message speed, existing fixed-character profile
+initialization, EXP and MP differed. No causal attribution of every bookkeeping
+write is claimed from a pre-initialization save comparison. No broad flag
+restoration or suppression was introduced. The protected-array/war result above
+is the measured isolation boundary, not a full mutable-state proof.
+
+The copied game quit normally after the completed test. Steam, original saves,
+personal configurations, third-party package and fallback DLLs remain unchanged.
+Raw saves, traces, captures and proprietary material remain outside Git.
+
+**Remaining limits:** later guardians/parts, all eight-orb final door, New Game+,
+broader tactical special/multihit/counter/charge cases and earned promotions are
+not accepted by this representative sample. No additional tower clear or
+previously accepted Hall/Luca battle is required for this pass.

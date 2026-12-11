@@ -6,7 +6,10 @@ The owner has resumed: actual Sajah entry/rooms and two ordinary battles now hav
 9.1.0 evidence; a staircase crash was reproduced in the global zero-range selector
 and corrected separately. Use copied **No.1**, not No.18. Sajah is reached on foot
 northwest of L'Renouille, not through a direct Viki destination.
-[Exact failure, repair and pending checks](SAJAH-STAIRCASE-REPAIR.md).
+The 9.1.1 retry subsequently passed: Golden Wolf guardian, next section, orb,
+normal exit/HQ return, real No.15 save/title/reload, retained dungeon flags and
+Guild/movement. The copied game is closed. No more testing is needed this pass.
+[Exact failure, repair, measured acceptance and remaining limits](SAJAH-STAIRCASE-REPAIR.md).
 The original candidate report below retains its hash-specific results.
 
 ## Decision and exact artifact

@@ -1,5 +1,17 @@
 # Walkable Sajah dungeon — S2Tower dependency
 
+## Current representative gameplay acceptance — 11 December, 9.1.1
+
+Owner-played actual dungeon rooms, Golden Wolf guardian, progression to the next
+section, orb pickup, normal exit/HQ return, manual No.15 save/title/reload and
+Guild/movement passed. Guardian/orb state persisted. Native-payload sidecar write
+and readback matched; only DD/E0/E2 dungeon bytes changed among the compared
+protected flag arrays and war data remained equal. This closes the representative
+integration gate, not all later guardians, the final door, New Game+ or a full
+campaign. S2Tower remains unmodified and credited separately.
+[Exact hash, crash repair and measured limits](SAJAH-STAIRCASE-REPAIR.md).
+The earlier dated startup reports below preserve their original evidence scope.
+
 ## The actual dungeon and its author
 
 The requested walkable cut dungeon is **Sajah's Tower of Circulating Paths**.
@@ -116,7 +128,7 @@ Do not advertise completed exploration or story-safety acceptance from startup.
 Managed regressions and profile/privacy checks supplement this evidence; no
 beta, Release or dependency asset upload is authorized.
 
-## Homecoming follow-up
+## Earlier Homecoming startup follow-up — 9.1.0
 
 `9.1.0-homecoming.1` retains this exact dependency package and narrowly reviewed
 shared-hook policy. Combined startup passes again; no rendered tower traversal,
