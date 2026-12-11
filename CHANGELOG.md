@@ -1,5 +1,21 @@
 # Development history
 
+## 9.1.1-staircase.1 — native single-formation crash
+
+- Reproduce the reported Sajah staircase crash at the same native fault offset
+  with a campaign-free zero-bound call to the production hunt selector.
+- Preserve the native zero/no-RNG result before its failing short trampoline;
+  nonzero bounds and all hunt/story/resource guards remain native and unchanged.
+- Add this boundary to the existing native Hall fixture so explicit formation
+  selection no longer hides it. Private exact-DLL native result/RNG probe passes;
+  managed suites and deterministic Release pass. Guardian retry still pending.
+- Owner observed actual S2Tower rooms 0–5 and two ordinary wins on 9.1.0. No claim
+  of complete dungeon acceptance. Correct copied slot to No.1 and Sajah directions;
+  private owner launcher opens visibly. S2Tower/Steam/personal saves untouched.
+- SHA256 `B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4`.
+  [Evidence and remaining checks](docs/SAJAH-STAIRCASE-REPAIR.md).
+
+
 ## 9.1.0-homecoming.1 — campaign integration candidate
 
 - Fix shield/stagger damage and HUD queries mutating state before a committed hit;

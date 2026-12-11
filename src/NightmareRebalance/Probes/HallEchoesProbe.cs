@@ -143,9 +143,12 @@ internal static class HallEchoesProbe
                 var manager = Allocate<BattleManager>();
                 var w = Allocate<BATTLE_WORK>();
                 Framework.Singleton<BATTLE_WORK>.instance = w;
-                // The native explicit one-based selector is a separate existing path.
-                // The random branch for one record reached a trap in the patched
-                // get_rand_maxlimit(0) routine in this copied runtime.
+                // Keep the native single-formation RNG boundary covered as well as
+                // Hall's existing explicit one-based request path. The earlier
+                // trampoline trap must not be hidden by that explicit selection.
+                var zeroRng = UnityEngine.Random.state;
+                Check(OldSrcBase.get_rand_maxlimit(0) == 0 && zeroRng.Equals(UnityEngine.Random.state),
+                    "single-formation selector returns zero without consuming RNG");
                 game.sys_work.yobi[0] = 1;
                 Plugin.Logger.LogInfo($"Hall of Echoes fixture: executing explicit setup {run+1}.");
                 manager.BattleDataSetup();

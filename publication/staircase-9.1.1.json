@@ -1,0 +1,42 @@
+{
+  "version": "9.1.1-staircase.1",
+  "dllSha256": "B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4",
+  "nativeReproduction": {
+    "oldBuild": "9.1.0-homecoming.1",
+    "scope": "campaign-free production-hooked zero-bound selector",
+    "sameFaultAsOwner": true,
+    "rva": "0x1AC02D5"
+  },
+  "nativeFixProbe": {
+    "passed": true,
+    "calls": 16,
+    "maxima": [
+      0,
+      1,
+      3,
+      8,
+      255
+    ],
+    "seeds": [
+      17,
+      2100,
+      5101
+    ],
+    "zeroConsumesRng": false,
+    "positiveResultAndRngPreserved": true,
+    "campaignAccessed": false
+  },
+  "historicalGameplay": "9.1.0: owner Sajah cave entry, vj18 rooms 0\u20135, ordinary battles/returns; staircase crash",
+  "pending": [
+    "exact-build guardian/staircase gameplay",
+    "orb progress and exit",
+    "current native sidecar write/reload"
+  ],
+  "unchanged": [
+    "S2Tower package",
+    "Steam installation",
+    "personal saves/configuration",
+    "hunt/source/story/reward/resource guards"
+  ],
+  "report": "docs/SAJAH-STAIRCASE-REPAIR.md"
+}

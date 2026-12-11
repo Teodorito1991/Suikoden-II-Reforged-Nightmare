@@ -1,5 +1,16 @@
 # Known issues and validation limits
 
+## Current — Sajah staircase / 9.1.1
+
+The owner reached actual Sajah tower rooms and completed ordinary battles on
+9.1.0, then hit a native crash at the first guardian staircase. A direct zero-bound
+selector reproduced the exact fault. 9.1.1 repairs that boundary and passes native
+result/RNG checks; the complete guardian transition still awaits gameplay retry.
+Orb progress, tower exit and current native save/reload remain unaccepted.
+[Exact evidence](docs/SAJAH-STAIRCASE-REPAIR.md). Copied checkpoint is No.1, not18;
+Sajah has no direct Viki entry. Keep the unmodified dependency and scene guards.
+
+
 ## Current — Homecoming 9.1 candidate
 
 - Copied normal shutdown still records a `TMP_SubMeshUI` material/OnDisable

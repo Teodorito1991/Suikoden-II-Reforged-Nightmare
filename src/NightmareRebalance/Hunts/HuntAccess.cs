@@ -53,6 +53,12 @@ internal static class HuntAccess
 [HarmonyPatch(typeof(OldSrcBase),nameof(OldSrcBase.get_rand_maxlimit))]
 internal static class HuntOriginalPartySelection
 {
+ // The supported native zero-bound branch returns 0 without consuming RNG.
+ // Its short-function trampoline can land in padding on this IL2CPP backend.
+ // Keep that exact degenerate result before entering the relocated original;
+ // positive/negative bounds still execute the untouched native RNG path.
+ [HarmonyPrefix]static bool Prefix(int nMax,ref int __result)
+ {if(nMax!=0)return true;__result=0;return false;}
  [HarmonyPostfix]static void Postfix(int nMax,ref int __result){try{HuntAccess.Select(nMax,ref __result);}catch(Exception e){HuntAccess.Ticket.Cancel();HuntAccess.Status="Cancelled: "+e.GetType().Name;}}
 }
 public sealed class HuntAccessControl:UnityEngine.MonoBehaviour

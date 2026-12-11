@@ -10,7 +10,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.1.0-homecoming.1` | Shield/stagger preview repair and coherent combined profile; copied native startup passes. Dungeon/current-save/tactical acceptance pending | [Homecoming results and later checklist](docs/OPERATION-HOMECOMING.md) · [S2Tower dependency](docs/S2TOWER-INTEGRATION.md) |
+| **Latest Source (Development)** | `9.1.1-staircase.1` | Native zero-range selector crash repaired; actual Sajah rooms observed on 9.1.0. Guardian retry/current-save acceptance pending | [Staircase evidence](docs/SAJAH-STAIRCASE-REPAIR.md) · [Homecoming profile](docs/OPERATION-HOMECOMING.md) |
 | **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
 | **Latest Accepted Checkpoint** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
@@ -30,7 +30,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | .3 copied normal-Guild selection, cancellation, native entry/movement, return API, fence and native save/reload passed | Return still privately initiated; no safe destination-backed person sprite. Added dungeon actors stay unavailable |
 
-The current DLL SHA256 is `49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E`.
+The current DLL SHA256 is `B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4`.
 Generate a separate combined campaign proposal with `tools/prepare-homecoming.ps1`;
 read [the exact evidence and pending acceptance](docs/OPERATION-HOMECOMING.md) first.
 S2Tower's DLL/artwork are **not bundled**; download them from their author.

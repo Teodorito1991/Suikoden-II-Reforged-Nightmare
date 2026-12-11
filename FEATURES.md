@@ -1,5 +1,13 @@
 # Features and evidence levels
 
+## Sajah integration follow-up — 9.1.1
+
+Actual S2Tower rooms/movement/transitions and two ordinary battles were observed
+on 9.1.0. A guardian-staircase native selector crash was reproduced independently
+and repaired in 9.1.1; direct result/RNG checks pass, complete guardian retry and
+save/reload remain pending. [Evidence](docs/SAJAH-STAIRCASE-REPAIR.md).
+
+
 ## Homecoming — 9.1.0-homecoming.1
 
 A separate combined campaign profile selects existing tactical systems, permanent

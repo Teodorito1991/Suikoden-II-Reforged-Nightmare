@@ -1,5 +1,17 @@
 # Permanent project rule — GitHub synchronization
 
+## Current — native staircase repair
+
+9.1.1-staircase.1 SHA256 B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4.
+Read docs/SAJAH-STAIRCASE-REPAIR.md. Owner is now testing, protected copy open.
+Actual 9.1.0 vj18 rooms0–5 and two ordinary wins observed; staircase crashed.
+Old hooked get_rand_maxlimit(0) independently reproduced same fault; exact native
+zero/no-RNG prefix fixed it, positive bounds unchanged. Exact final native probe
+passes, guardian retry/exit/orb/current-save pending. Use copied No.1, not18;
+Sajah is reached from L'Renouille northwest, never a Viki destination. Private
+owner launcher opens normally, not Hidden. Keep S2Tower unmodified and fallbacks.
+
+
 ## Current — Homecoming campaign candidate
 
 9.1.0-homecoming.1 SHA256 49490AA832AEE80DD033D8D915D08AD48CF9FDF3A84F90690657957E7870F30E.

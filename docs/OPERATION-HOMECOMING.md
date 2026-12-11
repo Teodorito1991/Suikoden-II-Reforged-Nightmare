@@ -1,5 +1,14 @@
 # Operation Homecoming — 9.1 development candidate
 
+## Current follow-up — 9.1.1
+
+The owner has resumed: actual Sajah entry/rooms and two ordinary battles now have
+9.1.0 evidence; a staircase crash was reproduced in the global zero-range selector
+and corrected separately. Use copied **No.1**, not No.18. Sajah is reached on foot
+northwest of L'Renouille, not through a direct Viki destination.
+[Exact failure, repair and pending checks](SAJAH-STAIRCASE-REPAIR.md).
+The original candidate report below retains its hash-specific results.
+
 ## Decision and exact artifact
 
 **Prepared for the remaining copied-game acceptance; not fully campaign-certified.**
@@ -117,9 +126,9 @@ performed simply to renew the version label.
 
 Use only the prepared protected copy, not Steam. No new campaign is required.
 
-1. Load the prepared late-game **No.18** checkpoint (six-person party). Use normal
-   world travel to Sajah if available. If Sajah is not listed/reachable, stop and
-   report that fact; do not activate debug warps or force story progression.
+1. Load the prepared late-game **No.1** checkpoint (six-person party). Use Viki for
+   L'Renouille if available, then travel northwest to Sajah on foot. Sajah is not
+   a teleport destination. Stop if L'Renouille is unavailable; do not force flags.
 2. Enter the cave above Sajah, walk through several connected rooms, use an orb
    through the normal confirm control, and complete one guardian. Leave normally.
    Do not use the summit New Game+ crystal. Stop at a hang, invisible actor or error.
