@@ -99,8 +99,7 @@ internal static class CastleGuildRuntime
     var placed=new List<(int X,int Y)>();
     if(add)placed.Add((Audit.ObjectX,Audit.ObjectY));
     // Keep vk07 uncluttered & authentic: ONLY Guild Attendant (29,28) + Hooded Stranger (33,28).
-    // All other specialist NPCs (Lyra, Kaelen, Orin, Sergeant, Quartermaster, Archivist) are spread
-    // across their own Castle rooms via CastleRoomNpcRuntime!
+    // Other specialist services stay on the main Guild while room placement is unavailable.
     var sbPos=add&&expanded?FindClearSlot(old.eventobj,placed,new[]{(4,0),(5,0),(3,0),(-4,0)}):null;
     int extra=(add?1:0)+(sbPos!=null?1:0);
     var map=new MAPEVDAT{mapno=old.mapno,batlno=old.batlno,batltim=old.batltim,batlpro=old.batlpro,mapst=old.mapst,okaz=checked((byte)(old.okaz+extra)),evkaz=old.evkaz,hkaz=old.hkaz};
@@ -115,7 +114,7 @@ internal static class CastleGuildRuntime
      SuperbossSeerIndex=slot;
      objects[slot++]=new EVENT_OBJ{otyp=1,disp=1,spd=4,wt=255,ano=0,ityp=0,fpno=sbSprite,ozok=0,pri=0,x=sb.X,y=sb.Y,w=0,h=0};
     }
-    if(add)Plugin.Logger.LogInfo($"Castle vk07 NPCs placed ({extra} total): Attendant=({Audit.ObjectX},{Audit.ObjectY}), HoodedStranger={sbPos} (specialists spread across other Castle rooms).");
+    if(add)Plugin.Logger.LogInfo($"Castle vk07 NPCs placed ({extra} total): Attendant=({Audit.ObjectX},{Audit.ObjectY}), HoodedStranger={sbPos} (specialist services remain available through the main Guild).");
     var scripts=new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<EVENT_WK>(old.eventdat.Length);for(int j=0;j<old.eventdat.Length;j++){var e=old.eventdat[j];scripts[j]=new EVENT_WK{etyp=e.etyp,eventForm=e.eventForm.ToArray(),eventCom=e.eventCom.ToArray()};}
     map.eventobj=objects;map.eventdat=scripts;events.mapeventdat.Add(map);
    }

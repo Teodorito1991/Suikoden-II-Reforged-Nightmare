@@ -1,5 +1,28 @@
 # Known issues and validation limits
 
+## Current — 9.1.2 Homecoming integration
+
+Charge/Overdrive forecast mutations and retained-controller optional admission are
+corrected. Native collection destroying generated Guild backgrounds was reproduced
+and corrected with explicit owned texture lifetime/recreation. The live dragon
+now uses its intended advanced rules and was too strong
+for the prepared party; owner escaped safely. Final victory, phase 2, trophy and
+bonus payout remain unaccepted. Do not count the earlier under-modified win as
+advanced-superboss acceptance. Current medicine purchase/new No.16 save was not
+completed; its supplies are on page 3 after eight castle upgrades.
+
+Nonempty earned commander restoration passed during this pass; native rank/doctrine
+clones still use fixture XP, not earned rendered story-war promotion. Special spell,
+Unite, nested-action, counter and real-miss completeness is not inferred from native
+reaction fixtures. Extra room NPCs/old warp stay disabled. Later dungeon parts and
+New Game+ remain outside the accepted representative 9.1.1 loop.
+[Exact hashes, evidence and campaign readiness](docs/HOMECOMING-FINAL-INTEGRATION.md).
+Final unattended menu preview timed out at Main without screenshots; graphics
+readiness was not resolved in that harness. Native gradient lifetime passed, but
+do not claim a new full rendered-menu acceptance or an error-free Unity runtime.
+
+Historical notes below retain their original build-specific conclusions.
+
 ## Current — Sajah staircase / 9.1.1
 
 The owner reached actual Sajah tower rooms and completed ordinary battles on

@@ -75,13 +75,15 @@ internal static class Reforged2Runtime
     {
         if (!MomentumEnabled || OverdriveUntilTurn < 0) return false;
         int turn = (w ?? Framework.Singleton<BATTLE_WORK>.instance)?.battle_kaisuu ?? 0;
-        if (turn > OverdriveUntilTurn)
-        {
-            OverdriveUntilTurn = -1;
-            Momentum = 0;
-            return false;
-        }
-        return true;
+        return turn <= OverdriveUntilTurn;
+    }
+
+    // HUD and damage queries project expiry; only a committed gain retires storage.
+    internal static int MomentumAt(BATTLE_WORK? w = null)
+    {
+        if (!MomentumEnabled) return 0;
+        int turn = (w ?? Framework.Singleton<BATTLE_WORK>.instance)?.battle_kaisuu ?? 0;
+        return OverdriveUntilTurn >= 0 && turn > OverdriveUntilTurn ? 0 : Momentum;
     }
 
     internal static CombatFeedEntry[] ActiveFeed()
@@ -205,7 +207,14 @@ internal static class Reforged2Runtime
 
     static void GainMomentum(int delta, BATTLE_WORK? w, CharacterTalent actorTalent = CharacterTalent.None)
     {
-        if (!MomentumEnabled || delta <= 0 || OverdriveActive(w)) return;
+        if (!MomentumEnabled || delta <= 0) return;
+        int currentTurn = (w ?? Framework.Singleton<BATTLE_WORK>.instance)?.battle_kaisuu ?? 0;
+        if (OverdriveUntilTurn >= 0 && currentTurn > OverdriveUntilTurn)
+        {
+            OverdriveUntilTurn = -1;
+            Momentum = 0;
+        }
+        if (OverdriveActive(w)) return;
         int scaled = Reforged5Rules.MomentumBonusForTalent(delta, actorTalent);
         if (SuperbossRuntime.HasTrophy("true-luca"))
             scaled = Math.Max(scaled + 1, (int)Math.Round(scaled * 1.15, MidpointRounding.AwayFromZero));

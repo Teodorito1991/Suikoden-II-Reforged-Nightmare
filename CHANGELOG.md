@@ -1,5 +1,27 @@
 # Development history
 
+## 9.1.2-homecoming.1 — final integration corrections
+
+- Make charge/Defend forecasts and Overdrive expiry queries read-only; advance
+  state only on committed hits/gains. Targeted failing regressions now pass.
+- Correct optional encounter admission for exact source-verified leases retaining
+  native controllers. Existing dragon modifiers now run (30,260 HP/seven shields);
+  ordinary story-boss admission and native controllers remain protected.
+- Owner's final dragon attempt escaped: correct castle return, zero rewards,
+  protected snapshots equal and cleanup complete. No final victory claim.
+- Existing pre-/post-training saves restored zero versus nine earned commanders
+  during this pass. Native production rank/doctrine clones pass with synthetic XP.
+- Clarify where Quartermaster supplies are paged. Current purchase/new-save check
+  remains incomplete. No accepted dungeon or boss marathon was repeated.
+- Reproduce native asset collection destroying all three generated Guild textures;
+  retain/recreate/release only renderer-owned gradients. Original native collection,
+  owned destruction, unrelated retention and reacquisition pass. Preview harness
+  now checks the renderer's actual catalogue count and includes the supplies page.
+- Managed/native component/profile checks pass. Exact DLL SHA256:
+  `822D7CDD8E9658222DBE4ECCD888336E0ED0072CD364D911D432B474FE18B5E8`.
+  [Measured results and campaign selection](docs/HOMECOMING-FINAL-INTEGRATION.md).
+  Steam, personal saves/settings and fallbacks preserved; no playable release.
+
 ## 9.1.1-staircase.1 — native single-formation crash
 
 - **Real gameplay follow-up on the same DLL:** owner passed the formerly crashing

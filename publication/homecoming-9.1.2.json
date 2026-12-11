@@ -1,0 +1,30 @@
+{
+  "version": "9.1.2-homecoming.1",
+  "sha256": "822D7CDD8E9658222DBE4ECCD888336E0ED0072CD364D911D432B474FE18B5E8",
+  "gameplay_combat_candidate_sha256": "E033732B96ED6944050DEE0648209BE60121120DEDA2140A2B333A6F6515A4FB",
+  "source_parent": "16a5793d68bb3849f31dd9a6a9e6b8da3c0e9689",
+  "deterministic_release": true,
+  "steam_installed": false,
+  "managed_and_configuration_checks": "passed",
+  "automatic_menu_preview": "timed out at Main after 50 seconds; zero images; no visual acceptance",
+  "native_components": {
+    "original_physical_and_magic_reactions": "passed with synthetic inputs",
+    "charge_shield_overdrive_and_cleanup": "passed with synthetic admission",
+    "tower_healing_and_secret_phase": "passed with synthetic callbacks; not earned victory",
+    "production_commander_enhance_and_native_copy": "passed with fixture XP; no campaign award",
+    "native_gui_gradient_lifetime": "reproduced before repair; survival, owned destruction, unrelated retention and reacquisition pass",
+    "staircase_rng_boundary": "passed; no dungeon replay"
+  },
+  "gameplay": {
+    "pre_post_award_restore": "passed during intermediate 9.1.2 candidate; nine earned commanders restored; persistence unchanged in final",
+    "combat_candidate_dragon_admission": "passed; existing multiplier gives 30260 HP and seven shields",
+    "combat_candidate_charge_and_unleash": "observed on turns 2 and 3",
+    "combat_candidate_escape_return": "passed; zero reward, protected snapshots equal, cleanup complete",
+    "final_secret_boss_victory_and_bonus": "not completed; party outmatched, owner escaped",
+    "quartermaster_purchase_and_new_save_reload": "not completed",
+    "prior_dungeon_acceptance": "retained on exact 9.1.1; not repeated"
+  },
+  "additional_room_npcs": "remain disabled; centralized services retained",
+  "release_published": false,
+  "evidence_document": "docs/HOMECOMING-FINAL-INTEGRATION.md"
+}

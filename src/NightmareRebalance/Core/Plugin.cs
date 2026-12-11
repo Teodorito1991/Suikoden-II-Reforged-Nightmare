@@ -7,7 +7,7 @@ using HarmonyLib;
 
 namespace NightmareRebalance;
 
-[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.1.1")]
+[BepInPlugin(Id, "Suikoden II Reforged Nightmare", "9.1.2")]
 [BepInDependency("dimir.s2tower", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("d3xMachina.suikoden_fix", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("faospark.pkcore", BepInDependency.DependencyFlags.SoftDependency)]
@@ -15,7 +15,7 @@ namespace NightmareRebalance;
 [BepInDependency("s2_character_mod", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string BuildLabel = "9.1.1-staircase.1";
+    internal const string BuildLabel = "9.1.2-homecoming.1";
     public const string Id = "nightmare.suikoden2.reforged";
     internal static Settings Options = null!;
     internal static ManualLogSource Logger = null!;

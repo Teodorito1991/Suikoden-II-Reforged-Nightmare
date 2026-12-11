@@ -116,26 +116,9 @@ internal static class NightmareReworkRuntime
         if (ActiveZoneHazard == ZoneHazard.HighlandAlert || ActiveZoneHazard == ZoneHazard.BloodMist) mult *= 1.15;
         if (isMagic && ActiveZoneHazard == ZoneHazard.ArcaneStorm) mult *= 1.30;
 
-        double fatigue = NightmareReworkRules.BattleFatigueMultiplier(turn, ActiveZoneHazard);
-        if (fatigue > 1.0 && turn != lastFatigueAnnouncedTurn)
-        {
-            lastFatigueAnnouncedTurn = turn;
-            Reforged2Runtime.FlashBanner($"⚠ Battle Fatigue: Enemy DMG +{(int)Math.Round((fatigue - 1.0) * 100)}%!", 2400, "alert");
-        }
-        mult *= fatigue;
-
+        mult *= NightmareReworkRules.BattleFatigueMultiplier(turn, ActiveZoneHazard);
         if (StateFor(attacker) is {} st)
-        {
-            bool staggered = IsStaggered(st, turn);
-            mult *= st.Charge.EvaluateDamageMultiplier(turn, st.IsBoss, st.IsElite, staggered, out bool beganTelegraph, out bool beganUnleash);
-            if (beganUnleash)
-                Reforged2Runtime.FlashBanner("☠ CHARGED DEVASTATION UNLEASHED!", 2800, "alert");
-            else if (beganTelegraph)
-            {
-                string name = Reforged2Runtime.ResolveEnemyDisplayName(attacker, out _);
-                Reforged2Runtime.FlashBanner($"⚠ {name} CHARGING DEVASTATION — BREAK SHIELD OR DEFEND NEXT TURN!", 3800, "alert");
-            }
-        }
+            mult *= st.Charge.PreviewDamageMultiplier(turn, st.IsBoss, st.IsElite, IsStaggered(st, turn));
         return mult;
     }
 
@@ -217,7 +200,7 @@ internal static class NightmareReworkRuntime
         int result = incomingDamage;
         int turn = w.battle_kaisuu;
         bool guarding = (defender.status & b_game_h.STATUS_GUARD) != 0 && (defender.status & b_game_h.STATUS_NO_GUARD) == 0;
-        if (guarding && StateFor(attacker) is {} st && st.Charge.IsUnleashing(turn))
+        if (guarding && StateFor(attacker) is {} st && !IsStaggered(st, turn) && st.Charge.IsUnleashing(turn))
             result = Math.Max(1, (int)Math.Round(result * NightmareReworkRules.DefendVsChargedMultiplier, MidpointRounding.AwayFromZero));
         return result;
     }
@@ -232,6 +215,24 @@ internal static class NightmareReworkRuntime
 
         if (Enabled)
         {
+            int turn = w.battle_kaisuu;
+            double fatigue = NightmareReworkRules.BattleFatigueMultiplier(turn, ActiveZoneHazard);
+            if (fatigue > 1.0 && turn != lastFatigueAnnouncedTurn)
+            {
+                lastFatigueAnnouncedTurn = turn;
+                Reforged2Runtime.FlashBanner($"⚠ Battle Fatigue: Enemy DMG +{(int)Math.Round((fatigue - 1.0) * 100)}%!", 2400, "alert");
+            }
+            if (StateFor(attacker) is {} st)
+            {
+                st.Charge.CommitDamageMultiplier(turn, st.IsBoss, st.IsElite, IsStaggered(st, turn), out bool telegraph, out bool unleash);
+                if (unleash)
+                    Reforged2Runtime.FlashBanner("☠ CHARGED DEVASTATION UNLEASHED!", 2800, "alert");
+                else if (telegraph)
+                {
+                    string name = Reforged2Runtime.ResolveEnemyDisplayName(attacker!, out _);
+                    Reforged2Runtime.FlashBanner($"⚠ {name} CHARGING DEVASTATION — BREAK SHIELD OR DEFEND NEXT TURN!", 3800, "alert");
+                }
+            }
             bool guarding = (defender.status & b_game_h.STATUS_GUARD) != 0 && (defender.status & b_game_h.STATUS_NO_GUARD) == 0;
             if (guarding)
             {

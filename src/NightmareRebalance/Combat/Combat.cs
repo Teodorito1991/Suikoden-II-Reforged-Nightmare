@@ -61,9 +61,11 @@ internal static class Combat
         // These resolved delegates are assigned by BattleMainInit from MONSTER_PARTY_SUB_DATA.
         // Preserve custom story/main/ending logic. Do not infer meaning from party IDs or flag bits.
         bool compatible = Plugin.CheckCompatibility();
+        bool ownedOptional = compatible && HallFirstContact.OwnsOptionalCombat(w);
         // Default path keeps v0.1's exact reads and predicate; optional diagnostics cannot block it.
-        s.Allowed = compatible && w.monster_party_data != null && w.monster_bm_func == null &&
-            w.monster_be_func == null && w.player_kazu > 0 && w.monster_kazu > 0;
+        s.Allowed = compatible && w.monster_party_data != null &&
+            ((w.monster_bm_func == null && w.monster_be_func == null) || ownedOptional) &&
+            w.player_kazu > 0 && w.monster_kazu > 0;
         s.StatsAllowed = s.Allowed;
         if (Plugin.Options.EnableBossDiagnostics.Value || Plugin.Options.EnableScriptedBossOverrides.Value ||
             Plugin.Options.EnableBossProfiles.Value || Plugin.Options.EnableBossProfileDiagnostics.Value)
@@ -83,6 +85,7 @@ internal static class Combat
                 CoverageRuntime.WarnInspection($"Encounter inspection unavailable; preserving v0.1 scope: {ex.Message}");
             }
         }
+        if (ownedOptional && s.Allowed) s.StatsAllowed = true;
         CombatReforgedRuntime.Ready(s,w,compatible);
         HuntRuntime.Ready(s,w);
         try { CombatEvolutionRuntime.Ready(s,w,compatible);
@@ -108,6 +111,8 @@ internal static class Combat
         CirculatingPathsRuntime.OnBattleStart();
         NightmareReworkRuntime.ReadyBattle(s, w);
         if (s.StatsAllowed && w.pm_data != null) foreach (var unit in w.pm_data) ScaleEnemy(unit);
+        if (ownedOptional)
+            Plugin.Logger.LogInfo($"Owned optional combat admitted: rules={s.Allowed}, stats={s.StatsAllowed}, native controllers retained.");
         MaintenanceRuntime.BaselineHp(w);
         CoverageRuntime.Emit(s.Report, "initialized");
     }

@@ -137,7 +137,8 @@ internal sealed class EnemyChargeTracker
     internal bool IsChargingForUi(int currentTurn) =>
         (ChargedOnTurn >= 0 && currentTurn >= ChargedOnTurn && UnleashingOnTurn < 0) || UnleashingOnTurn == currentTurn;
 
-    internal bool IsUnleashing(int currentTurn) => UnleashingOnTurn == currentTurn;
+    internal bool IsUnleashing(int currentTurn) => UnleashingOnTurn == currentTurn ||
+        (ChargedOnTurn >= 0 && currentTurn > ChargedOnTurn);
 
     internal void Interrupt()
     {
@@ -145,7 +146,12 @@ internal sealed class EnemyChargeTracker
         UnleashingOnTurn = -1;
     }
 
-    internal double EvaluateDamageMultiplier(int currentTurn, bool isBoss, bool isElite, bool staggered, out bool beganTelegraph, out bool beganUnleash)
+    // A forecast never advances the charge, including a forecast of another turn.
+    internal double PreviewDamageMultiplier(int turn, bool boss, bool elite, bool staggered) =>
+        staggered ? NightmareReworkRules.StaggeredDamageDealtMultiplier :
+        IsUnleashing(turn) ? NightmareReworkRules.ChargedAttackMultiplier : 1.0;
+
+    internal double CommitDamageMultiplier(int currentTurn, bool isBoss, bool isElite, bool staggered, out bool beganTelegraph, out bool beganUnleash)
     {
         beganTelegraph = false;
         beganUnleash = false;

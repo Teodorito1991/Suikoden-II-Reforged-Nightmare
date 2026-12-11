@@ -483,25 +483,43 @@ internal static class ArmyProgressionTests
 
         // Priority 3: Turn-scoped EnemyChargeTracker (AoE never charges on target 1 and unleashes on target 2; Defend sees unleash across all targets)
         var ct = new EnemyChargeTracker();
-        double t2Hit1 = ct.EvaluateDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out bool tele1, out bool unl1);
-        double t2Hit2 = ct.EvaluateDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out bool tele2, out bool unl2);
+        double t2Hit1 = ct.CommitDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out bool tele1, out bool unl1);
+        double t2Hit2 = ct.CommitDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out bool tele2, out bool unl2);
         Check(t2Hit1 == 1.0 && tele1 && !unl1 && t2Hit2 == 1.0 && !tele2 && !unl2, "Turn 2 AoE telegraphs once on target 1 and never unleashes on target 2");
-        double t3Hit1 = ct.EvaluateDamageMultiplier(3, isBoss: true, isElite: false, staggered: false, out bool tele3, out bool unl3);
+        double t3Hit1 = ct.CommitDamageMultiplier(3, isBoss: true, isElite: false, staggered: false, out bool tele3, out bool unl3);
         bool defendSeesHit1 = ct.IsUnleashing(3);
-        double t3Hit2 = ct.EvaluateDamageMultiplier(3, isBoss: true, isElite: false, staggered: false, out bool tele4, out bool unl4);
+        double t3Hit2 = ct.CommitDamageMultiplier(3, isBoss: true, isElite: false, staggered: false, out bool tele4, out bool unl4);
         bool defendSeesHit2 = ct.IsUnleashing(3);
         Check(t3Hit1 == NightmareReworkRules.ChargedAttackMultiplier && unl3 && t3Hit2 == NightmareReworkRules.ChargedAttackMultiplier && !unl4 && defendSeesHit1 && defendSeesHit2, "Turn 3 AoE unleashes uniformly across all targets and Defend sees charged state on every target");
-        double t4Hit = ct.EvaluateDamageMultiplier(4, isBoss: true, isElite: false, staggered: false, out _, out _);
+        double t4Hit = ct.CommitDamageMultiplier(4, isBoss: true, isElite: false, staggered: false, out _, out _);
         Check(t4Hit == 1.0 && !ct.IsUnleashing(4), "Charge retires cleanly on Turn 4");
-        ct.EvaluateDamageMultiplier(5, isBoss: true, isElite: false, staggered: false, out bool tele5, out _);
+        ct.CommitDamageMultiplier(5, isBoss: true, isElite: false, staggered: false, out bool tele5, out _);
         ct.Interrupt();
-        double t6AfterInterrupt = ct.EvaluateDamageMultiplier(6, isBoss: true, isElite: false, staggered: false, out _, out bool unl6);
+        double t6AfterInterrupt = ct.CommitDamageMultiplier(6, isBoss: true, isElite: false, staggered: false, out _, out bool unl6);
         Check(tele5 && t6AfterInterrupt == 1.0 && !unl6, "Stagger interrupt cancels armed charge before next turn");
+
+        // A forecast may visit future turns; it must not arm, consume or cancel a charge.
+        var forecastCharge = new EnemyChargeTracker();
+        Check(forecastCharge.PreviewDamageMultiplier(2,true,false,false)==1.0 && forecastCharge.ChargedOnTurn==-1,
+            "HOMECOMING: damage forecast must not arm a boss charge");
+        forecastCharge.CommitDamageMultiplier(2,true,false,false,out _,out _);
+        Check(forecastCharge.PreviewDamageMultiplier(3,true,false,false)==NightmareReworkRules.ChargedAttackMultiplier &&
+            forecastCharge.ChargedOnTurn==2 && forecastCharge.UnleashingOnTurn==-1,
+            "Forecast must not consume the pending charge before a native hit commits");
+        forecastCharge.PreviewDamageMultiplier(4,true,false,false);
+        Check(forecastCharge.PreviewDamageMultiplier(3,true,false,false)==NightmareReworkRules.ChargedAttackMultiplier && forecastCharge.ChargedOnTurn==2,
+            "Future forecast must preserve current-turn charge damage");
+        Check(forecastCharge.IsUnleashing(3),"Defend sees a projected charged attack before the first reaction commit");
+        forecastCharge.PreviewDamageMultiplier(3,true,false,true);
+        Check(forecastCharge.ChargedOnTurn==2,"Stagger preview cannot cancel stored charge");
+        forecastCharge.CommitDamageMultiplier(3,true,false,false,out _,out bool committedUnleash);
+        Check(committedUnleash && forecastCharge.UnleashingOnTurn==3 && forecastCharge.PreviewDamageMultiplier(3,true,false,false)==NightmareReworkRules.ChargedAttackMultiplier,
+            "Commit unleashes once and all AoE targets retain charged damage");
 
         // 24. Stabilization Pass 2: Pure Damage Calculation vs Native Hit Commit + Immutable PendingCampaignSave
         // Finding 1: Repeated calculations return identical damage without mutating shields; two legitimate same-turn attacks both commit
         var sr = new ShieldReactionState { MaxShields = 2, Shields = 2, IsBoss = true };
-        sr.Charge.EvaluateDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out _, out _);
+        sr.Charge.CommitDamageMultiplier(2, isBoss: true, isElite: false, staggered: false, out _, out _);
         int calc1 = sr.CalculatePlayerDamage(100, currentTurn: 2);
         int calc2 = sr.CalculatePlayerDamage(100, currentTurn: 2);
         int calc3 = sr.CalculatePlayerDamage(100, currentTurn: 2);

@@ -1,6 +1,27 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — native staircase repair
+## Current — Homecoming final integration 9.1.2
+
+9.1.2-homecoming.1 SHA256 822D7CDD8E9658222DBE4ECCD888336E0ED0072CD364D911D432B474FE18B5E8.
+Read docs/HOMECOMING-FINAL-INTEGRATION.md. Fixes charge/Overdrive forecast mutation
+and exact owned optional combat admission with retained native controllers.
+Final owner dragon attempt escaped: intended30260HP/seven shields, charge2/unleash3,
+correct castle return/protected snapshots/zero reward/cleanup. NOT earned victory.
+Intermediate9.1.2 restored pre/post saves0vs9earned commanders; persistence unchanged.
+Native reaction/rank/doctrine/Tower-heal/phase fixtures pass, synthetic inputs.
+Medicine purchase/newNo16save and final secret-boss victory/bonus remain unverified.
+No more owner fights required this pass. Preserve accepted9.1.1 dungeon evidence;
+do not repeat accepted S2Tower/Luca/Beast/Plague/Pest for version renewal.
+Extra room NPC gates stay closed; main Guild and Hooded Stranger retain services.
+Normal Homecoming profile retains full content/debug exclusions. Protected copy
+only; no Steam/personal save/config/fallback replacement or playable publication.
+Source-only PUBLIC sync; exact-commit CI must be verified, no Release/beta.
+Final renderer correction retains/recreates only owned gradients through native
+asset collection and destroys them explicitly. Exact native lifetime probe passes;
+no owner battle repeated for that renderer-only change. Earlier dragon sample is
+E033...A4FB; intermediate earned-branch restore is53B6...7522, not final-hash wins.
+
+## Accepted fallback — native staircase repair
 
 9.1.1-staircase.1 SHA256 B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4.
 Final owner follow-up PASSED same DLL: real first guardian/staircase, vj20, orb,

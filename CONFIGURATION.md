@@ -2,6 +2,10 @@
 
 ## Homecoming campaign candidate — 9.1
 
+Recommended development candidate is now `9.1.2-homecoming.1`; see the
+[final integration evidence](docs/HOMECOMING-FINAL-INTEGRATION.md). Configuration
+selection and save format are unchanged. Existing personal settings are not migrated.
+
 ```powershell
 ./tools/prepare-homecoming.ps1 -OutputDirectory '<new empty output directory>'
 ```

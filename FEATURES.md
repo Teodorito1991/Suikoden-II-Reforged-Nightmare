@@ -1,5 +1,19 @@
 # Features and evidence levels
 
+## Homecoming final integration — 9.1.2
+
+Charge/Defend and Overdrive forecasts no longer mutate committed state. Optional
+Hall challenges with a verified owning lease can use existing advanced combat and
+completion rules while retaining their native controller; ordinary scripted story
+admission stays unchanged. Final owner dragon attempt verified real advanced
+initialization, charge/unleash and safe zero-reward escape, not victory. Pre-/post-
+award native loads restored the existing earned commander branch during this pass.
+Native reaction/phase/Tower-heal/rank fixtures are explicitly component evidence.
+Quartermaster supplies begin after castle upgrades (page 3); live purchase remains
+unverified. Generated Guild backgrounds now survive native scene asset collection
+and are explicitly released/recreated by their renderer.
+[Full results and limits](docs/HOMECOMING-FINAL-INTEGRATION.md).
+
 ## Sajah integration follow-up — 9.1.1
 
 Actual S2Tower rooms/movement/transitions and two ordinary battles were observed

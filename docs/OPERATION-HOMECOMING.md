@@ -1,5 +1,10 @@
 # Operation Homecoming — 9.1 development candidate
 
+**Latest follow-up:** [9.1.2 final integration](HOMECOMING-FINAL-INTEGRATION.md)
+records charge/Overdrive fixes, actual optional admission/escape, earned branch
+restoration and remaining limits. This document preserves the earlier hash-specific
+candidate and staircase evidence; its old pending statements are historical.
+
 ## Current follow-up — 9.1.1
 
 The owner has resumed: actual Sajah entry/rooms and two ordinary battles now have

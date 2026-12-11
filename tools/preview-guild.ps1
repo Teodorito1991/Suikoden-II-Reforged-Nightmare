@@ -91,7 +91,9 @@ if (!(Select-String -LiteralPath $log -SimpleMatch 'Guild render smoke PASS') -o
     throw 'The game did not complete its preview and asset cleanup. Inspect the copied-game log.'
 }
 $images=@(Get-ChildItem -LiteralPath $capture -Filter '*.png')
-if ($images.Count -ne 33 -or ($images | Where-Object Length -le 8)) {
-    throw 'Expected thirty-three nonempty screenshots from this preview run.'
+$completion=Select-String -LiteralPath $log -Pattern 'Guild render smoke PASS:.*; (\d+) PNGs at' | Select-Object -Last 1
+$expected=if($completion){[int]$completion.Matches[0].Groups[1].Value}else{0}
+if ($expected -le 0 -or $images.Count -ne $expected -or ($images | Where-Object Length -le 8)) {
+    throw 'Screenshot count did not match the completed renderer catalogue.'
 }
 [pscustomobject]@{CaptureDirectory=$capture; DllSha256=$hash; Images=$images.Count}

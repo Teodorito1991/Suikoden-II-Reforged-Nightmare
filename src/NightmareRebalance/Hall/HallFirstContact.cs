@@ -446,6 +446,19 @@ internal static class HallFirstContact
     static bool Owns(BATTLE_WORK? work) => trial is {Committed:true} t &&
         work?.battle_data?.Pointer == t.Table?.Pointer;
 
+    // Optional challenges deliberately retain audited native controllers. Their
+    // explicit request/lease owns the combat rules, not an arbitrary story boss
+    // with the same monster ID. Never widen ordinary scripted-battle admission.
+    internal static bool OwnsOptionalCombat(BATTLE_WORK? work) =>
+        trial is { Committed: true, SourcePrepared: true, Setup: true, Released: false,
+            OptionalLease: {} lease } t && work != null && SameCampaign(t) &&
+        Owns(work) && lease.MatchesWork(work.Pointer) &&
+        lease.HallTrialId == t.Definition.Id &&
+        work.monster_party_data?.Pointer == t.Formation?.Pointer && work.monster_party_index == 1 &&
+        Framework.Singleton<BATTLE_WORK>.instance?.Pointer == work.Pointer &&
+        t.Sys.battle_no == -1 && t.Pack?.Loaded == true &&
+        (!GAME_WORK.HDMode || (IsSceneOwned(t) && t.SceneResource?.IsLoading == false));
+
     internal static GAME_WORK? GameForOwnedLucaStage(BATTLE_WORK work)=>
         trial is {Committed:true,Released:false} t && (t.Definition.TableId is "boss_luc1" or "boss_luc2" or "boss_luc3") &&
         Owns(work)&&SameCampaign(t)&&t.Sys.battle_no==-1?t.Game:null;

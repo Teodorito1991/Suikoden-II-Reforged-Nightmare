@@ -17,6 +17,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
   (GuildPage.Services,0,0,"01-services.png",false),
   (GuildPage.Services,7,0,"34-specialist-services.png",false),
   (GuildPage.Codex,7,0,"35-tower-access.png",false),
+  (GuildPage.Quartermaster,8,0,"36-quartermaster-supplies.png",false),
   (GuildPage.Hunts,2,0,"02-hunt-sun-king.png",false),
   (GuildPage.Hunts,3,0,"03-hunt-dreamer.png",false),
   (GuildPage.Hunts,6,0,"04-hunt-thornwake.png",false),
@@ -133,9 +134,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  public void OnDestroy()
  {
   if(frameStyle!=null){frameStyle.normal.background=null;frameStyle=null;}
-  if(windowGradTex!=null){UnityEngine.Object.Destroy(windowGradTex);windowGradTex=null;}
-  if(rowGradTex!=null){UnityEngine.Object.Destroy(rowGradTex);rowGradTex=null;}
-  if(plaqueGradTex!=null){UnityEngine.Object.Destroy(plaqueGradTex);plaqueGradTex=null;}
+  ReleaseGradients();
   foreach(var style in styles.Values)style.font=null;styles.Clear();GuildVisualResources.Release();
   if(fallbackFont!=null)UnityEngine.Object.Destroy(fallbackFont);fallbackFont=null;
   if(HuntGuildRuntime.RenderSmoke)Plugin.Logger.LogInfo($"Guild render cleanup: original asset loads={GuildVisualResources.Loads}, releases={GuildVisualResources.Releases}.");
@@ -159,6 +158,9 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  static Texture2D MakeVerticalGradient(Color top,Color mid,Color bottom)
  {
   var tex=new Texture2D(1,32,TextureFormat.RGBA32,false);
+  // These are renderer-owned objects. IL2CPP cannot see managed static roots
+  // during native scene asset collection; release them explicitly on destruction.
+  tex.hideFlags=HideFlags.HideAndDontSave;
   tex.wrapMode=TextureWrapMode.Clamp;
   for(int y=0;y<32;y++)
   {
@@ -171,9 +173,16 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  }
  static void EnsureGradients()
  {
-  windowGradTex??=MakeVerticalGradient(new Color(.11f,.23f,.52f,.96f),new Color(.07f,.15f,.36f,.97f),new Color(.035f,.075f,.20f,.98f));
-  rowGradTex??=MakeVerticalGradient(new Color(.24f,.40f,.72f,.95f),new Color(.17f,.29f,.55f,.95f),new Color(.11f,.19f,.39f,.95f));
-  plaqueGradTex??=MakeVerticalGradient(new Color(.20f,.17f,.09f,.72f),new Color(.14f,.12f,.07f,.76f),new Color(.09f,.08f,.05f,.80f));
+  if(!windowGradTex)windowGradTex=MakeVerticalGradient(new Color(.11f,.23f,.52f,.96f),new Color(.07f,.15f,.36f,.97f),new Color(.035f,.075f,.20f,.98f));
+  if(!rowGradTex)rowGradTex=MakeVerticalGradient(new Color(.24f,.40f,.72f,.95f),new Color(.17f,.29f,.55f,.95f),new Color(.11f,.19f,.39f,.95f));
+  if(!plaqueGradTex)plaqueGradTex=MakeVerticalGradient(new Color(.20f,.17f,.09f,.72f),new Color(.14f,.12f,.07f,.76f),new Color(.09f,.08f,.05f,.80f));
+ }
+ static void ReleaseGradients()
+ {
+  if(windowGradTex)UnityEngine.Object.Destroy(windowGradTex);
+  if(rowGradTex)UnityEngine.Object.Destroy(rowGradTex);
+  if(plaqueGradTex)UnityEngine.Object.Destroy(plaqueGradTex);
+  windowGradTex=rowGradTex=plaqueGradTex=null;
  }
  static void Fill(Rect r,Color c){GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture,ScaleMode.StretchToFill,false);GUI.color=Color.white;}
  static Rect ToRect(GuildBox b,float x,float y,float scale)=>new(x+b.X*scale,y+b.Y*scale,b.W*scale,b.H*scale);
@@ -413,7 +422,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
         $"Permanent Castle Upgrade  ·  Balance: {balance} Commendation(s)",
         u.Description,
         owned ? "Already Unlocked (Active across all battles)" : $"Cost: {u.CostCommendations} Dunan Commendation(s)",
-        "Stored permanently in your save-bound ledger. Save at an inn or orb after unlocking.",
+        $"Supplies begin on page {upgrades.Length/GuildRebornScreen.RowsPerPage+1} (Left/Right: pages). Save at an inn or orb after purchasing.",
         status, owned ? "Owned" : canAfford ? "Unlock Upgrade" : "Insufficient", back, preview));
    }
    var sel = stock[focus - upgrades.Length];
@@ -931,7 +940,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
       else if(TowerOfDunanRuntime.BattleInProgress)parts.Add($"TOWER FL.{TowerOfDunanRuntime.CurrentFloor}");
       else if(Reforged2Runtime.ApexBattleActive)parts.Add($"⚠ APEX {Reforged2Rules.ApexAffixShort(Reforged2Runtime.ActiveApexAffix)}");
       if(active.Length>0)parts.Add("★ "+string.Join(" · ",active.Take(2)));
-      if(Reforged2Runtime.MomentumEnabled)parts.Add(Reforged2Runtime.OverdriveActive()?"★ OVERDRIVE!":$"Mom {Reforged2Runtime.Momentum}%");
+      if(Reforged2Runtime.MomentumEnabled)parts.Add(Reforged2Runtime.OverdriveActive()?"★ OVERDRIVE!":$"Mom {Reforged2Runtime.MomentumAt()}%");
       if(Reforged2Runtime.WinStreak>=3)parts.Add($"Streak x{Reforged2Runtime.WinStreak}");
       if(morale>0)parts.Add($"Morale +{morale}");
       // Only show the corner pill when real combat state is active — never nag with "F4 Scan · F3 Guide"
