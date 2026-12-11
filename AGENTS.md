@@ -1,6 +1,23 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — Reforged Treasures 9.2
+## Current — personal Steam installation complete / development frozen
+
+Owner explicitly authorized final personal installation on 11 December 2026.
+Read docs/INSTALLATION-STATUS-V92.md. Exact unchanged9.2 DLL C457...A45DC is now
+installed in Steam with complete unmodified20-file S2Tower0.9.0 by dimirkoden.
+Homecoming generated/applied, all treasure switches ON at1/1/1; unsafe/debug/
+anti-overlevel/experimental defeat-return and Spoiler Mode OFF. Only intended
+Reforged/S2Tower DLLs installed. No private guard or copied test campaign imported.
+Old Steam mod ledger/bak archived locally outside live data; fresh ledger empty.
+All14 original Save-tree files byteequal, unrelated settings preserved. Retain
+exact9.1.2 fallback822D...B5E8 and matching23-checksum profile outside plugins.
+Actual Steam launcher rendered, correct plugin/version/modules loaded, normal
+quit. No campaign/new/load/battle/save started. Known shutdown TMP/JobTemp warning
+remains. This is installation/startup evidence, not renewed gameplay acceptance.
+Do not add features or start the owner's campaign. Future fixes need actual bugs.
+Source-only PUBLIC synchronization, no Release/beta/dependency payloads.
+
+## Previous — Reforged Treasures 9.2 development
 
 9.2.0-reforged-treasures.1 SHA256 C4572F5153DCF2973F14E3EC60B0018F16D48A5AA1DC5681DF491625B51A45DC.
 Read docs/REFORGED-TREASURES.md and publication/reforged-treasures-9.2.json.

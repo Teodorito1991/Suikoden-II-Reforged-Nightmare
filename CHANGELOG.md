@@ -1,5 +1,18 @@
 # Development history
 
+## 11 December 2026 — final personal installation (no new gameplay version)
+
+- Install exact accepted 9.2 DLL and complete unmodified S2Tower 0.9.0 locally
+  under explicit owner authorization. Generate/apply Homecoming with treasures
+  enabled and unsafe/debug/anti-overlevel/Spoiler Mode options OFF.
+- Archive previous mod-only progression locally for a clean fresh-campaign start;
+  preserve all 14 original Save-tree files, unrelated settings and exact 9.1.2
+  fallback/configuration. No test saves or diagnostic plugins imported.
+- Actual Steam launcher/startup and normal quit verified without campaign input.
+  Keep documented gameplay limits and known shutdown diagnostics; no new balance
+  changes, build, Release or playable publication. Freeze feature development.
+  [Installation record](docs/INSTALLATION-STATUS-V92.md).
+
 ## 9.2.0-reforged-treasures.1 — Operation Treasure Hunter
 
 - Add authored regional reward profiles for 212 audited ordinary native monster

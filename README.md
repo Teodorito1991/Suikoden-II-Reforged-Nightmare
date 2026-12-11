@@ -11,7 +11,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 | Track | Version | Status | Details |
 |---|---|---|---|
 | **Latest Source (Development)** | `9.2.0-reforged-treasures.1` | Regional treasures and save-bound discovery; ordinary Tinto victory/field journal sampled; native inventory components pass. Live extra-item receipt/save-reload and campaign economy remain unproven | [Reforged Treasures](docs/REFORGED-TREASURES.md) · [Accepted Homecoming fallback](docs/HOMECOMING-FINAL-INTEGRATION.md) |
-| **Installed Steam plugin (unchanged)** | Existing hash `449A…1A4`; latest observed log Phoenix.5 | Not replaced by the repair candidate; no personal save/config writes by the repair | [Current inspection](docs/OPERATION-RESURRECTION-REPORT.md) |
+| **Personal Steam installation** | `9.2.0-reforged-treasures.1` (`C457…A45DC`) | Homecoming + complete S2Tower installed by owner authorization; original launcher startup verified, no campaign started | [Installed selection and preservation](docs/INSTALLATION-STATUS-V92.md) |
 | **Army Training Acceptance Reference** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
