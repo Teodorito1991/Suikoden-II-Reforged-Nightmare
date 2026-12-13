@@ -21,6 +21,7 @@ internal static class WarInspector
     }
     internal static string Objective()
     {
+        if(TrainingWar.ActiveSkirmish!=null)return TrainingWar.ScenarioObjective;
         int war=CurrentWar;
         bool tactics=WarTacticsRuntime.Config.Enabled&&Plugin.Options.EnableWarTactics.Value&&Plugin.Options.EnableNativeWarRemix.Value&&TotalWarRuntime.Policy is {Enabled:true};
         var goal=WarTacticsRuntime.Config.Objectives.FirstOrDefault(o=>o.WarNumber==war&&o.Enabled);
@@ -29,6 +30,7 @@ internal static class WarInspector
     }
     internal static string Progress()
     {
+        if(TrainingWar.ActiveSkirmish!=null)return TrainingWar.ScenarioProgress;
         int war=CurrentWar;if(war==0)return "No active objective";
         var units=War2Runtime.States();int active=units.Count(u=>u.Force==0&&u.Flag==1),enemies=units.Count(u=>u.Force==1&&u.Flag==1);
         string extra=war is 3 or 6 or 13?$"; unique eligible routs {WarTacticsRuntime.Routed.Count}":war==2?$"; fort intruders {units.Count(u=>u.Force==1&&u.Flag==1&&u.X is >=3 and <=5&&u.Y is >=6 and <=8)}":"";

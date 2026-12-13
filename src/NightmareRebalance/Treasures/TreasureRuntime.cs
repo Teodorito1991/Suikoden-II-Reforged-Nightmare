@@ -14,6 +14,9 @@ internal static class TreasureRuntime
         internal readonly IntPtr Party, Table, CampaignParty;
         internal readonly Dictionary<string,TreasureProfile> Profiles = new(StringComparer.Ordinal);
         internal readonly TreasureReceipt Receipt = new();
+        internal readonly string VictoryReceipt=Guid.NewGuid().ToString("N");
+        internal readonly string ExpeditionOrder=ArmyProgressionRuntime.ExpeditionSnapshot().Active?.Id??"";
+        internal TreasureProfile[] Defeated=Array.Empty<TreasureProfile>();
         internal bool Counted;
         internal IntPtr PreparedExit;
         internal Encounter(GAME_WORK game,BATTLE_WORK work,BattleState state)
@@ -72,7 +75,7 @@ internal static class TreasureRuntime
             int n=w.dead_monster_data[i]?.chara_id??-1;
             if(n>=0 && n<w.monster_data.Length && w.monster_data[n] is {} d && c.Profiles.TryGetValue(d.id,out var profile))defeated.Add(profile);
         }
-        if(!c.Counted){c.Counted=true;if(DiscoveryEnabled)foreach(var p in defeated)ArmyProgressionRuntime.RecordTreasureDefeat(p.Key);}
+        if(!c.Counted){c.Counted=true;c.Defeated=defeated.DistinctBy(p=>p.Key).ToArray();if(DiscoveryEnabled)foreach(var p in defeated)ArmyProgressionRuntime.RecordTreasureDefeat(p.Key);}
         if(c.Receipt.PayoutStarted || exit.item_work!=null || exit.monster_item==null)return;
         if(c.Receipt.Attempted)
         {
@@ -140,6 +143,7 @@ internal static class TreasureRuntime
         if(!c.Receipt.Accept(Bound(c.Work),true,after.Slots>sample.Slots||after.Uses>sample.Uses))return;
         var offer=c.Receipt.Offer!;
         if(DiscoveryEnabled)ArmyProgressionRuntime.RecordTreasureDiscovery(offer.ProfileKey,item.Id);
+        ExpeditionRuntime.OnTreasure(c.ExpeditionOrder,offer.ProfileKey.Split('/')[0]);
         Plugin.Logger.LogInfo($"Treasure accepted by native inventory: {offer.Rarity} {item.Name}; source={offer.ProfileKey}.");
         if(Plugin.Options.EnableRareTreasureNotifications.Value && offer.Rarity>=TreasureRarity.Rare)
             Reforged2Runtime.FlashBanner($"{offer.Rarity.ToString().ToUpperInvariant()} TREASURE · {item.Name} obtained!",4200,"gold");

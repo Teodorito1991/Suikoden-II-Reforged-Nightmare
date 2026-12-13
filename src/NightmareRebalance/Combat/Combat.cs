@@ -231,6 +231,7 @@ internal static class Combat
         // Tower post-victory healing runs here while the owned optional lease is still active,
         // then CompleteOptionalVictory awards mod-owned completion spoils once and retires the lease.
         Reforged2Runtime.OnBattleVictory(manager.battle_work, totalRestored);
+        ExpeditionRuntime.OnVictory(manager.battle_work);
         HallFirstContact.CompleteOptionalVictory(manager.battle_work);
         if (publish) CoverageRuntime.Emit(report, "reward-pipeline-completed");
     }

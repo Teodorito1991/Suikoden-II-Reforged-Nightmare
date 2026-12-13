@@ -1,5 +1,14 @@
 # Features and evidence levels
 
+## Dunan Ascension 10.0
+
+- [Army Command](docs/DUNAN-WARFARE.md) adds explicit difficulty selection, officer advancement details, role-based XP, contract history and ten distinct objectives on two original battlefield assets. Combat orders and tactical resolution use the native game.
+- [Headquarters](docs/DUNAN-GUILD.md) groups the roster, squads, doctrine, Castle Development, supplies and regional records. Purchases require confirmation and an actual native receipt.
+- [Expeditions](docs/DUNAN-PLAYER-GUIDE.md) connect three local victories to a regional supply line. Only previously discovered items qualify for requisition.
+- [Combat](docs/DUNAN-BALANCE.md) limits Defend recovery per defender and turn, ties healing to committed damage, and separates large ordinary monsters from bosses. Two regular roles exchange some durability for pressure.
+
+See [evidence by system](docs/DUNAN-ASCENSION.md). The following milestones retain their original evidence levels.
+
 ## Reforged Treasures — 9.2.0
 
 76 source-audited consumables, growth stones, equipment/accessories and orbs are

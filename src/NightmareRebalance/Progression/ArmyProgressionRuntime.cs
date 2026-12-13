@@ -11,6 +11,8 @@ internal static class ArmyProgressionRuntime
     static ArmyLedgerIndex index = new();
     static IntPtr boundCampaignOwner = IntPtr.Zero;
     static bool ledgerWriteBlocked;
+    static long campaignEpoch, lastSaveTicks;
+    static bool purchaseInProgress;
     internal static ArmyLedgerState Current { get; private set; } = new();
     internal static DrillDirective ActiveDirective { get; set; } = DrillDirective.None;
     internal static HuntRiskModifier ActiveHuntModifier { get; set; } = HuntRiskModifier.None;
@@ -25,13 +27,45 @@ internal static class ArmyProgressionRuntime
     internal static bool SynergyEnabled => Plugin.Options?.EnableCrossTheaterSynergy.Value == true;
     internal static bool HuntModifiersEnabled => Plugin.Options?.EnableHuntModifiers.Value == true;
 
+    internal static bool TryPurchaseItem(int cost,Func<bool> nativeDelivery,out string feedback)
+    {
+        lock(Sync)
+        {
+            feedback="That transaction is not available.";
+            if(purchaseInProgress||cost<=0)return false;
+            if(Current.Commendations<cost){feedback=$"Need {cost} Commendations; available {Current.Commendations}.";return false;}
+            purchaseInProgress=true;
+            try
+            {
+                if(!GuildPurchaseRules.Complete(Current,cost,nativeDelivery)){feedback="No item received. Check bag space and item availability; no Commendations spent.";return false;}
+                feedback="Item received.";return true;
+            }
+            catch(Exception e){Plugin.Logger.LogWarning("Quartermaster native transaction could not be confirmed: "+e.GetType().Name);feedback="The native transaction could not be confirmed. Stop shopping and reload your last save.";return false;}
+            finally{purchaseInProgress=false;}
+        }
+    }
+
+    internal static ExpeditionCampaign ExpeditionSnapshot(){lock(Sync)return Current.Expeditions?.Clone()??new();}
+    internal static bool BeginExpedition(ExpeditionOrder order)
+    {lock(Sync){Current.Expeditions??=new();if(Current.Expeditions.Active!=null)return false;Current.Expeditions.Active=order.Clone();return true;}}
+    internal static bool AdvanceExpedition(string order,string table,string receipt,IEnumerable<string> defeated)
+    {lock(Sync){Current.Expeditions??=new();return ExpeditionRules.Victory(Current.Expeditions,order,table,receipt,defeated);}}
+    internal static bool ExpeditionTreasure(string order,string table)
+    {lock(Sync){Current.Expeditions??=new();return ExpeditionRules.Treasure(Current.Expeditions,order,table);}}
+    internal static bool ReportExpedition(){lock(Sync)return ExpeditionRules.Report(Current);}
+    internal static void WithdrawExpedition(){lock(Sync){Current.Expeditions??=new();Current.Expeditions.Active=null;}}
+
     internal static void Initialize()
     {
         lock (Sync)
         {
             Current = new ArmyLedgerState();
+            campaignEpoch++;
             boundCampaignOwner = IntPtr.Zero;
             ActiveDirective = DrillDirective.None;
+            ActiveHuntModifier = HuntRiskModifier.None;
+            ActiveStance = ArmyStance.Balanced;
+            ActiveMutator = WarMutator.Standard;
             LastAwardNotice = "";
             var load = ArmyProgressionRules.LoadIndexFromDisk(LedgerPath);
             index = load.Index;
@@ -45,11 +79,16 @@ internal static class ArmyProgressionRuntime
     internal static void Clear()
     {
         TreasureRuntime.Clear();
+        ExpeditionRuntime.ClearUi();
         lock (Sync)
         {
             Current = new ArmyLedgerState();
+            campaignEpoch++;
             boundCampaignOwner = IntPtr.Zero;
             ActiveDirective = DrillDirective.None;
+            ActiveHuntModifier = HuntRiskModifier.None;
+            ActiveStance = ArmyStance.Balanced;
+            ActiveMutator = WarMutator.Standard;
         }
     }
 
@@ -77,7 +116,7 @@ internal static class ArmyProgressionRuntime
 
     internal static ArmyProgressionRules.PendingCampaignSave? CapturePendingSave(string path, string? nativeJson = null)
     {
-        if (!Enabled && !SynergyEnabled && !TreasureRuntime.DiscoveryEnabled) return null;
+        if (!ProgressionSaveRules.IsEnabled(Enabled, SynergyEnabled, TreasureRuntime.DiscoveryEnabled)) return null;
         if (!TrainingPersistenceRules.IsCampaignPath(path)) return null;
         var game = Framework.Singleton<GAME_WORK>.instance;
         string? hash = nativeJson == null ? ComputeLiveFingerprint(game) : ArmyProgressionRules.NativeSaveFingerprint(nativeJson);
@@ -87,19 +126,20 @@ internal static class ArmyProgressionRuntime
         {
             if (boundCampaignOwner != IntPtr.Zero && owner != boundCampaignOwner)
                 return null;
-            return ArmyProgressionRules.CapturePendingSaveSnapshot(path, hash, owner, Current, DateTime.UtcNow.Ticks);
+            lastSaveTicks = Math.Max(DateTime.UtcNow.Ticks, lastSaveTicks + 1);
+            return ArmyProgressionRules.CapturePendingSaveSnapshot(path, hash, owner, Current, lastSaveTicks, campaignEpoch);
         }
     }
 
     internal static void CommitObservedCampaignSave(ArmyProgressionRules.PendingCampaignSave? pending, bool succeeded)
     {
         if (!succeeded || pending == null) return;
-        if (!Enabled && !SynergyEnabled) return;
+        if (!ProgressionSaveRules.IsEnabled(Enabled, SynergyEnabled, TreasureRuntime.DiscoveryEnabled)) return;
         if (!TrainingPersistenceRules.IsCampaignPath(pending.Path)) return;
         lock (Sync)
         {
             if (!ArmyProgressionRules.TryPersistPendingSave(LedgerPath, ref index, pending,
-                ref boundCampaignOwner, succeeded, ledgerWriteBlocked, out string? error))
+                ref boundCampaignOwner, succeeded, ledgerWriteBlocked, out string? error, campaignEpoch))
             {
                 if (error != null)
                 {
@@ -146,12 +186,14 @@ internal static class ArmyProgressionRuntime
     internal static void ObserveCampaignLoad(string? nativePayloadHash = null)
     {
         TreasureRuntime.Clear();
+        ExpeditionRuntime.ClearUi();
         var game = Framework.Singleton<GAME_WORK>.instance;
         string? hash = nativePayloadHash;
         string? legacyHash = ComputeLiveFingerprint(game);
         bool nativeMatch;
         lock (Sync)
         {
+            campaignEpoch++;
             nativeMatch = hash != null && index.Snapshots.ContainsKey(hash);
             if (!nativeMatch) hash = legacyHash; // Exact legacy match only; never slot/name fallback.
             boundCampaignOwner = game?.game_data?.Pointer ?? IntPtr.Zero;
@@ -287,12 +329,6 @@ internal static class ArmyProgressionRuntime
             var game = Framework.Singleton<GAME_WORK>.instance;
             if (game?.game_data != null) boundCampaignOwner = game.game_data.Pointer;
             var summary = ArmyProgressionRules.AwardTrainingXp(Current, participants, veteran, directive, turnCount, SynergyEnabled);
-            if (Current.CastleUpgrades?.Contains("war-college") == true && summary.LeaderXp > 0)
-            {
-                int bonus = Math.Max(5, summary.LeaderXp / 4);
-                foreach (var p in participants)
-                    if (Current.Commanders.TryGetValue(p.NameId, out var c)) c.Xp += bonus;
-            }
             EvaluateHonorsLocked();
             LastAwardNotice = summary.CommandersUpdated > 0
                 ? $"Commanders earned +{summary.LeaderXp} XP" + (summary.RanksGained > 0 ? $" ({summary.RanksGained} promoted!)" : "") + "."
@@ -300,6 +336,12 @@ internal static class ArmyProgressionRuntime
             Plugin.Logger.LogInfo($"Army Progression: training victory recorded; commanders={summary.CommandersUpdated}, leaderXp={summary.LeaderXp}, promotions={summary.RanksGained}, directive={directive}, fulfilled={summary.DirectiveFulfilled}, moraleCharges={Current.MoraleBonusCharges}.");
             return summary;
         }
+    }
+
+    internal static void RecordSkirmishVictory(string id,long turns,bool veteran)
+    {
+        if(!Enabled&&!SynergyEnabled)return;
+        lock(Sync)SkirmishRules.RecordVictory(Current,id,turns,veteran);
     }
 
     internal static XpAwardSummary RecordStoryWarVictory()
@@ -441,7 +483,7 @@ internal static class ArmyProgressionRuntime
                 Current.PartyMastery[charaId] = m;
             }
             if (!string.IsNullOrWhiteSpace(name)) m.Name = name;
-            m.Xp = Math.Min(9999, m.Xp + xp);
+            m.Xp = ProgressionSaveRules.AwardTotal(m.Xp, xp);
         }
     }
 
@@ -462,7 +504,7 @@ internal static class ArmyProgressionRuntime
             int comm = Reforged5Rules.NemesisCommendationReward(Current.ActiveNemesis.Tier);
             Current.ActiveNemesis = null;
             Current.NemesesSlain++;
-            Current.Commendations = Math.Min(999, Current.Commendations + comm);
+            Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, comm);
             return comm;
         }
     }
@@ -581,7 +623,7 @@ internal static class ArmyProgressionRuntime
             if (delta > 0)
             {
                 Current.BestiaryMilestonesClaimed = milestones;
-                Current.Commendations = Math.Min(999, Current.Commendations + delta);
+                Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, delta);
             }
             return (isNew, delta);
         }
@@ -621,7 +663,7 @@ internal static class ArmyProgressionRuntime
             Current.ActiveBountyProgress += amount;
             if (Current.ActiveBountyProgress < spec.Target) return null;
             Current.BountiesCompleted++;
-            Current.Commendations = Math.Min(999, Current.Commendations + 1);
+            Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, 1);
             Current.ActiveBountyIndex = (Current.ActiveBountyIndex + 1) % Reforged2Rules.FieldBounties.Length;
             Current.ActiveBountyProgress = 0;
             EvaluateHonorsLocked();
@@ -662,7 +704,7 @@ internal static class ArmyProgressionRuntime
             var game = Framework.Singleton<GAME_WORK>.instance;
             if (game?.game_data != null) boundCampaignOwner = game.game_data.Pointer;
             ArmyProgressionRules.RecordHallClear(Current, bossId, nightmare, turns, noKo);
-            Current.Commendations = Math.Min(999, Current.Commendations + (nightmare ? 2 : 1));
+            Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, (nightmare ? 2 : 1));
         }
     }
 
@@ -673,7 +715,7 @@ internal static class ArmyProgressionRuntime
         {
             var game = Framework.Singleton<GAME_WORK>.instance;
             if (game?.game_data != null) boundCampaignOwner = game.game_data.Pointer;
-            Current.Commendations = Math.Min(999, Current.Commendations + count);
+            Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, count);
         }
     }
 
@@ -693,7 +735,7 @@ internal static class ArmyProgressionRuntime
             var game = Framework.Singleton<GAME_WORK>.instance;
             if (game?.game_data != null) boundCampaignOwner = game.game_data.Pointer;
             Current.HuntsCompleted++;
-            Current.Commendations = Math.Min(999, Current.Commendations + 1);
+            Current.Commendations = ProgressionSaveRules.AwardTotal(Current.Commendations, 1);
         }
     }
 

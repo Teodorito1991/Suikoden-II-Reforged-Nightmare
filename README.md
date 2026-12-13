@@ -10,20 +10,28 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Latest Source (Development)** | `9.2.0-reforged-treasures.1` | Regional treasures and save-bound discovery; ordinary Tinto victory/field journal sampled; native inventory components pass. Live extra-item receipt/save-reload and campaign economy remain unproven | [Reforged Treasures](docs/REFORGED-TREASURES.md) · [Accepted Homecoming fallback](docs/HOMECOMING-FINAL-INTEGRATION.md) |
+| **Development candidate** | `10.0.0-dunan-ascension.1` | Protected copy only. Ten revised skirmishes, new headquarters screens, revised combat and regional expeditions. | [Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Verification](docs/DUNAN-ASCENSION.md) |
 | **Personal Steam installation** | `9.2.0-reforged-treasures.1` (`C457…A45DC`) | Homecoming + complete S2Tower installed by owner authorization; original launcher startup verified, no campaign started | [Installed selection and preservation](docs/INSTALLATION-STATUS-V92.md) |
 | **Army Training Acceptance Reference** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
 ---
 
-## Feature status — repair candidate
+## Dunan Ascension
+
+**[Start here](docs/DUNAN-PLAYER-GUIDE.md)** for Normal difficulty, the campaign profile and controls. The Guild now separates supplies and permanent castle upgrades. Army Command presents objective, risk and payouts before a fight. Expeditions turn discoveries into repeatable regional supply lines.
+
+- [War objectives, AI and ranks](docs/DUNAN-WARFARE.md)
+- [Headquarters and navigation](docs/DUNAN-GUILD.md)
+- [Combat and economy comparisons](docs/DUNAN-BALANCE.md)
+
+## Retained features and earlier acceptance evidence
 
 **Reforged Treasures:** 212 native monster/region records (70 displayed names),
 43 walking tables and 76 curated items. One weighted extra offer per eligible
 empty-slot victory; native loot keeps priority. Apex rarity bonuses, original
 inventory acceptance and a save-associated discovery journal are integrated.
 Homecoming enables it; conservative profiles leave the module OFF. Use Guild →
-Tactician's Codex → Hunter's Bestiary, or the expanded F5 cycle.
+Archives → Hunter's Bestiary, or the expanded F5 cycle.
 [Rates, ownership, examples and actual evidence](docs/REFORGED-TREASURES.md).
 
 | Subsystem | Default | Verification Level | Known Limits / Notes |
@@ -38,9 +46,9 @@ Tactician's Codex → Hunter's Bestiary, or the expanded F5 cycle.
 | **Multi-Room Castle NPCs (`vk01`–`vk08`)** | `EnableExperimentalCastleRoomNpcs = false` | Partial unloaded native metadata; connected access/appearance unverified | Scene admission unavailable; main Guild retains specialist service routes |
 | **Sindar Ruins (`vc12`) Native Map Warp** | `EnableExperimentalSindarDungeonWarp = false` | .3 copied normal-Guild selection, cancellation, native entry/movement, return API, fence and native save/reload passed | Return still privately initiated; no safe destination-backed person sprite. Added dungeon actors stay unavailable |
 
-The current DLL SHA256 is `B76D15AAA1D4CB37A09A7BF4E55D4537768999A5CDC9FAB09AECDD7BB6C80DF4`.
-Generate a separate combined campaign proposal with `tools/prepare-homecoming.ps1`;
-read [the exact evidence and pending acceptance](docs/OPERATION-HOMECOMING.md) first.
+The development DLL SHA256 is `6F7A428BB11EA90985584000F76C59B2F94D267861EACA4DB250839A5BAF4D78`.
+Generate a separate profile with `tools/prepare-dunan-ascension.ps1`.
+See [build evidence](docs/DUNAN-ASCENSION.md) before installation.
 S2Tower's DLL/artwork are **not bundled**; download them from their author.
 Compatibility accepts only the reviewed complete package and exact shared hook
 methods with debug options off. The Guild now distinguishes the real Sajah
@@ -78,7 +86,7 @@ representative dungeon/save loop passed; see the staircase follow-up.
 
 ### Tactical War & Custom Skirmishes
 - **Original Story-War Overhaul** (unit profiles, tactical AI, specializations, maneuvers, and audited objectives).
-- **Army Training & 10 Custom Skirmishes (I–X):** Replayable native drills plus 10 custom escalating war skirmishes (up to *Skirmish X: Dunan Finale*, `6,000` Potch & `+8` Commendations) under private flag-forking, automatic `sub_to_leader` restoration, and save-fence protection.
+- **Army Command** offers four drills and ten objective contracts on three stock war sources. Hold the Fort, break through an escort screen or take on the Dunan Grand Trial. Army progression affects eligible in-battle copies, including those in story wars.
 - **Permanent Army Progression:** 5 Commander Ranks (*Recruit → Marshal*), **Vanguard / Bulwark / Tactician** Doctrines, **Allied War Stances**, **War Mutators** (*Blood Moon*, *Iron Attrition*), **Drill Directives**, **War Unit Synergy Pairs**, and **Live War Command Bar**.
 
 ---
@@ -90,7 +98,7 @@ representative dungeon/save loop passed; see the staircase follow-up.
 | `F2` | Toggle **Clean HUD Mode** (hide/restore corner tactical pill & War Command Bar) |
 | `F3` | Toggle **Reforged 4.0 Quick Guide + Active Field Bounty** card |
 | `F4` | Toggle **Battle Tactical Scanner** (enemy names, levels, weaknesses, `[BRK]` stacks) + **Party Buff Strip** |
-| `F5` | Cycle **Hunter's Bestiary → 15 Dunan Honors → Commander's Dossier → Off** |
+| `F5` | Cycle **Hunter's Bestiary → 15 Dunan Honors → Commander's Dossier → Treasures → Off** |
 | `F6` | Accept Local Field Hunt contract |
 | `← / →` | Fast page-flip inside Castle Guild menus |
 
@@ -105,7 +113,7 @@ representative dungeon/save loop passed; see the staircase follow-up.
 │   ├── Bosses/         # Story-boss tactics, profiles & legendary boss guards
 │   ├── War/            # Tactical war overhaul, AI, Army Training, Skirmishes & save fence
 │   ├── Progression/    # Army Progression ledger, ranks, doctrines, Castle Upgrades, Bestiary & Honors
-│   ├── Guild/          # Castle Guild 4-NPC hub, menu navigation & presentation
+│   ├── Guild/          # Castle Guild headquarters, menu navigation & presentation
 │   ├── Hall/           # Hall of Echoes rematches, Nightmare tiers & Luca gauntlet
 │   ├── Hunts/          # Hunt Guild contracts, sessions & tactical HUD/overlay renderer
 │   ├── Probes/         # Native/component diagnostic probes
@@ -128,6 +136,9 @@ Requires the supported Windows Steam build with BepInEx 6 IL2CPP x64 (see [BUILD
 ./build.ps1
 
 # Generate a staged configuration profile (never touches Steam or saves)
+./tools/prepare-dunan-ascension.ps1 -OutputDirectory .\staging-dunan
+
+# Earlier profiles
 ./tools/prepare-fresh-campaign.ps1 -OutputDirectory .\staging-fresh
 ./tools/prepare-full-content.ps1   -OutputDirectory .\staging-full
 ./tools/prepare-v156-playtest.ps1  -OutputDirectory .\staging-v156

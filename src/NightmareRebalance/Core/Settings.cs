@@ -30,6 +30,7 @@ internal sealed class Settings
     internal readonly ConfigEntry<bool> UnlockAllBosses;
     internal readonly ConfigEntry<string> LucaPartyDraft;
     internal readonly ConfigFile PreferenceFile;
+    internal readonly ConfigEntry<bool> EnableDunanExpeditions;
     internal readonly ConfigEntry<bool> EnableReforgedTreasures, EnableRegionalTreasureTables, EnableApexTreasureBonuses, EnableBestiaryTreasureDiscovery, EnableRareTreasureNotifications;
     internal readonly ConfigEntry<double> TreasureDropRateMultiplier, RareTreasureWeightMultiplier, ExceptionalTreasureWeightMultiplier;
     internal readonly ConfigEntry<bool> EnableNightmareEchoes, EnableNightmareStoneRewards;
@@ -37,6 +38,7 @@ internal sealed class Settings
     internal Settings(ConfigFile config)
     {
         PreferenceFile=config;
+        EnableDunanExpeditions=config.Bind("Castle Guild",nameof(EnableDunanExpeditions),false,"Optional regional expeditions and earned supply-line requisitions. Uses verified walking victories and actual treasure discoveries, with existing campaign-associated persistence.");
         EnableReforgedTreasures=config.Bind("Reforged Treasures",nameof(EnableReforgedTreasures),false,"Optional ordinary walking-victory treasure; preserves native and specialized loot priority.");
         EnableRegionalTreasureTables=config.Bind("Reforged Treasures",nameof(EnableRegionalTreasureTables),true,"Use source-audited regional monster tables. OFF retains native rewards without a generic replacement.");
         EnableApexTreasureBonuses=config.Bind("Reforged Treasures",nameof(EnableApexTreasureBonuses),true,"Apex Rare/Exceptional weight x1.5; Golden/Nemesis x2. One opportunity per eligible victory, not per enemy.");

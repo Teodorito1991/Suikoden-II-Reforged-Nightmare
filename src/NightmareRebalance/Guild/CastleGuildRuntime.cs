@@ -238,10 +238,7 @@ internal static class CastleGuildRuntime
   Modal=true;
   Menu.EchoCount = HallTrialCatalogue.Entries.Length+1;
   Menu.SpoilerRow=HallTrialCatalogue.Entries.Length;
-  Menu.ArmyRosterCount = Math.Max(1, ArmyProgressionRuntime.RosterSnapshot().Length);
-  Menu.PartyMasteryCount = Math.Max(1, ArmyProgressionRuntime.PartyMasterySnapshot().Length);
-  Menu.TreasureRowCount = Math.Max(1,TreasureRuntime.KnownProfiles().Length);
-  Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
+  RefreshMenuCounts();
   if(ActiveNpc is CastleNpcRole.TowerKeeper or CastleNpcRole.FieldScout or CastleNpcRole.WarChronicler or CastleNpcRole.SuperbossSeer)
   {
    CastleDialogueScripts.PortalIntegrationEnabled = SindarPortalRuntime.Available;
@@ -285,19 +282,17 @@ internal static class CastleGuildRuntime
   if(cancel)
   {
     PlayGuildAudio(Plugin.Options.GuildAudioCancelId.Value);
+    if(Menu.Page==GuildPage.Expeditions&&ExpeditionRuntime.Back()){Menu.OpenDirect(GuildPage.Expeditions,HuntRuntime.BrowseOrder.Length);RefreshMenuCounts();e.EventPlayerDisp(false);return false;}
     if(Menu.Page==GuildPage.LucaParties)HallLucaSession.Cancel();
    if(!Menu.Back())Close(true);
    e.EventPlayerDisp(false);
    return false;
   }
-  string restriction=Menu.Page==GuildPage.Training&&Menu.Focus<GuildMenuNavigation.TrainingDrillCount?TrainingWar.Unavailable((TrainingWar.Drill)Menu.Focus):"";
+  string restriction=Menu.Page==GuildPage.Training&&Menu.Focus<GuildMenuNavigation.TrainingDrillCount?TrainingWar.Unavailable((TrainingWar.Drill)Menu.TrainingDrillAt(Menu.Focus)):"";
   if(decide&&Menu.ConfirmReleased&&restriction.Length!=0)Status=restriction;
   if(decide&&Menu.ConfirmReleased&&Menu.Page==GuildPage.Echoes&&!HallAvailability.CanSelect(Menu.Focus))
    Status=HallAvailability.Reason(Menu.Focus);
-  Menu.ArmyRosterCount = Math.Max(1, ArmyProgressionRuntime.RosterSnapshot().Length);
-  Menu.PartyMasteryCount = Math.Max(1, ArmyProgressionRuntime.PartyMasterySnapshot().Length);
-  Menu.TreasureRowCount = Math.Max(1,TreasureRuntime.KnownProfiles().Length);
-  Menu.TowerRowCount = TowerOfDunanRuntime.PendingRelicDraft ? TowerOfDunanRuntime.DraftChoices.Length : 2;
+
   var prevPage=Menu.Page;
   var choice=Menu.Confirm(decide,Held(GRInputManager.Type.Decide),Quest.State,restriction.Length==0
       ,HallFirstContact.Available && HallAvailability.CanSelect(Menu.Page==GuildPage.EchoDifficulty?Menu.Echo:Menu.Focus),
@@ -321,14 +316,36 @@ internal static class CastleGuildRuntime
    GuildChoice.ExportChronicle => ExportCampaignChronicle(),
    GuildChoice.OpenSecrets => OpenMainSecrets(),
    GuildChoice.TowerAction => HandleTowerAction(Menu.Focus),
-   GuildChoice.BuyQuartermaster => BuyQuartermasterItem(Menu.Focus),
+   GuildChoice.BuyQuartermaster => BuyQuartermasterItem(Menu.PurchaseIndex),
+   GuildChoice.ExpeditionAction => ExpeditionAction(),
    GuildChoice.Report => ReportContract(),
    GuildChoice.Withdraw => WithdrawContract(),
    GuildChoice.Leave => true,
    _ => false
   };
   if(leave)Close(true);
+  else if(choice!=GuildChoice.None||Menu.Page!=prevPage)RefreshMenuCounts();
   e.EventPlayerDisp(false);return false;
+ }
+ // Lists cannot gain members while this modal owns the field. Refresh on opening
+ // or a deliberate action, not through repeated native roster sorting every tick.
+ static void RefreshMenuCounts()
+ {
+  Menu.ArmyRosterCount=Math.Max(1,ArmyProgressionRuntime.RosterSnapshot().Length);
+  Menu.PartyMasteryCount=Math.Max(1,ArmyProgressionRuntime.PartyMasterySnapshot().Length);
+  var known=TreasureRuntime.KnownProfiles();
+  string Region(TreasureProfile p)=>TreasureRuntime.Catalogue.Regions.Single(r=>r.TableId==p.TableId).Name;
+  Menu.TreasureRegions=known.Select(Region).Distinct(StringComparer.Ordinal).OrderBy(n=>n,StringComparer.Ordinal).ToArray();
+  Menu.TreasureRowCount=Math.Max(1,known.Count(p=>Menu.TreasureRegion.Length==0||Region(p)==Menu.TreasureRegion));
+  Menu.TowerRowCount=TowerOfDunanRuntime.PendingRelicDraft?TowerOfDunanRuntime.DraftChoices.Length:2;
+  Menu.ExpeditionRowCount=ExpeditionRuntime.RowCount;
+ }
+ static bool ExpeditionAction()
+ {
+  bool leave=ExpeditionRuntime.Choose(Menu.Focus,out var message);
+  if(message.Length!=0)Status=message;
+  if(!leave)Menu.OpenDirect(GuildPage.Expeditions,HuntRuntime.BrowseOrder.Length);
+  return leave;
  }
  // Main-hub access is independent of expanded/decorative room NPC settings.
  static bool OpenMainSecrets()

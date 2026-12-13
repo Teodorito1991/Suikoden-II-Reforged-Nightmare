@@ -93,9 +93,11 @@ internal static class NightmareReworkRules
 
     internal static double BattleFatigueMultiplier(int turn, ZoneHazard hazard)
     {
-        int startTurn = hazard == ZoneHazard.BloodMist ? 4 : 6;
+        // Endurance pressure must not multiply a phase/charge spike into an
+        // unavoidable late-fight wipe. Blood Mist still escalates two turns sooner.
+        int startTurn = hazard == ZoneHazard.BloodMist ? 6 : 8;
         if (turn < startTurn) return 1.0;
-        return Math.Min(1.60, 1.0 + (turn - startTurn + 1) * 0.06);
+        return Math.Min(1.30, 1.0 + ((long)turn - startTurn + 1) * 0.04);
     }
 
     internal static int ApplyShieldAndStaggerDamage(int damage, int shields, bool staggered)

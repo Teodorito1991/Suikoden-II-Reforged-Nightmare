@@ -10,47 +10,29 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  bool smokeExitRequested,smokeCapturePending;
  int smokeCaptureFrame;
  HuntDefinition? fieldOffer;
+ long warSummaryAt=-1000;string warObjective="",warProgress="";
  int smokeScreen,smokePaints;
+ int smokeGuiCalls,smokeLayouts,smokeRepaints;long smokeDiagnosticAt=-1;
  long nextCaptureAt=-1;
  static readonly (GuildPage Page,int Focus,int Drill,string File,bool FieldOffer)[] SmokeScreens =
  {
-  (GuildPage.Services,0,0,"01-services.png",false),
-  (GuildPage.Services,7,0,"34-specialist-services.png",false),
-  (GuildPage.Codex,7,0,"35-tower-access.png",false),
-  (GuildPage.Quartermaster,8,0,"36-quartermaster-supplies.png",false),
-  (GuildPage.TreasureJournal,0,0,"37-treasure-bestiary.png",false),
-  (GuildPage.Hunts,2,0,"02-hunt-sun-king.png",false),
-  (GuildPage.Hunts,3,0,"03-hunt-dreamer.png",false),
-  (GuildPage.Hunts,6,0,"04-hunt-thornwake.png",false),
-  (GuildPage.Hunts,0,0,"09-patrol-contracts.png",false),
-  (GuildPage.Hunts,9,0,"10-grand-trials.png",false),
-  (GuildPage.Training,2,0,"05-army-training.png",false),
-  (GuildPage.Difficulty,0,2,"06-standard.png",false),
-  (GuildPage.Difficulty,1,2,"07-veteran.png",false),
-  (GuildPage.Status,0,0,"08-guild-status.png",false),
-  (GuildPage.Services,0,0,"11-field-contract.png",true),
-  (GuildPage.Strategy,0,0,"12-party-strategy.png",false),
-  (GuildPage.Echoes,0,0,"13-hall-story-locked.png",false),
-  (GuildPage.Echoes,1,0,"14-hall-harpy-memory.png",false),
-  (GuildPage.Echoes,4,0,"15-hall-second-page.png",false),
-  (GuildPage.Echoes,5,0,"16-hall-stone-golem.png",false),
-  (GuildPage.Echoes,6,0,"17-hall-abomination.png",false),
-  (GuildPage.Echoes,7,0,"18-hall-worm.png",false),
-  (GuildPage.EchoDifficulty,0,5,"19-original-tier.png",false),
-  (GuildPage.EchoDifficulty,1,5,"20-nightmare-golem.png",false),
-  (GuildPage.EchoDifficulty,1,6,"21-nightmare-abomination.png",false),
-  (GuildPage.EchoDifficulty,1,2,"22-nightmare-wolf.png",false),
-  (GuildPage.Echoes,8,0,"23-bone-dragon.png",false),
-  (GuildPage.Echoes,10,0,"24-neclord-final.png",false),
-  (GuildPage.Echoes,11,0,"25-lucia-retinue.png",false),
-  (GuildPage.Echoes,14,0,"26-seed-culgan.png",false),
-  (GuildPage.Echoes,16,0,"27-mist-shade.png",false),
-  (GuildPage.EchoDifficulty,1,14,"28-nightmare-commanders.png",false),
-  (GuildPage.EchoDifficulty,1,0,"29-nightmare-rat.png",false),
-  (GuildPage.EchoDifficulty,1,10,"30-nightmare-neclord.png",false),
-  (GuildPage.Echoes,17,0,"31-lucia-castle.png",false),
-  (GuildPage.Echoes,18,0,"32-rowd-patrol.png",false),
-  (GuildPage.EchoDifficulty,1,18,"33-nightmare-rowd.png",false)
+  (GuildPage.Services,1,0,"01-command-center.png",false),
+  (GuildPage.ArmyCommand,0,0,"02-army-command.png",false),
+  (GuildPage.Training,2,0,"03-native-drills.png",false),
+  (GuildPage.Training,1,6,"04-custom-skirmishes.png",false),
+  (GuildPage.Difficulty,0,7,"05-scenario-standard.png",false),
+  (GuildPage.Difficulty,1,7,"06-scenario-veteran.png",false),
+  (GuildPage.Quartermaster,0,0,"07-quartermaster-supplies.png",false),
+  (GuildPage.CastleDevelopment,0,0,"08-castle-development.png",false),
+  (GuildPage.PurchaseConfirm,0,0,"09-confirm-exchange.png",false),
+  (GuildPage.Hunts,2,0,"10-hunt-contract.png",false),
+  (GuildPage.Echoes,0,0,"11-hall-locked.png",false),
+  (GuildPage.EchoDifficulty,1,5,"12-hall-nightmare.png",false),
+  (GuildPage.TreasureRegions,1,0,"13-hunting-grounds.png",false),
+  (GuildPage.TreasureJournal,0,0,"14-treasure-journal.png",false),
+  (GuildPage.Status,0,0,"15-contract-report.png",false),
+  (GuildPage.Codex,7,0,"16-archives.png",false),
+  (GuildPage.Expeditions,2,0,"17-expedition-board.png",false)
  };
  [DllImport("user32.dll")]static extern short GetAsyncKeyState(int key);
  [DllImport("user32.dll")]static extern IntPtr GetForegroundWindow();
@@ -109,12 +91,28 @@ public sealed class HuntGuildOverlay:MonoBehaviour
   if(smokeExitRequested)return;
   try
   {
-   if(faulted||GuildVisualResources.Failed||timer.ElapsedMilliseconds>10000+SmokeScreens.Length*1100)
-    throw new InvalidOperationException($"Preview incomplete: {smokePaints} repaint passes, {smokeScreen}/{SmokeScreens.Length} screenshots queued. Run on a separate Windows desktop with a visible game surface.");
+   // An inactive desktop can tick Update without presenting GUI repaint events.
+   // Keep the copied graphics process running in background, and distinguish
+   // resource readiness from a render surface that never repaints.
+   Application.runInBackground=true;
+   if(timer.ElapsedMilliseconds-smokeDiagnosticAt>=10000)
+   {
+    smokeDiagnosticAt=timer.ElapsedMilliseconds;
+    Plugin.Logger.LogInfo($"Guild preview state: GUI={smokeGuiCalls}, layout={smokeLayouts}, repaint={smokeRepaints}, captures={smokeScreen}, next={nextCaptureAt}, ready={GuildVisualResources.Ready}, enabled={enabled}, active={gameObject.activeInHierarchy}, GUILayout={useGUILayout}.");
+   }
+   if(faulted||GuildVisualResources.Failed||timer.ElapsedMilliseconds>(nextCaptureAt<0?90000:120000))
+    throw new InvalidOperationException($"Preview incomplete: GUI={smokeGuiCalls}/layout={smokeLayouts}/repaint={smokeRepaints}; {smokePaints} drawn passes, {smokeScreen}/{SmokeScreens.Length} captures, resourcesReady={GuildVisualResources.Ready}, scene={UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}.");
    if(nextCaptureAt<0&&timer.ElapsedMilliseconds>=3000&&
        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="Main"&&
        GuildVisualResources.Poll()&&GuildVisualResources.Ready)
    {
+    // The launcher can reapply its saved display mode after processing Unity's
+    // command line. Select the requested copied-preview framebuffer only after
+    // its original assets are ready; never alter a production session's mode.
+    var arguments=Environment.GetCommandLineArgs();
+    int Requested(string flag,int fallback){int i=Array.IndexOf(arguments,flag);return i>=0&&i+1<arguments.Length&&int.TryParse(arguments[i+1],out int value)&&value is >=480 and <=7680?value:fallback;}
+    int width=Requested("-screen-width",Screen.width),height=Requested("-screen-height",Screen.height);
+    if(width!=Screen.width||height!=Screen.height)Screen.SetResolution(width,height,FullScreenMode.Windowed);
     Directory.CreateDirectory(HuntGuildRuntime.CaptureDirectory!);
     nextCaptureAt=timer.ElapsedMilliseconds+2000;
    }
@@ -210,36 +208,38 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  }
  static readonly GuildMenuRow[] Services =
  {
-  new("Hunt Contracts", "Choose a quarry"),
-  new("Army Training", "Replay an original battle"),
-  new("Guild Status", "Review your contract"),
-  new("Party Strategy", "Review Star Bonds"),
-  new("Hall of Echoes", "Unavailable in development"),
-  new("Tactician's Codex", "Talents, Tower and war records"),
-  new("Quartermaster", "Upgrades and supplies"),
-  new("Sindar & Secret Trials", "Logical Spire and optional challenges"),
+  new("Hunt Contracts", "Quarries and Guild reports"),
+  new("Army Command", "Drills, skirmishes and officers"),
+  new("Guild Status", "Report or withdraw your contract"),
+  new("Party Strategy", "Recruits, runes and Star Bonds"),
+  new("Hall of Echoes", "Original and Nightmare memories"),
+  new("Archives", "Talents, Honors and treasures"),
+  new("Quartermaster", "Supplies, runes and growth stones"),
+  new("Secret Trials", "Spire and optional challenges"),
+  new("Castle Development", "Permanent army improvements"),
+  new("Expeditions", "Discover the world beyond the castle"),
   new("Leave", "Return to the castle")
  };
-
- static readonly GuildMenuRow[] Drills =
+ static readonly GuildMenuRow[] Drills = new[]
  {
-  new("War 1", "Mercenary Fort skirmish"),
-  new("Fort Defense", "Hold the fort (War 2)"),
-  new("Commander Rout", "War 1 · No turn limit"),
-  new("War 3", "Battle of Muse"),
-  new("War 6", "Kiba's Vanguard"),
-  new("War 13", "Rockaxe Front"),
-  new("Skirmish I: Crimson", "Custom War · +2 Commendations"),
-  new("Skirmish II: Siege", "Custom War · +3 Commendations"),
-  new("Skirmish III: Grand", "Custom War · +4 Commendations"),
-  new("Skirmish IV: Blitz", "Custom War · +4 Commendations"),
-  new("Skirmish V: Nightmare", "Custom War · +5 Commendations"),
-  new("Skirmish VI: Iron", "Custom War · +4 Commendations"),
-  new("Skirmish VII: Bastion", "Custom War · +5 Commendations"),
-  new("Skirmish VIII: Apex", "Custom War · +6 Commendations"),
-  new("Skirmish IX: Blades", "Custom War · +6 Commendations"),
-  new("Skirmish X: Finale", "Custom War · +8 Commendations")
- };
+  new GuildMenuRow("War 1", "Introductory native drill"),
+  new GuildMenuRow("Fort Defense", "Mercenary Fortress · War 2"),
+  new GuildMenuRow("Commander Rout", "War 1 · full allied control"),
+  new GuildMenuRow("War 3", "Muse battlefield"),
+  new GuildMenuRow("War 6", "Historical extended scenario"),
+  new GuildMenuRow("War 13", "Historical extended scenario")
+ }.Concat(Reforged2Rules.Skirmishes.Select(s=>new GuildMenuRow(s.Name,s.Subtitle))).ToArray();
+ GuildMenuView? cachedMenuView;GuildPage cachedPage;int cachedFocus,cachedDrill;bool cachedPreview,cachedDeveloper;string cachedStatus="";long cachedMenuAt=-1000;
+ [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp]
+ GuildMenuView MenuView(GuildPage page,int focus,int drill,bool preview,bool developer)
+ {
+  // Layout and Repaint share this model. Native menu input is handled separately;
+  // a focus/page/status change invalidates immediately, idle metrics at 150 ms.
+  string stamp=CastleGuildRuntime.Status;
+  if(page!=GuildPage.LucaParties&&cachedMenuView!=null&&cachedPage==page&&cachedFocus==focus&&cachedDrill==drill&&cachedPreview==preview&&cachedDeveloper==developer&&cachedStatus==stamp&&timer.ElapsedMilliseconds-cachedMenuAt<150)return cachedMenuView;
+  cachedPage=page;cachedFocus=focus;cachedDrill=drill;cachedPreview=preview;cachedDeveloper=developer;cachedStatus=stamp;cachedMenuAt=timer.ElapsedMilliseconds;
+  return cachedMenuView=Model(page,focus,drill,preview,developer);
+ }
 
  [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp]
  GuildMenuView Model(GuildPage page, int focus, int drillIndex, bool preview, bool developer)
@@ -249,19 +249,52 @@ public sealed class HuntGuildOverlay:MonoBehaviour
   if(!preview && (ArmyProgressionRuntime.Enabled || ArmyProgressionRuntime.SynergyEnabled) && ArmyProgressionRuntime.PersistenceNotice.Length!=0)
    status=ArmyProgressionRuntime.PersistenceNotice;
   string back = developer ? "F10 closes" : page == GuildPage.Services ? "Close" : "Back";
+  if(page==GuildPage.Expeditions)return ExpeditionRuntime.View(focus,preview,status,back);
   if (developer) status = HuntGuildRuntime.Message;
 
   if (page == GuildPage.Services)
   {
-   var rows = Services;
-   if (preview || !developer && HallFirstContact.Available)
-   {
-    rows = Services.ToArray();
-    rows[4] = new GuildMenuRow("Hall of Echoes", "Choose a boss rematch");
-   }
-   var row = rows[focus];
-   return GuildRebornScreen.Paginate(new("SERVICES", rows, focus, row.Title, "", row.Note,
-       "", "", status, focus == Services.Length-1 ? "Leave" : "Open", back, preview), pageSize:6);
+   focus=Math.Clamp(focus,0,Services.Length-1);
+   var ledger=ArmyProgressionRuntime.Current;
+   var rank=Reforged2Rules.HunterRankForClears(ledger.HuntsCompleted);
+   var row=Services[focus];
+   string contract=preview?"Sun King's Retinue · awaiting report":CastleGuildRuntime.QuestSummary;
+   string note=row.Note;
+   if(focus==4&&!preview&&!HallFirstContact.Available)note="Hall is disabled in this configuration.";
+   return new("COMMAND CENTER",Services,focus,row.Title,
+       $"{Reforged2Rules.HunterRankTitle(rank)} · {ledger.Commendations} Commendations",
+       note+"\n\n"+contract,
+       $"{ledger.Commanders.Count} commanders · {ledger.CastleUpgrades?.Count??0}/{Reforged2Rules.CastleUpgrades.Length} castle upgrades",
+       $"Hunts reported: {ledger.HuntsCompleted}\nHall records: {ledger.HallRecords?.Count??0} · Save normally to keep progress.",
+       status,focus==Services.Length-1?"Leave":"Open",back,preview,GuildMenuNavigation.Breadcrumb(page),Layout:GuildLayout.CommandCenter);
+  }
+  if(page==GuildPage.ArmyCommand)
+  {
+   var led=ArmyProgressionRuntime.Current;
+   var rows=new[]{
+    new GuildMenuRow("Native Drills","Four original scenario exercises"),
+    new GuildMenuRow("Custom Skirmishes","Ten objectives · original battlefields"),
+    new GuildMenuRow("Commander Roster",$"{led.Commanders.Count} officers · XP and doctrines"),
+    new GuildMenuRow("War Squads","Branches and officer synergies"),
+    new GuildMenuRow("Army Stance",Reforged2Rules.StanceTitle(ArmyProgressionRuntime.ActiveStance)),
+    new GuildMenuRow("Drill Directive",ArmyProgressionRules.DirectiveTitle(ArmyProgressionRuntime.ActiveDirective)),
+    new GuildMenuRow("Battle Conditions",Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)),
+    new GuildMenuRow("Campaign Chronicle","Export your current army record")};
+   focus=Math.Clamp(focus,0,rows.Length-1);
+   string desc=focus switch{
+    0=>"Train on completed story battlefields using their original armies. Standard and supported Veteran tactics are selectable before entry.",
+    1=>"Choose a defined tactical objective on an original War 1, 2 or 3 battlefield. Native movement, attacks, commands and graphics remain in charge.",
+    2=>"Inspect earned commander XP, next-rank progress and doctrine choices. Compatible original story wars reuse earned commander improvements.",
+    3=>"Review known officers and choose supported training branches. Original scenario forces are retained; this does not invent recruited commanders or replace story-war parties.",
+    4=>Reforged2Rules.StanceDescription(ArmyProgressionRuntime.ActiveStance),
+    5=>ArmyProgressionRules.DirectiveDescription(ArmyProgressionRuntime.ActiveDirective),
+    6=>Reforged2Rules.MutatorDescription(ArmyProgressionRuntime.ActiveMutator),
+    _=>"Export a readable chronicle of this campaign's earned progress. No original save or campaign event is changed by the export."};
+   string act=focus switch{4=>"Cycle stance",5=>"Cycle directive",6=>"Cycle condition",7=>"Export",_=>"Open"};
+   return GuildRebornScreen.Paginate(new("ARMY COMMAND",rows,focus,rows[focus].Title,
+       $"{led.TotalDrillsWon} drills won · {led.Commendations} Commendations",desc,
+       "Earn XP and Commendations through qualifying completed objectives.",
+       "Original recruitment, battlefield access and training safety guards still apply.",status,act,back,preview));
   }
 
   if(page==GuildPage.LucaParties)return HallLucaSession.View(focus);
@@ -375,10 +408,10 @@ public sealed class HuntGuildOverlay:MonoBehaviour
    if (roster.Length == 0)
    {
     return new("COMMANDER ROSTER", new[] { new GuildMenuRow("No veterans yet", ArmyProgressionRuntime.Enabled ? "Complete a drill" : "Disabled in settings") }, 0,
-        "Army Progression", ArmyProgressionRuntime.Enabled ? "Ready" : "EnableArmyProgression = false",
+        "Army Progression", ArmyProgressionRuntime.Enabled ? "Ready" : "Progression disabled",
         "Allied commanders earn persistent XP from qualifying Army Training victories and Hall Nightmare clears.",
         "Ranks: Recruit -> Lieutenant (100) -> Captain (250) -> General (500) -> Marshal (900).",
-        "Stored in a content-addressed save-bound ledger. Native save files are untouched.",
+        "Save normally to retain earned progress; loading an earlier save restores its corresponding army.",
         status, "Back", back, preview);
    }
    focus = Math.Clamp(focus, 0, roster.Length - 1);
@@ -392,18 +425,34 @@ public sealed class HuntGuildOverlay:MonoBehaviour
    int nextXp = ArmyProgressionRules.NextRankXp(selRank);
    int floorXp = ArmyProgressionRules.RankThresholds[(int)selRank];
    float progressFrac = selRank == ArmyRank.Marshal ? 1f : Math.Clamp((float)(sel.Xp - floorXp) / Math.Max(1, nextXp - floorXp), 0f, 1f);
-   string nextNote = selRank == ArmyRank.Marshal ? "Maximum rank reached" : $"Next rank at {nextXp} XP";
    return GuildRebornScreen.Paginate(new("COMMANDER ROSTER", rows, focus, sel.Name,
-       $"{ArmyProgressionRules.RankTitle(selRank)}  ·  {sel.Xp} XP ({nextNote})",
-       $"Doctrine: {ArmyProgressionRules.DoctrineTitle(sel.Doctrine)}\n{ArmyProgressionRules.DoctrineDescription(sel.Doctrine)}",
+       ArmyProgressionRules.PromotionSummary(sel),
+       $"Active rank: {ArmyProgressionRules.RankBenefits(selRank)}\nDoctrine: {ArmyProgressionRules.DoctrineTitle(sel.Doctrine)} · {ArmyProgressionRules.DoctrineDescription(sel.Doctrine)}",
        $"Drills won: {sel.DrillsWon}   Story wars: {sel.StoryWarsWon}   Nightmare clears: {sel.NightmareClears}",
        "Confirm cycles Doctrine (None / Vanguard / Bulwark / Tactician). Save at an inn or orb to bind progress.",
        status, "Cycle Doctrine", back, preview, GuildMenuNavigation.Breadcrumb(page), progressFrac));
   }
 
+  if(page==GuildPage.TreasureRegions)
+  {
+   var profiles=preview?TreasureRuntime.Catalogue.Profiles:TreasureRuntime.KnownProfiles();
+   string Habitat(TreasureProfile p)=>TreasureRuntime.Catalogue.Regions.Single(r=>r.TableId==p.TableId).Name;
+   var groups=profiles.GroupBy(Habitat).OrderBy(g=>g.Key,StringComparer.Ordinal).ToArray();
+   if(groups.Length==0)return new("HUNTING GROUNDS",new[]{new GuildMenuRow("No habitats recorded","Win an ordinary walking battle")},0,"Hunter's Atlas","Regional treasure discoveries",
+       "Ordinary victories record the monsters in each habitat. Unknown treasure names remain concealed until an owned native reward is actually received.","Four rarity bands · native loot keeps priority","No travel or story access is unlocked by this atlas.",status,"Browse",back,preview);
+   focus=Math.Clamp(focus,0,groups.Length-1);var chosen=groups[focus];
+   int total=chosen.Sum(p=>p.Rewards.SelectMany(a=>a).Distinct().Count());
+   int known=chosen.Sum(p=>p.Rewards.SelectMany(a=>a).Distinct().Count(id=>ArmyProgressionRuntime.TreasureSnapshot(p.Key).Obtained.Contains(id)));
+   var rows=groups.Select(g=>new GuildMenuRow(g.Key,$"{g.Count()} monster records")).ToArray();
+   return GuildRebornScreen.Paginate(new("HUNTING GROUNDS",rows,focus,chosen.Key,"Hunter's Atlas · regional journal",
+       $"{chosen.Count()} encountered monster records in this habitat. Browse their known combat hints, defeat counts and treasure discoveries.",
+       $"Treasures discovered: {known}/{total}","Confirm to browse this region. Unobtained items remain ???; story access still controls travel.",status,"Browse monsters",back,preview));
+  }
+
   if(page==GuildPage.TreasureJournal)
   {
-   var profiles=preview?TreasureRuntime.Catalogue.Profiles.Take(5).ToArray():TreasureRuntime.KnownProfiles();
+   var profiles=preview?TreasureRuntime.Catalogue.Profiles.Take(6).ToArray():TreasureRuntime.KnownProfiles()
+       .Where(p=>CastleGuildRuntime.Menu.TreasureRegion.Length==0||TreasureRuntime.Catalogue.Regions.Single(r=>r.TableId==p.TableId).Name==CastleGuildRuntime.Menu.TreasureRegion).ToArray();
    if(profiles.Length==0)return new("TREASURE BESTIARY",new[]{new GuildMenuRow("No regional records yet","Win ordinary walking battles")},0,"Hunter's Treasure Journal","Discover treasures through exploration",
        !TreasureRuntime.Enabled?"Reforged Treasures is disabled. Select the Homecoming profile or enable the module and its Regional Treasure Tables option.":!TreasureRuntime.DiscoveryEnabled?"Treasure discovery tracking is disabled. Enable Bestiary Treasure Discovery to record habitats and obtained items.":"Defeat ordinary monsters to record their habitats and possible treasures. Item identities remain ??? until you actually receive them.",
        "Common · Uncommon · Rare · Exceptional","Native drops take priority. Save normally to retain discoveries.",status,"Browse",back,preview);
@@ -419,39 +468,32 @@ public sealed class HuntGuildOverlay:MonoBehaviour
        $"Treasures discovered: {known}/{total} · {profile.Theme}",
        $"{weak}. One weighted offer after eligible wins with no native drop; inventory acceptance required.",status,"Browse",back,preview));
   }
-  if (page == GuildPage.Quartermaster)
+  if(page is GuildPage.Quartermaster or GuildPage.CastleDevelopment or GuildPage.PurchaseConfirm)
   {
-   var upgrades = Reforged2Rules.CastleUpgrades;
-   var stock = Reforged2Rules.QuartermasterStock;
-   int total = upgrades.Length + stock.Length;
-   focus = Math.Clamp(focus, 0, total - 1);
-   int balance = ArmyProgressionRuntime.Current.Commendations;
-   var qRows = upgrades.Select(u =>
-   {
-    bool owned = ArmyProgressionRuntime.HasUpgrade(u.Id);
-    return new GuildMenuRow(u.Name, owned ? "OWNED · Active" : balance >= u.CostCommendations ? $"{u.CostCommendations} Comm. · Unlock" : $"{u.CostCommendations} Comm. · Locked");
-   }).Concat(stock.Select(o => new GuildMenuRow(o.Name,
-       balance >= o.CostCommendations ? $"{o.CostCommendations} Comm. · Ready" : $"{o.CostCommendations} Comm. · Locked"))).ToArray();
-   if (focus < upgrades.Length)
-   {
-    var u = upgrades[focus];
-    bool owned = ArmyProgressionRuntime.HasUpgrade(u.Id);
-    bool canAfford = !owned && balance >= u.CostCommendations;
-    return GuildRebornScreen.Paginate(new("QUARTERMASTER", qRows, focus, u.Name,
-        $"Permanent Castle Upgrade  ·  Balance: {balance} Commendation(s)",
-        u.Description,
-        owned ? "Already Unlocked (Active across all battles)" : $"Cost: {u.CostCommendations} Dunan Commendation(s)",
-        $"Supplies begin on page {upgrades.Length/GuildRebornScreen.RowsPerPage+1} (Left/Right: pages). Save at an inn or orb after purchasing.",
-        status, owned ? "Owned" : canAfford ? "Unlock Upgrade" : "Insufficient", back, preview));
-   }
-   var sel = stock[focus - upgrades.Length];
-   bool canAffordItem = balance >= sel.CostCommendations;
-   return GuildRebornScreen.Paginate(new("QUARTERMASTER", qRows, focus, sel.Name,
-       $"{sel.Category}  ·  Balance: {balance} Commendation(s)",
-       sel.Description,
-       $"Cost: {sel.CostCommendations} Dunan Commendation(s)",
-       "Earn Commendations from Hunts, Skirmishes, Apex Packs, Bestiary Milestones, and Field Bounties.",
-       status, canAffordItem ? "Exchange" : "Insufficient", back, preview));
+   var upgrades=Reforged2Rules.CastleUpgrades;var stock=Reforged2Rules.QuartermasterStock;
+   bool confirming=page==GuildPage.PurchaseConfirm;
+   int index=confirming?(preview?upgrades.Length:CastleGuildRuntime.Menu.PurchaseIndex):page==GuildPage.CastleDevelopment?focus:upgrades.Length+focus;
+   index=Math.Clamp(index,0,upgrades.Length+stock.Length-1);
+   int balance=ArmyProgressionRuntime.Current.Commendations;
+   bool upgrade=index<upgrades.Length;
+   string name=upgrade?upgrades[index].Name:stock[index-upgrades.Length].Name;
+   string desc=upgrade?upgrades[index].Description:stock[index-upgrades.Length].Description;
+   int cost=upgrade?upgrades[index].CostCommendations:stock[index-upgrades.Length].CostCommendations;
+   bool owned=upgrade&&ArmyProgressionRuntime.HasUpgrade(upgrades[index].Id);
+   int occupied=preview?18:Framework.Singleton<GAME_WORK>.instance?.party_data?.party_item?.Count(i=>i!=null&&i.item_no!=0)??0;
+   int quantity=0;
+   if(!upgrade&&!preview&&HuntGuildRuntime.Items.FirstOrDefault(a=>a.Id==stock[index-upgrades.Length].ItemId) is {} itemAudit&&Framework.Singleton<GAME_WORK>.instance?.party_data?.party_item is {} inventory)
+    quantity=inventory.Count(i=>i!=null&&i.item_no==itemAudit.Number&&((i.use_cnt>>4)&7)==itemAudit.Kind);
+   string capacity=upgrade?"Permanent castle benefit; already-built upgrades cannot be purchased twice.":$"In party bag: {quantity} stack(s) · {occupied}/30 slots occupied. Native item validation and capacity rules apply.";
+   var rows=confirming?new[]{new GuildMenuRow("Keep browsing","No currency spent"),new GuildMenuRow("Confirm exchange",$"{cost} Commendation(s)")}:
+       page==GuildPage.CastleDevelopment?upgrades.Select(u=>new GuildMenuRow(u.Name,ArmyProgressionRuntime.HasUpgrade(u.Id)?"Built · Active":$"{u.CostCommendations} Commendations")).ToArray():
+       stock.Select(o=>new GuildMenuRow(o.Name,$"{o.CostCommendations} Comm. · {o.Category}")).ToArray();
+   focus=Math.Clamp(focus,0,rows.Length-1);
+   string section=confirming?"CONFIRM EXCHANGE":upgrade?"CASTLE DEVELOPMENT":"QUARTERMASTER";
+   string outcome=owned?"Already built · active":balance<cost?$"Need {cost-balance} more Commendation(s)":!upgrade&&occupied>=30?"Bag full · make room before exchange":"Available";
+   return GuildRebornScreen.Paginate(new(section,rows,focus,name,$"Balance: {balance} Dunan Commendations · {outcome}",
+       desc,$"Cost: {cost} Commendation(s)"+(confirming?" · Confirm again to spend":""),capacity+" Save normally to retain the transaction.",
+       status,confirming?(focus==0?"Keep browsing":"Confirm exchange"):"Review exchange",back,preview));
   }
 
   if (page == GuildPage.PartyTalents)
@@ -460,7 +502,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
    if (list.Length == 0)
    {
     return new("PARTY TALENTS", new[] { new GuildMenuRow("No heroes tracked yet", "Win a battle") }, 0,
-        "Party Character Talents (108 Stars)", "Mastery Rank I–V",
+        "Party Talents", "Mastery Rank I–V",
         "Every party member earns Mastery XP from battles and can specialize as a Berserker, Arcanist, Bulwark, or Tactician.",
         "Rank III (250 XP) upgrades every Talent's power tier!",
         "Stored permanently in your save-bound ledger. Native saves stay vanilla.",
@@ -487,7 +529,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
    if (roster.Length == 0)
    {
     return new("WAR SQUADS", new[] { new GuildMenuRow("No commanders enlisted", "Win a drill first") }, 0,
-        "Custom War Squad Branch Builder", "Applies to Custom Skirmishes & Drills",
+        "War Squads", "Training branches and officer synergies",
         "Customize any enlisted commander's unit branch (Infantry / Archer / Magicians) on disposable clones.",
         "War Synergy Pairs: Flik+Viktor · Shu+Apple · Luc+Mazus · Humphrey+Georg",
         "Complete a qualifying Army Training drill to enlist commanders.",
@@ -645,12 +687,13 @@ public sealed class HuntGuildOverlay:MonoBehaviour
         "Requires an open bag slot. Save at an inn or orb to persist your Commendation ledger.", "Open Shop"),
     _ => ("Tactician's Codex", "Dunan War & Guild Overview",
         "View Army Progression records, Hunter Rank, Cross-Theater Synergy morale charges, and active Star Bonds.",
-        "Confirm on Hunt Guild row to cycle Hunt Risk Modifiers.", "No campaign flags or saves are modified.", "Open Codex")
+        "Confirm on Hunt Guild row to cycle Hunt Risk Modifiers.", "Save normally to retain earned progress.", "Open Codex")
    };
    return GuildRebornScreen.Paginate(new("ARMY TRAINING", trainingAllRows, focus, mTitle, mArea, mDesc, mReward, mCond, status, mConfirm, back, preview));
   }
 
-  var drill = (TrainingWar.Drill)(page == GuildPage.Difficulty ? drillIndex : focus);
+  int browseMode=preview?(drillIndex>=6?2:1):CastleGuildRuntime.Menu.TrainingBrowseMode;
+  var drill = (TrainingWar.Drill)(page == GuildPage.Difficulty ? drillIndex : browseMode==2?focus+6:focus);
   string unavailable = preview ? "" : TrainingWar.Unavailable(drill);
   bool veteranAllowed = preview || TrainingWar.VeteranAvailable(drill);
   bool veteran = page == GuildPage.Difficulty && focus == 1;
@@ -673,36 +716,31 @@ public sealed class HuntGuildOverlay:MonoBehaviour
    TrainingWar.Drill.SkirmishDunanFinale => Reforged2Rules.Skirmishes[9].Description,
    _ => "Practice on the original War 1 battlefield. The story timer can end the drill."
   };
-  var trainingRows = page == GuildPage.Training ? Drills.Select((row,i) =>
-      new GuildMenuRow(row.Title, preview || TrainingWar.Unavailable((TrainingWar.Drill)i).Length == 0 ?
-          row.Note : "Unavailable"))
-      .Concat(new[]
-      {
-       new GuildMenuRow("Commander Roster", ArmyProgressionRuntime.Enabled ? $"{ArmyProgressionRuntime.Current.Commanders.Count} tracked" : "Progression OFF"),
-       new GuildMenuRow("Drill Directive", ArmyProgressionRuntime.DirectivesEnabled ? ArmyProgressionRules.DirectiveTitle(ArmyProgressionRuntime.ActiveDirective) : "Directives OFF"),
-       new GuildMenuRow("Quartermaster Shop", $"{ArmyProgressionRuntime.Current.Commendations} Commendation(s)"),
-       new GuildMenuRow("Tactician's Codex", "Ranks, Hunter & Synergy")
-      }).ToArray() :
-      new[] { new GuildMenuRow("Standard", "Current scenario rules"),
-          new GuildMenuRow("Veteran", veteranAllowed ? "Coordinated enemy tactics" : "Unavailable") };
+  var allDrillRows=Drills;
+  var trainingRows=page==GuildPage.Training
+      ?(browseMode==2?allDrillRows.Skip(6).Take(10):browseMode==1?allDrillRows.Take(4):allDrillRows.Concat(new[]{
+          new GuildMenuRow("Commander Roster","Officers and doctrines"),new GuildMenuRow("Drill Directive","Optional rules"),new GuildMenuRow("Quartermaster","Supplies"),new GuildMenuRow("Archives","Campaign records")}))
+       .Select((row,i)=>new GuildMenuRow(row.Title,preview||TrainingWar.Unavailable((TrainingWar.Drill)(browseMode==2?i+6:i)).Length==0?row.Note:"Story or settings requirement")).ToArray()
+      :new[]{new GuildMenuRow("Standard","Current scenario rules"),new GuildMenuRow("Veteran",veteranAllowed?"Coordinated enemy tactics":"Unavailable")};
   string directiveNote = ArmyProgressionRuntime.DirectivesEnabled && ArmyProgressionRuntime.ActiveDirective != DrillDirective.None
       ? $"  ·  Directive: {ArmyProgressionRules.DirectiveTitle(ArmyProgressionRuntime.ActiveDirective)}" : "";
   var skSpec = (int)drill >= 6 && (int)drill - 6 < Reforged2Rules.Skirmishes.Length ? Reforged2Rules.Skirmishes[(int)drill - 6] : null;
   int projectedComm = (skSpec != null ? skSpec.Commendations : (veteran ? 2 : 1))
       + (ArmyProgressionRuntime.ActiveMutator != WarMutator.Standard ? 1 : 0);
-  int basePotch = skSpec != null ? skSpec.BasePotch : TrainingResultRules.Potch(veteran);
+  int basePotch = SkirmishRules.BaseReward(skSpec,veteran);
   string briefing = page == GuildPage.Difficulty
       ? $"\nLoadout: {Reforged2Rules.StanceTitle(ArmyProgressionRuntime.ActiveStance)} · {Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)}{directiveNote}"
       : "";
   string reward = Plugin.Options.EnableTrainingRewards.Value ?
       (page == GuildPage.Training && veteranAllowed ?
-          $"{(skSpec != null ? skSpec.BasePotch : TrainingResultRules.Potch(false)):N0} Standard  /  {(skSpec != null ? skSpec.BasePotch : TrainingResultRules.Potch(true)):N0} Veteran Potch · +{projectedComm} Comm.{directiveNote}" :
-          $"{basePotch:N0} Potch  ·  +{projectedComm} Commendation(s){directiveNote}") : "Training rewards disabled";
+          $"Base Potch  {basePotch:N0} Standard  /  {SkirmishRules.BaseReward(skSpec,true):N0} Veteran\n+{projectedComm}{(skSpec==null?$" / +{projectedComm+1}":"")} Commendations{directiveNote}" :
+          $"{basePotch:N0} base Potch  ·  +{projectedComm} Commendation(s){directiveNote}") : $"Potch disabled · +{projectedComm} Commendation(s)";
   string condition = unavailable.Length != 0 ? unavailable : veteran && !veteranAllowed ?
       "Veteran requires the native tactics options and a verified battlefield." :
-      "Rewards require routing the opposing commander. Timed endings and defeat pay no Potch." + briefing;
+      (skSpec!=null?SkirmishRules.Readiness(skSpec)+". Protect your commander. Defeat can mean Game Over. No spoils for withdrawal or defeat.":"Rewards require routing the opposing commander. Timed endings and defeat pay no Potch.") + briefing;
   return GuildRebornScreen.Paginate(new(page == GuildPage.Training ? "ARMY TRAINING" : "CHOOSE DIFFICULTY", trainingRows, focus,
-      Drills[(int)drill].Title, Drills[(int)drill].Note, description, reward, condition, status,
+      Drills[(int)drill].Title, Drills[(int)drill].Note,
+      description, reward, condition, status,
       unavailable.Length != 0 || veteran && !veteranAllowed ? "Unavailable" :
           page == GuildPage.Training ? "Choose difficulty" : "Start drill", back, preview));
  }
@@ -730,6 +768,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
  public void OnGUI()
  {
   bool previewSmoke=HuntGuildRuntime.RenderSmoke;
+  if(previewSmoke){smokeGuiCalls++;if(Event.current?.type==EventType.Layout)smokeLayouts++;if(Event.current?.type==EventType.Repaint)smokeRepaints++;}
   if(previewSmoke&&(nextCaptureAt<0||smokeScreen>=SmokeScreens.Length||Event.current?.type!=EventType.Repaint))return;
   var offer=previewSmoke&&SmokeScreens[smokeScreen].FieldOffer
       ? HuntRuntime.BrowseOrder.FirstOrDefault() :fieldOffer;
@@ -766,11 +805,19 @@ public sealed class HuntGuildOverlay:MonoBehaviour
     }
     if(warHud)
     {
-     string warText=$"WAR COMMAND  ·  {Reforged2Rules.StanceTitle(ArmyProgressionRuntime.ActiveStance)}  ·  {Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)}"+(ArmyProgressionRuntime.ActiveDirective!=DrillDirective.None?$"  ·  {ArmyProgressionRules.DirectiveTitle(ArmyProgressionRuntime.ActiveDirective)}":"");
-     float ww=Math.Min(780,Math.Max(380,warText.Length*10+72));
-     var wbox=new Rect((vw-ww)/2,14,ww,48);
+     string warText=$"WAR COMMAND · {Reforged2Rules.StanceTitle(ArmyProgressionRuntime.ActiveStance)} · {Reforged2Rules.MutatorTitle(ArmyProgressionRuntime.ActiveMutator)}"+(ArmyProgressionRuntime.ActiveDirective!=DrillDirective.None?$" · {ArmyProgressionRules.DirectiveTitle(ArmyProgressionRuntime.ActiveDirective)}":"");
+     bool scenario=TrainingWar.ActiveSkirmish!=null;
+     if(scenario&&timer.ElapsedMilliseconds-warSummaryAt>=250)
+     {warSummaryAt=timer.ElapsedMilliseconds;warObjective=TrainingWar.ScenarioObjective;warProgress=TrainingWar.ScenarioProgress;}
+     float ww=scenario?Math.Min(930,vw-48):Math.Min(780,Math.Max(380,warText.Length*10+72));
+     var wbox=new Rect((vw-ww)/2,14,ww,scenario?107:48);
      Window(wbox);
-     Label(new(new(34,13,ww-68,24),warText,16,"gold"),wbox.x,wbox.y,1);
+     Label(new(new(30,12,ww-60,23),warText,scenario?14:16,"gold"),wbox.x,wbox.y,1);
+     if(scenario)
+     {
+      Label(new(new(30,38,ww-60,38),warObjective,15),wbox.x,wbox.y,1);
+      Label(new(new(30,79,ww-60,20),warProgress,13,"muted"),wbox.x,wbox.y,1);
+     }
     }
     if(helpCard)
     {
@@ -876,7 +923,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
       }
      }
     }
-    if(!dialogue&&!battleHud&&!prompt&&!feedback&&offer==null&&!HuntGuildRuntime.Visible)return;
+    if(!previewSmoke&&!dialogue&&!battleHud&&!prompt&&!feedback&&offer==null&&!HuntGuildRuntime.Visible)return;
     if(dialogue&&CastleGuildRuntime.Dialogue.Script is {} dScript)
     {
      var dlg=CastleGuildRuntime.Dialogue;
@@ -1153,30 +1200,30 @@ public sealed class HuntGuildOverlay:MonoBehaviour
      var screen=SmokeScreens[smokeScreen];
      (page,focus,drill)=(screen.Page,screen.Focus,screen.Drill);
     }
-    var view=Model(page,focus,drill,HuntGuildRuntime.Preview||HuntGuildRuntime.RenderSmoke,developer);
+    var view=MenuView(page,focus,drill,HuntGuildRuntime.Preview||HuntGuildRuntime.RenderSmoke,developer);
     if(string.IsNullOrEmpty(view.Breadcrumb))view=view with{Breadcrumb=GuildMenuNavigation.Breadcrumb(page)};
     float scale=GuildRebornScreen.Scale(Screen.width,Screen.height);
     float x=(Screen.width-GuildRebornScreen.Width*scale)/2,y=(Screen.height-GuildRebornScreen.Height*scale)/2;
     // Soft full-screen dim vignette so the Castle Guild windows pop like native Suikoden II menus
     if(!previewSmoke)Fill(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.02f,.06f,.32f));
-    foreach(var box in new[]{GuildRebornScreen.Heading,GuildRebornScreen.List,GuildRebornScreen.Detail,GuildRebornScreen.Footer})
+    foreach(var box in GuildRebornScreen.Panels(view))
      Window(ToRect(box,x,y,scale));
 
     // Layered Suikoden II Detail Panel accents: Header band, Gold divider, Spoils plaque
     EnsureGradients();
-    Fill(ToRect(new(386,104,680,100),x,y,scale),new Color(.02f,.05f,.14f,.45f));
-    Fill(ToRect(new(396,204,660,2),x,y,scale),new Color(.88f,.75f,.42f,.68f));
+    var detailBand=GuildRebornScreen.DetailBand(view);
+    Fill(ToRect(detailBand,x,y,scale),new Color(.02f,.05f,.14f,.45f));
+    Fill(ToRect(new(detailBand.X+8,detailBand.Y+detailBand.H,detailBand.W-16,2),x,y,scale),new Color(.88f,.75f,.42f,.68f));
     if(view.Reward.Length>0)
     {
-     var plaqueRect=ToRect(new(392,324,668,74),x,y,scale);
-     GUI.DrawTexture(plaqueRect,plaqueGradTex!,ScaleMode.StretchToFill,true);
-     Fill(ToRect(new(392,324,4,74),x,y,scale),new Color(.95f,.80f,.42f,.90f));
+     var plaque=GuildRebornScreen.RewardPlaque(view);
+     GUI.DrawTexture(ToRect(plaque,x,y,scale),plaqueGradTex!,ScaleMode.StretchToFill,true);
+     Fill(ToRect(new(plaque.X,plaque.Y,4,plaque.H),x,y,scale),new Color(.95f,.80f,.42f,.90f));
     }
-    if(view.Condition.Length>0)
-     Fill(ToRect(new(392,404,668,72),x,y,scale),new Color(.02f,.04f,.12f,.42f));
+    if(view.Condition.Length>0)Fill(ToRect(GuildRebornScreen.ConditionBox(view),x,y,scale),new Color(.02f,.04f,.12f,.42f));
 
     // Glowing gradient highlight + gold left accent bar on selected list row
-    var row=GuildRebornScreen.Row(view.Focus,view.Rows.Length);
+    var row=GuildRebornScreen.Row(view,view.Focus);
     var rowRect=ToRect(row,x,y,scale);
     GUI.DrawTexture(rowRect,rowGradTex!,ScaleMode.StretchToFill,true);
     Fill(ToRect(new(row.X,row.Y,4,row.H),x,y,scale),new Color(.96f,.82f,.44f,.95f));
@@ -1187,7 +1234,7 @@ public sealed class HuntGuildOverlay:MonoBehaviour
     else Label(new(new(row.X+7+bob,row.Y+8,20,24),">",20,"gold"),x,y,scale);
     if(view.ProgressFraction is float frac)
     {
-     var barTrack=new GuildBox(401,310,634,12);
+     var barTrack=new GuildBox(415,533,730,6);
      Fill(ToRect(barTrack,x,y,scale),new Color(.04f,.07f,.16f,.95f));
      Fill(ToRect(new(barTrack.X+2,barTrack.Y+2,(barTrack.W-4)*Math.Clamp(frac,0f,1f),barTrack.H-4),x,y,scale),new Color(.98f,.82f,.38f,.98f));
     }

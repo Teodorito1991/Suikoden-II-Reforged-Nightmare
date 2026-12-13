@@ -42,13 +42,13 @@
     },
     {
       "Role": "Bulwark",
-      "HpMultiplier": 1.6,
-      "DamageMultiplier": 1.2
+      "HpMultiplier": 1.45,
+      "DamageMultiplier": 1.25
     },
     {
       "Role": "FragilePressure",
-      "HpMultiplier": 1.2,
-      "DamageMultiplier": 1.25
+      "HpMultiplier": 1.15,
+      "DamageMultiplier": 1.3
     }
   ],
   "Bosses": [

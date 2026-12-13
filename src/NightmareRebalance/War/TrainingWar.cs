@@ -35,29 +35,11 @@ internal static class TrainingWar
         internal List<CommanderParticipation> Participants = new();
         internal bool CommanderRouted, AlliesRemain, FortVictory;
         internal readonly Drill SelectedDrill = drill;
-        internal readonly SkirmishSpec? Skirmish = drill switch
-        {
-            Drill.SkirmishCrimson => Reforged2Rules.Skirmishes[0],
-            Drill.SkirmishIronSiege => Reforged2Rules.Skirmishes[1],
-            Drill.SkirmishGrandArmy => Reforged2Rules.Skirmishes[2],
-            Drill.SkirmishBlitz => Reforged2Rules.Skirmishes[3],
-            Drill.SkirmishNightmare => Reforged2Rules.Skirmishes[4],
-            Drill.SkirmishIronVanguard => Reforged2Rules.Skirmishes[5],
-            Drill.SkirmishBastion => Reforged2Rules.Skirmishes[6],
-            Drill.SkirmishImperialApex => Reforged2Rules.Skirmishes[7],
-            Drill.SkirmishTwinBlades => Reforged2Rules.Skirmishes[8],
-            Drill.SkirmishDunanFinale => Reforged2Rules.Skirmishes[9],
-            _ => null
-        };
+        internal readonly SkirmishSpec? Skirmish = TrainingWar.Skirmish(drill);
         internal readonly sbyte[]? OriginalSubToLeader = game.war_data?.sub_to_leader?.ToArray();
-        internal readonly byte WarNumber = drill switch
-        {
-            Drill.FortDefense or Drill.SkirmishIronSiege or Drill.SkirmishBastion => 2,
-            Drill.War3 or Drill.SkirmishGrandArmy or Drill.SkirmishDunanFinale => 3,
-            Drill.War6 or Drill.SkirmishBlitz or Drill.SkirmishTwinBlades => 6,
-            Drill.War13 or Drill.SkirmishNightmare or Drill.SkirmishImperialApex => 13,
-            _ => 1
-        };
+        internal readonly byte WarNumber = NativeWarFor(drill);
+        internal bool ScenarioReady, ScenarioEnded, ScenarioEarned;
+        internal SkirmishDecision ScenarioDecision = SkirmishDecision.Native;
         internal bool Committed, Destroyed;
         internal int Result, SaveCalls;
     }
@@ -87,27 +69,29 @@ internal static class TrainingWar
         War2Runtime.DefinitionsVerified && Framework.Singleton<GAME_WORK>.instance?.eventFlgCHK(0xAA, 0x02) == true;
     internal static bool War3Available => Available && Plugin.Options.EnableTrainingWar3.Value &&
         TotalWarRuntime.Verified.Contains(3) && Framework.Singleton<GAME_WORK>.instance?.eventFlgCHK(0x0C, 0x80) == true;
-    internal static bool ExtendedWarAvailable(int war) => Available && Plugin.Options.EnableTrainingExtendedWars.Value &&
-        WarTacticsRuntime.Verified.Contains(war);
+    // War 6/13 dispatch remains unavailable until its live return and original
+    // story-completion boundaries are verified. Custom contracts use 1/2/3.
+    internal static bool ExtendedWarAvailable(int war) => false;
+    internal static SkirmishSpec? Skirmish(Drill drill)
+    {
+        int index=(int)drill-(int)Drill.SkirmishCrimson;
+        return index>=0&&index<Reforged2Rules.Skirmishes.Length?Reforged2Rules.Skirmishes[index]:null;
+    }
+    internal static byte NativeWarFor(Drill drill) => Skirmish(drill)?.BaseWarNumber ?? (drill switch
+    { Drill.Standard or Drill.CommanderRout=>(byte)1, Drill.FortDefense=>2, Drill.War3=>3, Drill.War6=>6, Drill.War13=>13, _=>0 });
     internal static SkirmishSpec? ActiveSkirmish => current is { Committed: true } s ? s.Skirmish : null;
-    internal static bool ChallengeActive => current is { Committed: true, SelectedDrill: Drill.CommanderRout or Drill.SkirmishCrimson or Drill.SkirmishIronVanguard };
+    internal static bool ChallengeActive => current is { Committed: true } s && s.WarNumber==1 &&
+        (s.SelectedDrill==Drill.CommanderRout||s.Skirmish!=null);
     internal static bool VeteranActive => current is { Committed: true, Veteran: true };
     internal static bool VeteranAvailable(Drill drill)
     {
-        int war = drill switch
-        {
-            Drill.FortDefense or Drill.SkirmishIronSiege or Drill.SkirmishBastion => 2,
-            Drill.War3 or Drill.SkirmishGrandArmy or Drill.SkirmishDunanFinale => 3,
-            Drill.War6 or Drill.SkirmishBlitz or Drill.SkirmishTwinBlades => 6,
-            Drill.War13 or Drill.SkirmishNightmare or Drill.SkirmishImperialApex => 13,
-            _ => 1
-        };
-        return Plugin.Options.EnableTrainingVeteran.Value && Plugin.Options.EnableNativeWarAI.Value &&
+        int war=NativeWarFor(drill);
+        return war is 1 or 2 or 3 && Plugin.Options.EnableTrainingVeteran.Value && Plugin.Options.EnableNativeWarAI.Value &&
             Plugin.Options.EnableWarTactics.Value && WarTacticsRuntime.Config.Enabled &&
             WarTacticsRuntime.Config.EnabledWars.Contains(war) && WarTacticsRuntime.Verified.Contains(war);
     }
 
-    internal static bool FortDefenseActive => current is { Committed: true, SelectedDrill: Drill.FortDefense or Drill.SkirmishIronSiege or Drill.SkirmishBastion };
+    internal static bool FortDefenseActive => current is { Committed: true, WarNumber: 2 };
 
     internal static string Unavailable(Drill drill)
     {
@@ -118,6 +102,17 @@ internal static class TrainingWar
         if (CastleGuildRuntime.Quest.State is GuildQuestState.Accepted or GuildQuestState.AwaitingReport)
             return "Settle your Hunt contract first.";
         if (!Available) return "Complete the original War 1 first.";
+        if(Skirmish(drill) is {} spec)
+        {
+            if(!SkirmishRules.Valid(spec))return "This contract does not match a supported battlefield objective.";
+            return spec.BaseWarNumber switch
+            {
+                1 when !ChallengeAvailable => "Requires Commander Rout and verified War 1 formations.",
+                2 when !FortDefenseAvailable => "Complete original War 2 and enable Fort Defense first.",
+                3 when !War3Available => "Complete original War 3 and enable War 3 Training first.",
+                1 or 2 or 3 => "", _ => "This native return path is not yet supported."
+            };
+        }
         return drill switch
         {
             Drill.Standard => "",
@@ -127,21 +122,10 @@ internal static class TrainingWar
             Drill.War3 when !Plugin.Options.EnableTrainingWar3.Value => "War 3 Training is disabled.",
             Drill.War3 when !War3Available => "Requires completed War 3 and its original battlefield.",
             Drill.War6 when !Plugin.Options.EnableTrainingExtendedWars.Value => "Extended war drills are disabled in settings.",
-            Drill.War6 when !ExtendedWarAvailable(6) => "War 6 native battlefield definitions were not verified.",
+            Drill.War6 when !ExtendedWarAvailable(6) => "War 6 training needs a verified story-completion and field-return contract.",
             Drill.War13 when !Plugin.Options.EnableTrainingExtendedWars.Value => "Extended war drills are disabled in settings.",
-            Drill.War13 when !ExtendedWarAvailable(13) => "War 13 native battlefield definitions were not verified.",
-            Drill.SkirmishCrimson when !ChallengeAvailable => "Requires verified War 1 battlefield definitions.",
-            Drill.SkirmishIronSiege when !FortDefenseAvailable => "Requires completed War 2 and verified Fort battlefield.",
-            Drill.SkirmishGrandArmy or Drill.SkirmishDunanFinale when !War3Available => "Requires completed War 3 and verified battlefield.",
-            Drill.SkirmishBlitz or Drill.SkirmishTwinBlades when !ExtendedWarAvailable(6) => "Requires extended war drills and verified War 6 battlefield.",
-            Drill.SkirmishNightmare or Drill.SkirmishImperialApex when !ExtendedWarAvailable(13) => "Requires extended war drills and verified War 13 battlefield.",
-            Drill.SkirmishIronVanguard when !ChallengeAvailable => "Requires verified War 1 battlefield definitions.",
-            Drill.SkirmishBastion when !FortDefenseAvailable => "Requires completed War 2 and verified Fort battlefield.",
-            Drill.FortDefense or Drill.CommanderRout or Drill.War3 or Drill.War6 or Drill.War13
-                or Drill.SkirmishCrimson or Drill.SkirmishIronSiege or Drill.SkirmishGrandArmy
-                or Drill.SkirmishBlitz or Drill.SkirmishNightmare or Drill.SkirmishIronVanguard
-                or Drill.SkirmishBastion or Drill.SkirmishImperialApex
-                or Drill.SkirmishTwinBlades or Drill.SkirmishDunanFinale => "",
+            Drill.War13 when !ExtendedWarAvailable(13) => "War 13 training needs a verified story-completion and field-return contract.",
+            Drill.FortDefense or Drill.CommanderRout or Drill.War3 => "",
             _ => "This drill is unavailable."
         };
     }
@@ -236,6 +220,9 @@ internal static class TrainingWar
 
     internal static void FieldTick(MACHICON field)
     {
+        // A genuine New Game can replace the campaign without loading a slot.
+        // Reuse the existing data/party/flag ownership proof, never a title name.
+        if(current!=null||protectedSession!=null)NativeLoadCompleted();
         if(faultNoticePending&&field._mstep==20)
         {
             faultNoticePending=false;
@@ -275,34 +262,15 @@ internal static class TrainingWar
                     return;
                 }
 
-                if (requestedDrill == Drill.FortDefense &&
-                    (!game.eventFlgCHK(0xAA, 0x02) || !War2Runtime.Audit() || !Plugin.CheckCompatibility()))
+                byte requestedWar=NativeWarFor(requestedDrill);
+                bool originalComplete=requestedWar switch
+                { 1=>game.eventFlgCHK(0xA9,0x40),2=>game.eventFlgCHK(0xAA,0x02),3=>game.eventFlgCHK(0x0C,0x80),_=>false };
+                bool source=requestedWar switch
+                { 1=>NativeWarRemix.AuditDefinitions(),2=>War2Runtime.Audit(),3=>TotalWarRuntime.Audit(3),_=>false };
+                if(!originalComplete||!source||!Plugin.CheckCompatibility()||
+                    ((requestedVeteran||Skirmish(requestedDrill)!=null)&&!WarTacticsRuntime.Audit(requestedWar)))
                 {
-                    Reject("War 2 requires the original battle to be complete and its native scripts to match.");
-                    return;
-                }
-
-                if (requestedDrill == Drill.War3 &&
-                    (!game.eventFlgCHK(0x0C, 0x80) || !TotalWarRuntime.Audit(3) || !Plugin.CheckCompatibility()))
-                {
-                    Reject("War 3 requires the original battle to be complete and its native scripts and roster to match.");
-                    return;
-                }
-
-                if (requestedDrill is Drill.War6 or Drill.War13 or Drill.SkirmishBlitz or Drill.SkirmishNightmare)
-                {
-                    int extWar = requestedDrill is Drill.War6 or Drill.SkirmishBlitz ? 6 : 13;
-                    if (!Plugin.Options.EnableTrainingExtendedWars.Value || !WarTacticsRuntime.Audit(extWar) || !Plugin.CheckCompatibility())
-                    {
-                        Reject($"War {extWar} requires its verified native scripts and roster.");
-                        return;
-                    }
-                }
-
-                if (requestedVeteran && !WarTacticsRuntime.Audit(requestedDrill switch
-                    { Drill.FortDefense or Drill.SkirmishIronSiege => 2, Drill.War3 or Drill.SkirmishGrandArmy => 3, Drill.War6 or Drill.SkirmishBlitz => 6, Drill.War13 or Drill.SkirmishNightmare => 13, _ => 1 }))
-                {
-                    Reject("Veteran requires the original army and battlefield definitions.");
+                    Reject("The selected battlefield's original completion, roster or script audit no longer matches.");
                     return;
                 }
 
@@ -424,8 +392,10 @@ internal static class TrainingWar
         int reward = TrainingResultRules.VictoryPotch(session.WarNumber, session.Veteran,
             session.NativeResult, session.Ending, session.GameOver, session.CommanderRouted,
             session.AlliesRemain, session.FortVictory);
-        if (reward > 0 && session.Skirmish != null)
-            reward = session.Veteran ? (int)Math.Round(session.Skirmish.BasePotch * 1.35, MidpointRounding.AwayFromZero) : session.Skirmish.BasePotch;
+        if(session.Skirmish is {} spec)
+            reward = session.ScenarioReady && session.ScenarioEarned && session.NativeResult==1 && session.GameOver==0 &&
+                session.AlliesRemain && session.Ending==(session.WarNumber==2?4:1)
+                ? SkirmishRules.BaseReward(spec,session.Veteran) : 0;
         if (reward > 0 && ArmyProgressionRuntime.DirectivesEnabled)
             reward = ArmyProgressionRules.AdjustedPotch(reward, session.Directive, session.TurnCount);
         uint before = session.Game.party_data.gold;
@@ -441,6 +411,8 @@ internal static class TrainingWar
             commendations = session.Skirmish != null ? session.Skirmish.Commendations : (session.Veteran ? 2 : 1);
             if (ArmyProgressionRuntime.ActiveMutator != WarMutator.Standard) commendations++;
             ArmyProgressionRuntime.AwardCommendations(commendations);
+            if(session.Skirmish is {} contract)
+                ArmyProgressionRuntime.RecordSkirmishVictory(contract.Id,session.TurnCount,session.Veteran);
         }
 
         string xpNote = xpSummary.CommandersUpdated > 0
@@ -450,13 +422,78 @@ internal static class TrainingWar
 
         string message = session.NativeResult == 2 || session.GameOver != 0
             ? "Training defeat. Your troops have returned to the castle."
-            : reward == 0 ? "Drill complete. Route the enemy commander to earn Potch."
+            : reward == 0 ? session.Skirmish!=null?"Exercise ended without its objective. No training spoils awarded.":"Drill complete. Route the enemy commander to earn Potch."
             : credited > 0 ? $"Victory! +{credited:N0} Potch.{xpNote}{commNote}"
             : Plugin.Options.EnableTrainingRewards.Value ? $"Victory! Purse full.{xpNote}{commNote}"
             : $"Victory!{xpNote}{commNote}";
         CastleGuildRuntime.TrainingFeedback(message);
         Plugin.Logger.LogInfo($"Training War {session.WarNumber} receipt: ending={session.Ending}, gameOver={session.GameOver}, commanderRouted={session.CommanderRouted}, alliesRemain={session.AlliesRemain}, fortVictory={session.FortVictory}, directive={session.Directive}, turns={session.TurnCount}, earned={reward}, credited={credited}, xpUpdated={xpSummary.CommandersUpdated}.");
     }
+
+    internal static string ScenarioObjective => ActiveSkirmish is {} s ? SkirmishRules.ObjectiveText(s) : "";
+    internal static string ScenarioProgress => current is { Committed:true, Skirmish:not null } s && s.ScenarioReady
+        ? SkirmishRules.Progress(s.Skirmish,war_sys.turn,War2Runtime.States()) : "";
+
+    internal static void BeginScenario()
+    {
+        if(current is not { Committed:true, Destroyed:false, Skirmish:not null, War:not null } s)return;
+        var spec=s.Skirmish;
+        if(!SkirmishRules.Valid(spec)||!Owns(s,s.Field)||s.System.game_mode!=5||war_h.g_w_war_no!=s.WarNumber||
+            war_h.g_w_map_no!=war_h.war2map[s.WarNumber]||!Plugin.CheckCompatibility())return;
+        bool verified=s.WarNumber switch
+        {
+            1=>NativeWarRemix.Active,
+            2=>War2Runtime.Ready,
+            3=>TotalWarRuntime.Verified.Contains(3)&&TotalWarRuntime.Audit(3)&&
+                w_unit.GetUnitChara(1,0,0)==61&&w_chara.chara(61)?.name==143&&w_chara.GetCharaZenmetu(61)==0,
+            _=>false
+        };
+        if(!verified||!WarTacticsRuntime.Audit(s.WarNumber))return;
+        s.ScenarioReady=true;
+        Plugin.Logger.LogInfo($"Training contract {spec.Id}: original War {s.WarNumber}, objective={spec.Objective}, AI={spec.Personality}, deadline={spec.MaximumTurn}. Original endings and campaign fence retained.");
+    }
+    internal static void AssignScenarioControls()
+    {
+        if(current is { Committed:true, ScenarioReady:false, Skirmish:not null })BeginScenario();
+        if(current is not { Committed:true, Destroyed:false, ScenarioReady:true, Skirmish:not null } s||
+            !Owns(s,s.Field)||s.System.game_mode!=5||war_h.g_w_war_no!=s.WarNumber||
+            w_unit.unit is not { Length:2 } rows||rows[0] is not { Length:15 } allies)return;
+        for(int i=0;i<allies.Length;i++)
+            if(allies[i] is { flag:1 } u&&u.control!=war_h.CONTROL_PLAYER)
+                w_unit.SetUnitControl(0,i,war_h.CONTROL_PLAYER);
+    }
+    internal static bool CheckScenarioOutcome(ref int result)
+    {
+        if(current is not { Committed:true, Destroyed:false, ScenarioReady:true, Skirmish:not null, War:not null } s||
+            !Owns(s,s.Field)||s.System.game_mode!=5||war_h.g_w_war_no!=s.WarNumber||
+            war_h.g_w_map_no!=war_h.war2map[s.WarNumber]||war_sys.game_over_flag!=0)return true;
+        if(s.ScenarioEnded){result=-1;return false;}
+        var decision=SkirmishRules.Decide(s.Skirmish,war_sys.turn,War2Runtime.States());
+        if(decision==SkirmishDecision.Native)return true;
+        s.TurnCount=war_sys.turn;s.ScenarioDecision=decision;
+        if(decision==SkirmishDecision.Continue){result=0;return false;}
+        if(!s.ScenarioEnded)
+        {
+            s.ScenarioEnded=true;s.ScenarioEarned=decision==SkirmishDecision.Victory;
+            // These are the audited original common loss/normal return endings,
+            // consumed by native warmain, interpreter, callbacks and WarChapter.
+            // War 2's native allied loss returns without Game Over.
+            war_sys.end_event_no=decision==SkirmishDecision.Defeat
+                ?s.WarNumber==2?(byte)1:(byte)3:s.WarNumber==2?(byte)4:(byte)1;
+            if(decision==SkirmishDecision.Defeat&&s.WarNumber!=2)war_sys.game_over_flag=-1;
+            Plugin.Logger.LogInfo($"Training contract {s.Skirmish.Id}: {decision} at turn {s.TurnCount}; native ending {war_sys.end_event_no}.");
+        }
+        result=-1;return false;
+    }
+    [HarmonyPatch(typeof(w_battle),nameof(w_battle.InitBattle))]
+    static class ScenarioInitialization
+    { [HarmonyPostfix,HarmonyPriority(Priority.Last)]static void Postfix()=>BeginScenario(); }
+    [HarmonyPatch(typeof(w_battle),nameof(w_battle.CheckControlStepCheck))]
+    static class ScenarioPlayerControls
+    { [HarmonyPrefix,HarmonyPriority(Priority.Last)]static void Prefix()=>AssignScenarioControls(); }
+    [HarmonyPatch(typeof(w_syouha),nameof(w_syouha.CheckSyouhai))]
+    static class ScenarioOutcome
+    { [HarmonyPrefix,HarmonyPriority(Priority.First)]static bool Prefix(ref int __result)=>CheckScenarioOutcome(ref __result); }
 
     // Read the original outcome at the decision point, before ending scripts can clear the roster.
     [HarmonyPatch(typeof(w_syouha), nameof(w_syouha.CheckSyouhai))]

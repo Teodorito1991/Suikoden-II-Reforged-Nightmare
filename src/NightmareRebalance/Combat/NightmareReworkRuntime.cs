@@ -25,6 +25,7 @@ internal static class NightmareReworkRuntime
     internal static ZoneHazard ActiveZoneHazard { get; private set; }
     internal static int PartyAvgLevel { get; private set; }
     static int lastFatigueAnnouncedTurn = -1;
+    static readonly DefendRecoveryTracker defendRecovery = new();
 
     internal static bool Enabled => Plugin.Options?.EnableTrueNightmareRework.Value == true;
     internal static bool AntiOverlevelEnabled => Plugin.Options?.EnableAntiOverlevelScaling.Value == true;
@@ -38,6 +39,7 @@ internal static class NightmareReworkRuntime
         ActiveZoneHazard = ZoneHazard.Calm;
         PartyAvgLevel = 0;
         lastFatigueAnnouncedTurn = -1;
+        defendRecovery.Clear();
     }
 
     internal static void ReadyBattle(BattleState s, BATTLE_WORK w)
@@ -55,7 +57,7 @@ internal static class NightmareReworkRuntime
         PartyAvgLevel = levelCount > 0 ? levelSum / levelCount : 0;
 
         ActiveZoneHazard = NightmareReworkRules.RollZoneHazard(w.battle_data?.id);
-        bool hasBoss = w.pm_data.Any(u => u != null && !u.IsPlayer && u.max_hp >= 1200);
+        bool hasBoss = w.pm_data.Any(Reforged2Runtime.IsBossCombatant);
         bool isEliteBattle = Reforged2Runtime.ApexBattleActive || Reforged2Runtime.NemesisBattleActive ||
             HuntRuntime.Active != null || TowerOfDunanRuntime.BattleInProgress || SuperbossRuntime.BattleInProgress || CirculatingPathsRuntime.BattleInProgress;
 
@@ -67,7 +69,7 @@ internal static class NightmareReworkRuntime
         foreach (var unit in w.pm_data)
         {
             if (unit == null || unit.IsPlayer || unit.hp <= 0 || unit.IsDead) continue;
-            bool isBoss = unit.max_hp >= 1200 || SuperbossRuntime.BattleInProgress || CirculatingPathsRuntime.BattleInProgress;
+            bool isBoss = Reforged2Runtime.IsBossCombatant(unit);
             int shields = customShields > 0 ? customShields : NightmareReworkRules.InitialShields(isBoss, isEliteBattle, ActivePackTrait);
             states[unit.Pointer] = new EnemyTacticalState
             {
@@ -234,7 +236,7 @@ internal static class NightmareReworkRuntime
                 }
             }
             bool guarding = (defender.status & b_game_h.STATUS_GUARD) != 0 && (defender.status & b_game_h.STATUS_NO_GUARD) == 0;
-            if (guarding)
+            if (defendRecovery.TryRecover(turn, defenderSlot, committedDamage, guarding))
             {
                 int heal = NightmareReworkRules.ComputeDefendHeal(defender.max_hp);
                 if (heal > 0 && defender.hp > 0 && defender.hp < defender.max_hp)

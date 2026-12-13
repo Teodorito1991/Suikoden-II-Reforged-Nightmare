@@ -1,40 +1,51 @@
 namespace NightmareRebalance;
 
+internal enum GuildLayout { Ledger, CommandCenter }
+
 internal sealed record GuildMenuRow(string Title, string Note);
 
 internal sealed record GuildMenuView(string Section, GuildMenuRow[] Rows, int Focus,
     string Title, string Area, string Description, string Reward, string Condition,
     string Status, string Confirm, string Cancel, bool Preview,
-    string Breadcrumb = "", float? ProgressFraction = null);
+    string Breadcrumb = "", float? ProgressFraction = null, GuildLayout Layout = GuildLayout.Ledger);
 
 internal static class GuildRebornScreen
 {
-    internal const float Width = 1080, Height = 610;
-    internal static readonly GuildBox Heading = new(0, 0, 1080, 76);
-    internal static readonly GuildBox List = new(0, 90, 358, 400);
-    internal static readonly GuildBox Detail = new(372, 90, 708, 400);
-    internal static readonly GuildBox Footer = new(0, 504, 1080, 106);
-    internal const int RowsPerPage = 4;
+    internal const float Width = 1180, Height = 670;
+    internal static readonly GuildBox Heading = new(0, 0, Width, 78);
+    internal static readonly GuildBox List = new(0, 92, 370, 454);
+    internal static readonly GuildBox Detail = new(386, 92, 794, 454);
+    internal static readonly GuildBox Footer = new(0, 560, Width, 110);
+    internal const int RowsPerPage = 6;
+
+    internal static IEnumerable<GuildBox> Panels(GuildMenuView view)
+    {
+        yield return Heading;
+        yield return view.Layout==GuildLayout.CommandCenter?new(0,92,748,454):List;
+        yield return view.Layout==GuildLayout.CommandCenter?new(764,92,416,454):Detail;
+        yield return Footer;
+    }
+    internal static GuildBox DetailBand(GuildMenuView view) => view.Layout==GuildLayout.CommandCenter?new(778,106,388,98):new(400,106,766,101);
+    internal static GuildBox RewardPlaque(GuildMenuView view) => view.Layout==GuildLayout.CommandCenter?new(784,366,376,74):new(406,359,754,78);
+    internal static GuildBox ConditionBox(GuildMenuView view) => view.Layout==GuildLayout.CommandCenter?new(784,449,376,76):new(406,447,754,79);
 
     internal static GuildMenuView Paginate(GuildMenuView view, int pageSize = RowsPerPage)
     {
-        if (view.Rows.Length <= pageSize) return view;
-        int page = view.Focus / pageSize;
+        if (view.Rows.Length <= pageSize || view.Layout==GuildLayout.CommandCenter) return view;
+        int focus=Math.Clamp(view.Focus,0,view.Rows.Length-1);
+        int page = focus / pageSize;
         int pages = (view.Rows.Length + pageSize - 1) / pageSize;
         return view with
         {
             Section = $"{view.Section}    {page + 1}/{pages}",
-            Focus = view.Focus % pageSize,
+            Focus = focus % pageSize,
             Rows = view.Rows.Skip(page * pageSize).Take(pageSize).ToArray()
         };
     }
 
-    internal static GuildBox Row(int index, int count) => count switch
-    {
-        > 5 => new(19, 136 + index * 55, 320, 52),
-        5 => new(19, 136 + index * 66, 320, 62),
-        _ => new(19, 136 + index * 78, 320, 65)
-    };
+    internal static GuildBox Row(int index, int count) => new(18,144+index*66,334,62);
+    internal static GuildBox Row(GuildMenuView view,int index) => view.Layout==GuildLayout.CommandCenter
+        ?new(18+(index%2)*363,104+(index/2)*72,349,66):Row(index,view.Rows.Length);
 
     internal static float Scale(int width, int height) =>
         Math.Max(.1f, Math.Min((width - 48) / Width, (height - 48) / Height));
@@ -46,28 +57,42 @@ internal static class GuildRebornScreen
         {
             if (value.Length != 0) text.Add(new(new(x,y,w,h),value,size,tone));
         }
-        Add(29, 16, 665, 45, "Castle Guild", 35);
+        Add(28, 12, 740, 46, "Dunan Headquarters", 34);
         string corner = view.Preview ? "PRESENTATION PREVIEW"
-            : !string.IsNullOrEmpty(view.Breadcrumb) ? view.Breadcrumb : "Dunan Castle";
-        Add(638, 22, 407, 31, corner, 19, "muted");
-        Add(29, 103, 300, 30, view.Section, 19, "gold");
-        for (int i = 0; i < view.Rows.Length; i++)
+            : !string.IsNullOrEmpty(view.Breadcrumb) ? view.Breadcrumb : "Castle Guild";
+        Add(761, 17, 390, 40, corner, 18, "muted");
+        if(view.Layout==GuildLayout.CommandCenter)
         {
-            var row = Row(i, view.Rows.Length);
-            bool dense = view.Rows.Length > 5;
-            string tone = i == view.Focus ? "gold" : "body";
-            string noteTone = NoteTone(view.Rows[i].Note);
-            Add(51, row.Y + 4, 274, dense ? 26 : 31, view.Rows[i].Title, dense ? 21 : 23, tone);
-            Add(51, row.Y + (dense ? 30 : 34), 274, dense ? 22 : 27, view.Rows[i].Note, dense ? 15 : 16, noteTone);
+            for(int i=0;i<view.Rows.Length;i++)
+            {
+                var row=Row(view,i);
+                Add(row.X+30,row.Y+7,row.W-43,27,GuildScreenRules.Fit(view.Rows[i].Title,28,1),20,i==view.Focus?"gold":"body");
+                Add(row.X+30,row.Y+36,row.W-43,24,GuildScreenRules.Fit(view.Rows[i].Note,36,1),15,NoteTone(view.Rows[i].Note));
+            }
+            Add(790,115,360,40,view.Title,27,"gold");
+            Add(790,162,360,43,view.Area,18);
+            Add(790,223,360,127,view.Description,20);
+            Add(800,375,340,56,view.Reward,18,"gold");
+            Add(800,457,340,65,view.Condition,17,"muted");
         }
-        Add(400, 115, 646, 46, view.Title, 31);
-        Add(401, 166, 639, 37, view.Area, 21, "gold");
-        Add(401, 216, 634, 88, view.Description, 23);
-        Add(401, 333, 634, 62, view.Reward, 22, "gold");
-        Add(401, 408, 634, 67, view.Condition, 18, "muted");
-        Add(29, 517, 1022, 47, view.Status, 20);
-        string pageHint = view.Section.Contains('/') ? "     ← / →  Page" : "";
-        Add(29, 568, 1022, 28, $"↑ / ↓  Navigate{pageHint}     Confirm  {view.Confirm}     Cancel  {view.Cancel}", 18, "gold");
+        else
+        {
+            Add(27,104,320,31,view.Section,20,"gold");
+            for(int i=0;i<view.Rows.Length;i++)
+            {
+                var row=Row(i,view.Rows.Length);
+                Add(row.X+30,row.Y+3,row.W-42,30,GuildScreenRules.Fit(view.Rows[i].Title,32,1),21,i==view.Focus?"gold":"body");
+                Add(row.X+30,row.Y+34,row.W-42,23,GuildScreenRules.Fit(view.Rows[i].Note,39,1),15,NoteTone(view.Rows[i].Note));
+            }
+            Add(414,114,736,45,view.Title,31);
+            Add(415,165,733,43,view.Area,21,"gold");
+            Add(415,226,730,123,view.Description,22);
+            Add(425,369,710,62,view.Reward,21,"gold");
+            Add(425,455,710,67,view.Condition,18,"muted");
+        }
+        Add(29,575,1120,45,view.Status,20);
+        string pageHint=view.Rows.Length>1?"     Left / Right  Fast browse":"";
+        Add(29,630,1120,28,$"Up / Down  Select{pageHint}     Confirm  {view.Confirm}     Cancel  {view.Cancel}",17,"gold");
         return text;
     }
 

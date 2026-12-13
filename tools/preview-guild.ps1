@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$CopiedGamePath,
     [int]$Width=1920,
-    [int]$Height=1080
+    [int]$Height=1080,
+    [switch]$UseCurrentDesktop
 )
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath $CopiedGamePath).Path
@@ -73,7 +74,18 @@ try {
     $env:SteamGameId='1932640'
     $exe=Join-Path $root 'Suikoden I and II HD Remaster.exe'
     $argsLine="--reforged-private-startup-smoke --reforged-guild-render-smoke --reforged-guild-capture=$runId -screen-fullscreen 0 -screen-width $Width -screen-height $Height -logFile guild-preview-$runId.log"
-    [CopiedGameDesktop]::Run($exe,$argsLine,$root)
+    if($UseCurrentDesktop){
+        # Unity can run Update on an inactive alternate desktop without GUI
+        # repaint/presentation. A normal visible copied window is the supported
+        # fallback; the same startup-only campaign guard remains mandatory.
+        $process=Start-Process -FilePath $exe -ArgumentList $argsLine -WorkingDirectory $root -WindowStyle Normal -PassThru
+        Write-Output "Visible copied-game preview PID $($process.Id). No campaign load is permitted."
+        $completed=$false
+        foreach($attempt in 1..3){if($process.WaitForExit(45000)){$completed=$true;break}}
+        if(!$completed){throw 'Visible copied preview did not exit normally. Do not force-close an active session; inspect its exact process and log.'}
+    }else{
+        [CopiedGameDesktop]::Run($exe,$argsLine,$root)
+    }
 } finally {
     $env:SteamAppId=$previousAppId
     $env:SteamGameId=$previousGameId
@@ -91,9 +103,9 @@ if (!(Select-String -LiteralPath $log -SimpleMatch 'Guild render smoke PASS') -o
     throw 'The game did not complete its preview and asset cleanup. Inspect the copied-game log.'
 }
 $images=@(Get-ChildItem -LiteralPath $capture -Filter '*.png')
-$completion=Select-String -LiteralPath $log -Pattern 'Guild render smoke PASS:.*; (\d+) PNGs at' | Select-Object -Last 1
+$completion=Select-String -LiteralPath $log -Pattern 'Guild render smoke PASS:.*; (\d+) PNGs at (\d+)x(\d+)' | Select-Object -Last 1
 $expected=if($completion){[int]$completion.Matches[0].Groups[1].Value}else{0}
 if ($expected -le 0 -or $images.Count -ne $expected -or ($images | Where-Object Length -le 8)) {
     throw 'Screenshot count did not match the completed renderer catalogue.'
 }
-[pscustomobject]@{CaptureDirectory=$capture; DllSha256=$hash; Images=$images.Count}
+[pscustomobject]@{CaptureDirectory=$capture; DllSha256=$hash; Images=$images.Count; RequestedWidth=$Width; RequestedHeight=$Height; ActualWidth=[int]$completion.Matches[0].Groups[2].Value; ActualHeight=[int]$completion.Matches[0].Groups[3].Value}

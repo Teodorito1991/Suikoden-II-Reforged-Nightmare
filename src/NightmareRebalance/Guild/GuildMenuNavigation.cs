@@ -1,7 +1,7 @@
 namespace NightmareRebalance;
 
-internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads, Secrets, TreasureJournal }
-internal enum GuildChoice { None, Accept, Start, Report, Withdraw, Leave, StartEcho, SetSpoilers, RestoreStory, ChooseLuca, CycleDoctrine, CycleDirective, CycleHuntModifier, BuyQuartermaster, CycleStance, CycleMutator, CycleTalent, CycleBranch, TowerAction, ExportChronicle, OpenSecrets }
+internal enum GuildPage { Services, Hunts, Training, Difficulty, Status, Strategy, Echoes, EchoDifficulty, SpoilerWarning, LucaParties, ArmyRoster, Codex, Quartermaster, PartyTalents, TowerOfDunan, WarSquads, Secrets, TreasureJournal, ArmyCommand, CastleDevelopment, PurchaseConfirm, TreasureRegions, Expeditions }
+internal enum GuildChoice { None, Accept, Start, Report, Withdraw, Leave, StartEcho, SetSpoilers, RestoreStory, ChooseLuca, CycleDoctrine, CycleDirective, CycleHuntModifier, BuyQuartermaster, CycleStance, CycleMutator, CycleTalent, CycleBranch, TowerAction, ExportChronicle, OpenSecrets, ExpeditionAction }
 internal enum CastleNpcRole { GuildAttendant, DrillSergeant, EchoArchivist, Quartermaster, TowerKeeper, FieldScout, WarChronicler, SuperbossSeer }
 
 internal static class GuildApproach
@@ -53,7 +53,7 @@ internal sealed class GuildMenuNavigation
     internal int HuntCount { get; private set; }
     internal bool ConfirmReleased { get; private set; }
 
-    internal static readonly GuildPage[] Services = { GuildPage.Hunts, GuildPage.Training, GuildPage.Status, GuildPage.Strategy, GuildPage.Echoes, GuildPage.Codex, GuildPage.Quartermaster, GuildPage.Secrets };
+    internal static readonly GuildPage[] Services = { GuildPage.Hunts, GuildPage.ArmyCommand, GuildPage.Status, GuildPage.Strategy, GuildPage.Echoes, GuildPage.Codex, GuildPage.Quartermaster, GuildPage.Secrets, GuildPage.CastleDevelopment, GuildPage.Expeditions };
 
     internal int Echo { get; private set; }
     internal int EchoCount { get; set; } = 1;
@@ -67,6 +67,16 @@ internal sealed class GuildMenuNavigation
     internal int ArmyRosterCount { get; set; } = 1;
     internal int PartyMasteryCount { get; set; } = 1;
     internal int TreasureRowCount { get; set; } = 1;
+    internal string[] TreasureRegions { get; set; } = Array.Empty<string>();
+    internal string TreasureRegion { get; private set; } = "";
+    internal int ExpeditionRowCount { get; set; } = 1;
+    // Mode zero retains historical direct-entry tools. Normal Guild routes separate
+    // four proven native drills and ten custom scenarios from army management.
+    internal int TrainingBrowseMode { get; private set; }
+    internal int PurchaseIndex { get; private set; } = -1;
+    readonly Dictionary<GuildPage,(GuildPage Page,int Row)> parents = new();
+    internal int TrainingDrillAt(int focus) => TrainingBrowseMode == 2 ? 6 + focus : focus;
+    internal int PurchaseTransactionIndex => Page == GuildPage.CastleDevelopment ? Focus : Reforged2Rules.CastleUpgrades.Length + Focus;
     internal int TowerRowCount { get; set; } = 2;
 
     internal int LucaChoiceCount;
@@ -74,12 +84,17 @@ internal sealed class GuildMenuNavigation
     internal int RowCount => Page switch
     {
         GuildPage.Services => Services.Length + 1,
-        GuildPage.Training => 20,
+        GuildPage.Training => TrainingBrowseMode == 1 ? 4 : TrainingBrowseMode == 2 ? 10 : 20,
+        GuildPage.ArmyCommand => 8,
+        GuildPage.CastleDevelopment => Reforged2Rules.CastleUpgrades.Length,
+        GuildPage.PurchaseConfirm => 2,
+        GuildPage.TreasureRegions => Math.Max(1,TreasureRegions.Length),
+        GuildPage.Expeditions => Math.Max(1,ExpeditionRowCount),
         GuildPage.ArmyRoster or GuildPage.WarSquads => Math.Max(1, ArmyRosterCount),
         GuildPage.PartyTalents => Math.Max(1, PartyMasteryCount),
         GuildPage.TreasureJournal => Math.Max(1, TreasureRowCount),
         GuildPage.TowerOfDunan => Math.Max(1, TowerRowCount),
-        GuildPage.Quartermaster => Reforged2Rules.CastleUpgrades.Length + Reforged2Rules.QuartermasterStock.Length,
+        GuildPage.Quartermaster => Reforged2Rules.QuartermasterStock.Length,
         GuildPage.Codex => 9,
         GuildPage.Strategy => StarBondRules.Catalogue.Length,
         GuildPage.Hunts => HuntCount,
@@ -92,13 +107,21 @@ internal sealed class GuildMenuNavigation
     internal void Open(bool awaitingReport, int hunts)
     {
         HuntCount = Math.Max(0, hunts);
+        parents.Clear(); TrainingBrowseMode=0;
         Enter(awaitingReport ? GuildPage.Status : GuildPage.Services, 0);
     }
 
     internal void OpenDirect(GuildPage page, int hunts)
     {
         HuntCount = Math.Max(0, hunts);
+        parents.Clear(); TrainingBrowseMode=0;
         Enter(page, 0);
+    }
+
+    void Push(GuildPage page, int row)
+    {
+        parents[page]=(Page,Focus);
+        Enter(page,row);
     }
 
     void Enter(GuildPage page, int row)
@@ -133,11 +156,16 @@ internal sealed class GuildMenuNavigation
     internal static string Breadcrumb(GuildPage page) => page switch
     {
         GuildPage.Hunts => "Dunan Castle  ·  Hunts",
-        GuildPage.Training => "Dunan Castle  ·  Army Training",
+        GuildPage.Training => "Warfare  >  Battle Selection",
+        GuildPage.ArmyCommand => "Headquarters  ·  Army Command",
+        GuildPage.CastleDevelopment => "Headquarters  ·  Castle Development",
+        GuildPage.PurchaseConfirm => "Quartermaster  >  Confirm Exchange",
+        GuildPage.TreasureRegions => "Archives  >  Hunting Grounds",
+        GuildPage.Expeditions => "Headquarters  ·  Expeditions",
         GuildPage.Difficulty => "Army Training  >  Difficulty",
         GuildPage.ArmyRoster => "Army Training  >  Roster",
-        GuildPage.Quartermaster => "Army Training  >  Quartermaster",
-        GuildPage.Codex => "Army Training  >  Codex",
+        GuildPage.Quartermaster => "Headquarters  ·  Quartermaster",
+        GuildPage.Codex => "Headquarters  ·  Archives",
         GuildPage.PartyTalents => "Tactician's Codex  >  Party Talents",
         GuildPage.TreasureJournal => "Tactician's Codex  >  Treasure Bestiary",
         GuildPage.TowerOfDunan => "Tactician's Codex  >  Tower of Dunan",
@@ -153,9 +181,15 @@ internal sealed class GuildMenuNavigation
 
     internal bool Back()
     {
+        if(parents.Remove(Page,out var parent)){Enter(parent.Page,parent.Row);return true;}
         switch (Page)
         {
             case GuildPage.Services: return false;
+            case GuildPage.ArmyCommand: Enter(GuildPage.Services,1);break;
+            case GuildPage.CastleDevelopment: Enter(GuildPage.Services,8);break;
+            case GuildPage.PurchaseConfirm: Enter(GuildPage.Quartermaster,0);break;
+            case GuildPage.TreasureRegions: Enter(GuildPage.Codex,3);break;
+            case GuildPage.Expeditions: Enter(GuildPage.Services,9);break;
             case GuildPage.LucaParties: Enter(GuildPage.EchoDifficulty,0);break;
             case GuildPage.EchoDifficulty: Enter(GuildPage.Echoes, Echo); break;
             case GuildPage.SpoilerWarning: Enter(GuildPage.Echoes, EchoCount-1); break;
@@ -190,28 +224,44 @@ internal sealed class GuildMenuNavigation
             case GuildPage.Services:
                 if (Focus == Services.Length) return GuildChoice.Leave;
                 if (Services[Focus] == GuildPage.Secrets) return GuildChoice.OpenSecrets;
-                Enter(Services[Focus], 0);
+                Push(Services[Focus], 0);
                 return GuildChoice.None;
             case GuildPage.Hunts when HuntCount>0: return GuildChoice.Accept;
-            case GuildPage.Training when Focus == RosterRow:
+            case GuildPage.ArmyCommand:
+                if(Focus==0||Focus==1){TrainingBrowseMode=Focus==0?1:2;Push(GuildPage.Training,0);}
+                else if(Focus==2)Push(GuildPage.ArmyRoster,0);
+                else if(Focus==3)Push(GuildPage.WarSquads,0);
+                else if(Focus==4)return GuildChoice.CycleStance;
+                else if(Focus==5)return GuildChoice.CycleDirective;
+                else if(Focus==6)return GuildChoice.CycleMutator;
+                else return GuildChoice.ExportChronicle;
+                return GuildChoice.None;
+            case GuildPage.Expeditions:return GuildChoice.ExpeditionAction;
+            case GuildPage.Training when TrainingBrowseMode==0 && Focus == RosterRow:
                 Enter(GuildPage.ArmyRoster, 0);
                 return GuildChoice.None;
-            case GuildPage.Training when Focus == DirectiveRow:
+            case GuildPage.Training when TrainingBrowseMode==0 && Focus == DirectiveRow:
                 return GuildChoice.CycleDirective;
-            case GuildPage.Training when Focus == QuartermasterRow:
+            case GuildPage.Training when TrainingBrowseMode==0 && Focus == QuartermasterRow:
                 Enter(GuildPage.Quartermaster, 0);
                 return GuildChoice.None;
-            case GuildPage.Training when Focus == CodexRow:
+            case GuildPage.Training when TrainingBrowseMode==0 && Focus == CodexRow:
                 Enter(GuildPage.Codex, 0);
                 return GuildChoice.None;
             case GuildPage.Training when Focus < TrainingDrillCount && drillAvailable:
-                Drill = Focus;
-                Enter(GuildPage.Difficulty, 0);
+                Drill = TrainingDrillAt(Focus);
+                Push(GuildPage.Difficulty, 0);
                 return GuildChoice.None;
             case GuildPage.ArmyRoster:
                 return GuildChoice.CycleDoctrine;
             case GuildPage.Quartermaster:
-                return GuildChoice.BuyQuartermaster;
+            case GuildPage.CastleDevelopment:
+                PurchaseIndex=PurchaseTransactionIndex;
+                Push(GuildPage.PurchaseConfirm,0);
+                return GuildChoice.None;
+            case GuildPage.PurchaseConfirm:
+                if(Focus==1){var result=GuildChoice.BuyQuartermaster;Back();return result;}
+                Back();return GuildChoice.None;
             case GuildPage.PartyTalents:
                 return GuildChoice.CycleTalent;
             case GuildPage.WarSquads:
@@ -223,7 +273,11 @@ internal sealed class GuildMenuNavigation
             case GuildPage.Codex when Focus == 2:
                 return GuildChoice.CycleHuntModifier;
             case GuildPage.Codex when Focus == 3:
-                Enter(GuildPage.TreasureJournal,0);
+                Push(GuildPage.TreasureRegions,0);
+                return GuildChoice.None;
+            case GuildPage.TreasureRegions when TreasureRegions.Length>0:
+                TreasureRegion=TreasureRegions[Math.Clamp(Focus,0,TreasureRegions.Length-1)];
+                Push(GuildPage.TreasureJournal,0);
                 return GuildChoice.None;
             case GuildPage.Codex when Focus == 4:
                 return GuildChoice.CycleMutator;

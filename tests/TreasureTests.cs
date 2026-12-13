@@ -60,9 +60,10 @@ internal static class TreasureTests
             Check(ArmyProgressionRules.TryPersistPendingSave(ledgerFile,ref index,pending,ref owner,true,false,out _)&&ArmyProgressionRules.ResolveSnapshot(ArmyProgressionRules.LoadIndexFromDisk(ledgerFile).Index,"DISCOVERY").TreasureJournal[profile.Key].Obtained.Count==1,"Successful durable publication uses frozen discovery, not later live mutation");
         }
         finally{if(Directory.Exists(ledgerFile))Directory.Delete(ledgerFile);if(File.Exists(ledgerFile))File.Delete(ledgerFile);if(File.Exists(ledgerFile+".bak"))File.Delete(ledgerFile+".bak");Directory.Delete(tmp);}
-        var menu=new GuildMenuNavigation{TreasureRowCount=212};menu.OpenDirect(GuildPage.Codex,10);for(int i=0;i<3;i++)menu.Move(false,true);menu.Confirm(false,false,GuildQuestState.NoContract,true);
-        menu.Confirm(true,true,GuildQuestState.NoContract,true);Check(menu.Page==GuildPage.TreasureJournal&&menu.RowCount==212,"Native-control Codex route opens full journal");
-        menu.MovePage(false,true);Check(menu.Focus==4&&menu.Back()&&menu.Page==GuildPage.Codex&&menu.Focus==3,"Journal pagination and cancellation restore context");
+        var menu=new GuildMenuNavigation{TreasureRowCount=212,TreasureRegions=new[]{"Tinto Mines"}};menu.OpenDirect(GuildPage.Codex,10);for(int i=0;i<3;i++)menu.Move(false,true);menu.Confirm(false,false,GuildQuestState.NoContract,true);
+        menu.Confirm(true,true,GuildQuestState.NoContract,true);Check(menu.Page==GuildPage.TreasureRegions,"Native-control Codex route opens habitat selection");
+        menu.Confirm(false,false,GuildQuestState.NoContract,true);menu.Confirm(true,true,GuildQuestState.NoContract,true);Check(menu.Page==GuildPage.TreasureJournal&&menu.RowCount==212&&menu.TreasureRegion=="Tinto Mines","Selected habitat opens the matching journal");
+        menu.MovePage(false,true);Check(menu.Focus==GuildRebornScreen.RowsPerPage&&menu.Back()&&menu.Page==GuildPage.TreasureRegions&&menu.Focus==0&&menu.Back()&&menu.Page==GuildPage.Codex&&menu.Focus==3,"Journal pagination and cancellation restore habitat then archive context");
         foreach(double elite in new[]{1d,1.5,2})
         {
             var random=new Random(9020);var counts=new int[5];const int n=200000;

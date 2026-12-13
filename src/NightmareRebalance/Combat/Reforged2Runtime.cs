@@ -37,6 +37,7 @@ internal static class Reforged2Runtime
     static bool bossEnragedInBattle;
     static int battleCombos, battleSurges, battleOverdrives;
     static readonly Dictionary<IntPtr, int> bossPhases = new();
+    static readonly Dictionary<IntPtr, (string SourceId, bool Boss)> bossKinds = new();
     static readonly Dictionary<IntPtr, int> armorBreaks = new();
     static readonly HashSet<IntPtr> surgedPlayers = new();
     static readonly HashSet<IntPtr> ripostePlayers = new();
@@ -47,7 +48,7 @@ internal static class Reforged2Runtime
     readonly record struct PendingPlayerHitEffects(
         bool IsMagic,
         CharacterTalent Talent,
-        int SelfHeal,
+        double LifestealRate,
         bool ConsumeFirstStrike,
         string FirstStrikeName,
         int FirstStrikeBonus,
@@ -124,6 +125,7 @@ internal static class Reforged2Runtime
         Momentum = 0;
         OverdriveUntilTurn = -1;
         bossPhases.Clear();
+        bossKinds.Clear();
         armorBreaks.Clear();
         surgedPlayers.Clear();
         ripostePlayers.Clear();
@@ -164,7 +166,7 @@ internal static class Reforged2Runtime
             }
         }
 
-        bool hasBoss = w.pm_data != null && w.pm_data.Any(u => u != null && !u.IsPlayer && u.max_hp >= 1200);
+        bool hasBoss = w.pm_data != null && w.pm_data.Any(IsBossCombatant);
         if (hasBoss && ArmyProgressionRuntime.HasUpgrade("scout-network") && !ScannerVisible)
         {
             ScannerVisible = true;
@@ -333,7 +335,7 @@ internal static class Reforged2Runtime
         if (player == null || !player.IsPlayer || player.IsDead) return;
         int remainingHp = player.hp; // Native reaction already updated this HP.
 
-        if (attackerSlot >= 0 && attackerSlot < w.pm_data.Length && w.pm_data[attackerSlot] is { max_hp: >= 1200 })
+        if (attackerSlot >= 0 && attackerSlot < w.pm_data.Length && IsBossCombatant(w.pm_data[attackerSlot]))
             GainMomentum(10, w);
 
         if (!SurgeEnabled) return;
@@ -410,7 +412,9 @@ internal static class Reforged2Runtime
     internal static void OnBattleNonVictory(BATTLE_WORK? w = null)
     {
         WinStreak = 0;
-        if (ApexEnabled && w?.pm_data != null && !TowerOfDunanRuntime.BattleInProgress)
+        if (ApexEnabled && w?.pm_data != null && Combat.StatsMatch(w) && HuntLaunchProof.Matches(w) &&
+            !HuntLaunchProof.FixtureProof && HuntRuntime.Active == null && !HallFirstContact.UsesOriginalHp() &&
+            !TowerOfDunanRuntime.BattleInProgress && !SuperbossRuntime.BattleInProgress && !CirculatingPathsRuntime.BattleInProgress)
         {
             var topEnemy = w.pm_data
                 .Where(u => u != null && !u.IsPlayer && u.hp > 0 && !u.IsDead)
@@ -527,6 +531,26 @@ internal static class Reforged2Runtime
         if (ScannerVisible) FlashBanner("Tactical Scanner ON (F4 to hide)", 1800, "muted");
     }
 
+    internal static bool IsBossCombatant(PM_DATA? unit)
+    {
+        if (unit == null || unit.IsPlayer) return false;
+        string id = unit.monster_data?.id ?? "";
+        var w = Framework.Singleton<BATTLE_WORK>.instance;
+        bool ownedContext = Combat.State is { Ready: true, Allowed: true, StatsAllowed: true } s &&
+            w != null && s.Work == w.Pointer;
+        bool optionalBoss = SuperbossRuntime.BattleInProgress || CirculatingPathsRuntime.BattleInProgress;
+        // Pre-initialization/UI reads cannot permanently classify an actor before
+        // its native source-copy provenance exists.
+        if (!ownedContext) return CombatSustainRules.IsBossCombatant(false, optionalBoss, unit.max_hp);
+        if (bossKinds.TryGetValue(unit.Pointer, out var cached) && cached.SourceId == id) return cached.Boss;
+        bool verifiedOrdinary = unit.monster_data is {} data &&
+            CombatReforgedRuntime.Audit.Enemies.FirstOrDefault(a => a.Id == id) is {} source &&
+            DifficultyProvenance.Regular(w!, data, source.Signature);
+        bool boss = CombatSustainRules.IsBossCombatant(verifiedOrdinary, optionalBoss, unit.max_hp);
+        bossKinds[unit.Pointer] = (id, boss);
+        return boss;
+    }
+
     internal static string ResolveEnemyDisplayName(PM_DATA unit, out string role)
     {
         string id = unit.monster_data?.id ?? "";
@@ -556,7 +580,7 @@ internal static class Reforged2Runtime
                 return bossTrial.Name;
             }
         }
-        role = unit.max_hp >= 1200 ? "Boss" : "Enemy";
+        role = IsBossCombatant(unit) ? "Boss" : "Enemy";
         try
         {
             if (unit.monster_data != null && unit.monster_data.name_id > 0)
@@ -574,7 +598,7 @@ internal static class Reforged2Runtime
         if (!TelegraphsEnabled || w?.pm_data == null) return;
         foreach (var unit in w.pm_data)
         {
-            if (unit == null || unit.IsPlayer || unit.hp <= 0 || unit.IsDead || unit.max_hp < 1200) continue;
+            if (unit == null || unit.IsPlayer || unit.hp <= 0 || unit.IsDead || !IsBossCombatant(unit)) continue;
             int prev = bossPhases.GetValueOrDefault(unit.Pointer, 0);
             string name = ResolveEnemyDisplayName(unit, out _);
             string msg = Reforged2Rules.BossPhaseBanner(name, unit.hp, unit.max_hp, prev, out int next);
@@ -613,16 +637,17 @@ internal static class Reforged2Runtime
         result = Reforged2Rules.ApplyGrandArmory(result, ArmyProgressionRuntime.HasUpgrade("grand-armory"));
 
         var (talent, mRank) = ArmyProgressionRuntime.GetCharacterTalent(attacker.chara_id);
-        result = Reforged5Rules.ApplyTalentPhysical(result, talent, mRank, out int selfHeal);
+        result = Reforged5Rules.ApplyTalentPhysical(result, talent, mRank, out _);
+        double lifestealRate = talent == CharacterTalent.Berserker ? 0.05 : 0;
         if (ActiveTalentSet == TalentSetBonus.BalancedVanguard)
             result = Math.Max(result + 1, (int)Math.Round(result * 1.08, MidpointRounding.AwayFromZero));
         else if (ActiveTalentSet == TalentSetBonus.WarbandFury)
         {
             result = Math.Max(result + 1, (int)Math.Round(result * 1.10, MidpointRounding.AwayFromZero));
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.03, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.03;
         }
         if (TowerOfDunanRuntime.HasRelic("vampiric-fang"))
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.10, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.10;
         if (TowerOfDunanRuntime.HasRelic("blood-pact"))
             result = Math.Max(result + 1, (int)Math.Round(result * 1.25, MidpointRounding.AwayFromZero));
         if (TowerOfDunanRuntime.HasRelic("black-sword-echo"))
@@ -636,9 +661,9 @@ internal static class Reforged2Runtime
         if (CirculatingPathsRuntime.HasBlessing("serpent-fang"))
             result = Math.Max(result + 1, (int)Math.Round(result * 1.15, MidpointRounding.AwayFromZero));
         if (SuperbossRuntime.HasTrophy("eternal-neclord"))
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.08, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.08;
         if (CirculatingPathsRuntime.HasBlessing("vampiric-seal"))
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.10, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.10;
 
         if (attacker.chara_no is >= 3 and < 6 && (CombosEnabled || PerksEnabled))
         {
@@ -734,7 +759,7 @@ internal static class Reforged2Runtime
             pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: false,
                 Talent: talent,
-                SelfHeal: selfHeal,
+                LifestealRate: lifestealRate,
                 ConsumeFirstStrike: consumeFirstStrike,
                 FirstStrikeName: firstStrikeName,
                 FirstStrikeBonus: firstStrikeBonus,
@@ -760,7 +785,7 @@ internal static class Reforged2Runtime
         var w = Framework.Singleton<BATTLE_WORK>.instance;
         if (w == null || !Combat.Matches(w) || !NativeActionEffects.TryKey(w,caster,StarBondRuntime.Enemy(w,mokuhyo),true,out _)) return damage;
         int result = damage;
-        int selfHeal = 0;
+        double lifestealRate = 0;
 
         result = Reforged2Rules.ApplyGrandArmory(result, ArmyProgressionRuntime.HasUpgrade("grand-armory"));
 
@@ -789,9 +814,9 @@ internal static class Reforged2Runtime
         if (CirculatingPathsRuntime.HasBlessing("serpent-fang"))
             result = Math.Max(result + 1, (int)Math.Round(result * 1.15, MidpointRounding.AwayFromZero));
         if (SuperbossRuntime.HasTrophy("eternal-neclord"))
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.08, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.08;
         if (CirculatingPathsRuntime.HasBlessing("vampiric-seal"))
-            selfHeal += Math.Max(1, (int)Math.Round(result * 0.10, MidpointRounding.AwayFromZero));
+            lifestealRate += 0.10;
         if (caster.chara_no is >= 3 and < 6 && (CombosEnabled || PerksEnabled))
         {
             var (_, backAlive) = FormationCounts(w);
@@ -867,7 +892,7 @@ internal static class Reforged2Runtime
             pendingHits[effectKey] = new PendingPlayerHitEffects(
                 IsMagic: true,
                 Talent: mTalent,
-                SelfHeal: selfHeal,
+                LifestealRate: lifestealRate,
                 ConsumeFirstStrike: consumeFirstStrike,
                 FirstStrikeName: firstStrikeName,
                 FirstStrikeBonus: firstStrikeBonus,
@@ -902,8 +927,9 @@ internal static class Reforged2Runtime
 
         if (NativeActionEffects.TryKey(w,actor,enemy,isMagic,out var effectKey) && pendingHits.Remove(effectKey, out var fx) && fx.IsMagic==isMagic)
         {
-            if (fx.SelfHeal > 0 && actor.hp > 0 && actor.hp < actor.max_hp)
-                actor.hp = (short)Math.Min(actor.max_hp, actor.hp + fx.SelfHeal);
+            int heal = CombatSustainRules.Lifesteal(committedDamage, fx.LifestealRate);
+            if (heal > 0 && actor.hp > 0 && actor.hp < actor.max_hp)
+                actor.hp = (short)Math.Min(actor.max_hp, actor.hp + heal);
 
             if (fx.GrantArcaneConclaveMomentum)
                 GainMomentum(8, w);
@@ -989,60 +1015,16 @@ internal static class Reforged2Runtime
 
     internal static bool TryPurchaseQuartermaster(int rowIndex, out string feedback)
     {
-        int upgradeCount = Reforged2Rules.CastleUpgrades.Length;
-        if (rowIndex >= 0 && rowIndex < upgradeCount)
-            return ArmyProgressionRuntime.TryUnlockUpgrade(Reforged2Rules.CastleUpgrades[rowIndex], out feedback);
-
-        int offerIndex = rowIndex - upgradeCount;
-        if (offerIndex < 0 || offerIndex >= Reforged2Rules.QuartermasterStock.Length)
-        {
-            feedback = "Invalid Quartermaster item.";
-            return false;
-        }
-        var offer = Reforged2Rules.QuartermasterStock[offerIndex];
-        if (ArmyProgressionRuntime.Current.Commendations < offer.CostCommendations)
-        {
-            feedback = $"Need {offer.CostCommendations} Commendation(s) (you have {ArmyProgressionRuntime.Current.Commendations}).";
-            return false;
-        }
-        var game = Framework.Singleton<GAME_WORK>.instance;
-        var bag = game?.party_data?.party_item;
-        if (game == null || bag == null || bag.Length != 30)
-        {
-            feedback = "Party inventory is unavailable right now.";
-            return false;
-        }
-        var audit = HuntGuildRuntime.Items.FirstOrDefault(x => x.Id == offer.ItemId);
-        if (audit == null)
-        {
-            feedback = "Audited item definition is unavailable.";
-            return false;
-        }
-        int emptySlot = -1;
-        for (int i = 0; i < bag.Length; i++)
-        {
-            if (bag[i] != null && bag[i].item_no == 0) { emptySlot = i; break; }
-        }
-        if (emptySlot < 0)
-        {
-            feedback = "Your party bag is full (30/30). Make room first.";
-            return false;
-        }
-        var nativeData = G2_SYS.G2_data_get(game.ovit_data, audit.Kind, audit.Number);
-        if (nativeData == null)
-        {
-            feedback = "Native item template unavailable on this map.";
-            return false;
-        }
-        if (G2_SYS.G2_item_search(audit.Kind, audit.Number, 0) < 0)
-            G2_SYS.G2_have_data_put(audit.Kind, audit.Number, nativeData);
-
-        bag[emptySlot].item_no = (byte)audit.Number;
-        bag[emptySlot].use_cnt = (byte)audit.UseCount;
-        ArmyProgressionRuntime.SpendCommendations(offer.CostCommendations);
-        feedback = $"Acquired {offer.Name}! (-{offer.CostCommendations} Commendations; save to persist ledger.)";
-        Plugin.Logger.LogInfo($"Quartermaster: granted {offer.Name} (kind={audit.Kind}, no={audit.Number}) for {offer.CostCommendations} Commendations.");
-        return true;
+        if(!CastleGuildRuntime.Context){feedback="The Quartermaster is unavailable right now.";return false;}
+        int upgrades=Reforged2Rules.CastleUpgrades.Length;
+        if(rowIndex>=0&&rowIndex<upgrades)return ArmyProgressionRuntime.TryUnlockUpgrade(Reforged2Rules.CastleUpgrades[rowIndex],out feedback);
+        int index=rowIndex-upgrades;
+        if(index<0||index>=Reforged2Rules.QuartermasterStock.Length){feedback="That supply is unavailable.";return false;}
+        var offer=Reforged2Rules.QuartermasterStock[index];
+        var audit=HuntGuildRuntime.Items.FirstOrDefault(x=>x.Id==offer.ItemId);
+        if(audit==null){feedback="The audited supply definition is unavailable.";return false;}
+        return GuildPurchaseRuntime.TryBuy(audit.Kind,audit.Number,offer.CostCommendations,offer.Name,
+            native=>GuildItemRuntime.MatchesText(GuildItemRuntime.ItemSignature(native,audit),audit),out feedback);
     }
 }
 

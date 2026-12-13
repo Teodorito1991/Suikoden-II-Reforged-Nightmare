@@ -32,7 +32,13 @@ internal sealed record SkirmishSpec(
     int EnemyDefBonus,
     bool GrantEnemyCritical,
     int BasePotch,
-    int Commendations);
+    int Commendations,
+    SkirmishObjective Objective = SkirmishObjective.CommanderRout,
+    int RequiredRouts = 0,
+    int MinimumTurn = 0,
+    int MaximumTurn = 24,
+    int MinimumAllies = 1,
+    SkirmishPersonality Personality = SkirmishPersonality.Balanced);
 
 internal sealed record QuartermasterOffer(
     string ItemId,
@@ -47,38 +53,40 @@ internal readonly record struct CombatComboResult(string Name, int BonusDamage);
 
 internal static class Reforged2Rules
 {
+    // Existing IDs/order remain stable. Late-war aliases now use the proven
+    // War 1/2/3 transition families instead of exposing unaccepted War 6/13.
     internal static readonly SkirmishSpec[] Skirmishes =
     {
-        new("crimson-vanguard", "Skirmish I: Crimson", "Custom War · Map 1",
-            "Custom tactical clash against a reinforced Highland vanguard. No turn-3 cutoff; rout the enemy commander.",
-            BaseWarNumber: 1, EnemyAtkBonus: 2, EnemyDefBonus: 1, GrantEnemyCritical: false, BasePotch: 1800, Commendations: 2),
-        new("ironclad-siege", "Skirmish II: Siege", "Custom War · Fort Map",
-            "Command all four allied squads against armored siege forces. Hold the fort or rout the enemy commander.",
-            BaseWarNumber: 2, EnemyAtkBonus: 1, EnemyDefBonus: 2, GrantEnemyCritical: false, BasePotch: 2200, Commendations: 3),
-        new("highland-grand-army", "Skirmish III: Grand", "Custom War · Map 9",
-            "Elite Highland Grand Army showdown with Veteran tactics, boosted enemy commanders, and high Commendation spoils.",
-            BaseWarNumber: 3, EnemyAtkBonus: 2, EnemyDefBonus: 2, GrantEnemyCritical: true, BasePotch: 2800, Commendations: 4),
-        new("cavalry-blitz", "Skirmish IV: Blitz", "Custom War · Map 11",
-            "High-tempo clash against Kiba's reinforced strike force (+3 ATK, Critical). Outmaneuver and break their line.",
-            BaseWarNumber: 6, EnemyAtkBonus: 3, EnemyDefBonus: 1, GrantEnemyCritical: true, BasePotch: 3200, Commendations: 4),
-        new("nightmare-front", "Skirmish V: Nightmare", "Custom War · Map 8",
-            "Endgame Rockaxe Front gauntlet against elite Highland forces (+3 ATK / +3 DEF, Critical). Maximum spoils.",
-            BaseWarNumber: 13, EnemyAtkBonus: 3, EnemyDefBonus: 3, GrantEnemyCritical: true, BasePotch: 4000, Commendations: 5),
-        new("iron-vanguard", "Skirmish VI: Iron", "Custom War · Map 1",
-            "Armored vanguard clash (+3 ATK / +2 DEF, Critical). Break through fortified frontline commanders.",
-            BaseWarNumber: 1, EnemyAtkBonus: 3, EnemyDefBonus: 2, GrantEnemyCritical: true, BasePotch: 3400, Commendations: 4),
-        new("fortress-gauntlet", "Skirmish VII: Bastion", "Custom War · Fort Map",
-            "Heavy siege endurance test (+2 ATK / +4 DEF, Critical). Outlast and dismantle the armored assault.",
-            BaseWarNumber: 2, EnemyAtkBonus: 2, EnemyDefBonus: 4, GrantEnemyCritical: true, BasePotch: 3800, Commendations: 5),
-        new("imperial-apex", "Skirmish VIII: Apex", "Custom War · Map 8",
-            "Ultimate endgame Highland Imperial Army showdown (+4 ATK / +4 DEF, Critical). Highest Commendation payout.",
-            BaseWarNumber: 13, EnemyAtkBonus: 4, EnemyDefBonus: 4, GrantEnemyCritical: true, BasePotch: 5000, Commendations: 6),
-        new("twin-blades", "Skirmish IX: Blades", "Custom War · Map 11",
-            "Relentless Kiba elite strike force (+4 ATK / +3 DEF, Critical). Survive the charge and shatter their flank.",
-            BaseWarNumber: 6, EnemyAtkBonus: 4, EnemyDefBonus: 3, GrantEnemyCritical: true, BasePotch: 4600, Commendations: 6),
-        new("dunan-finale", "Skirmish X: Finale", "Custom War · Map 9",
-            "Grand Championship showdown on Muse Plain (+5 ATK / +5 DEF, Critical). Ultimate test for Marshal-rank armies.",
-            BaseWarNumber: 3, EnemyAtkBonus: 5, EnemyDefBonus: 5, GrantEnemyCritical: true, BasePotch: 6000, Commendations: 8)
+        new("crimson-vanguard", "Border Clash", "Highland foothills · War 1",
+            "Rout the enemy commander. A mobile vanguard presses your line; every allied squad is player-controlled.",
+            1, 1, 0, false, 1800, 2, Personality: SkirmishPersonality.Aggressive),
+        new("ironclad-siege", "Hold the Fort", "Mercenary Fortress · War 2",
+            "Hold the fort through turn 8 with at least two squads remaining, or rout the enemy commander. Enemy entry into the fort ends the exercise.",
+            2, 0, 1, false, 2200, 3, SkirmishObjective.HoldFort, MinimumTurn: 8, MaximumTurn: 12, MinimumAllies: 2, Personality: SkirmishPersonality.Objective),
+        new("highland-grand-army", "Muse Breakthrough", "Muse Plain · War 3",
+            "From turn 4, hold the northern passage (columns 4–6, rows 1–3) with your commander after routing two escorts. Or rout their commander. Finish by turn 24.",
+            3, 1, 1, false, 2800, 4, SkirmishObjective.Breakthrough, RequiredRouts: 2, MinimumTurn: 4, MaximumTurn: 24, Personality: SkirmishPersonality.Defensive),
+        new("cavalry-blitz", "Eight-Turn Offensive", "Highland foothills · War 1",
+            "Rout the commander by the end of turn 8. The enemy commits to aggressive exchanges; a late finish earns no training spoils.",
+            1, 2, 0, false, 3200, 4, SkirmishObjective.TimedRout, MaximumTurn: 8, Personality: SkirmishPersonality.Aggressive),
+        new("nightmare-front", "Break the Screen", "Muse Plain · War 3",
+            "Rout four enemy escorts, or their commander, while preserving your own command. Enemy supports protect the line.",
+            3, 0, 1, false, 3400, 4, SkirmishObjective.EscortHunt, RequiredRouts: 4, MaximumTurn: 24, Personality: SkirmishPersonality.Support),
+        new("iron-vanguard", "Vanguard Hunt", "Highland foothills · War 1",
+            "Rout two enemy escorts, or their commander. Choose accessible targets instead of throwing your army at the command unit.",
+            1, 0, 1, false, 2600, 3, SkirmishObjective.EscortHunt, RequiredRouts: 2, MaximumTurn: 20, Personality: SkirmishPersonality.Flanking),
+        new("fortress-gauntlet", "Bastion Counterstroke", "Mercenary Fortress · War 2",
+            "Hold until turn 6, then rout the commander before turn 14 ends. The fort must remain unbreached throughout.",
+            2, 1, 1, false, 3800, 5, SkirmishObjective.Counterstroke, MinimumTurn: 6, MaximumTurn: 14, Personality: SkirmishPersonality.Attrition),
+        new("imperial-apex", "Commander's Stand", "Muse Plain · War 3",
+            "Preserve your commander and at least three allied squads through turn 10 while routing two enemy escorts, or rout the enemy commander.",
+            3, 1, 1, false, 4000, 5, SkirmishObjective.HoldCommand, RequiredRouts: 2, MinimumTurn: 10, MaximumTurn: 24, MinimumAllies: 3, Personality: SkirmishPersonality.CommanderHunter),
+        new("twin-blades", "Twin-Blade Raid", "Highland foothills · War 1",
+            "Rout two escorts by the end of turn 7, or their commander. Fast, coordinated strikes beat a prolonged frontal battle.",
+            1, 1, 0, false, 3600, 5, SkirmishObjective.EscortHunt, RequiredRouts: 2, MaximumTurn: 7, Personality: SkirmishPersonality.Flanking),
+        new("dunan-finale", "Dunan Grand Trial", "Muse Plain · War 3",
+            "Rout four escorts and the enemy commander, with at least two allied squads remaining. A developed army must coordinate its attack.",
+            3, 2, 1, false, 6000, 8, SkirmishObjective.GrandTrial, RequiredRouts: 4, MaximumTurn: 30, MinimumAllies: 2, Personality: SkirmishPersonality.CommanderHunter)
     };
 
     internal static readonly QuartermasterOffer[] QuartermasterStock =
@@ -355,7 +363,7 @@ internal static class Reforged2Rules
             if (!ledger.UnlockedHonors.Contains(h.Id) && IsMet(h.Id))
             {
                 ledger.UnlockedHonors.Add(h.Id);
-                ledger.Commendations = Math.Min(999, ledger.Commendations + 2);
+                ledger.Commendations = ProgressionSaveRules.AwardTotal(ledger.Commendations, 2);
                 newlyUnlocked.Add(h);
             }
         }

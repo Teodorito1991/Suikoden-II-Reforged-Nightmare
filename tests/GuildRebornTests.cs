@@ -27,8 +27,8 @@ internal static class GuildRebornTests
         {
             var view = new GuildMenuView("HUNT CONTRACTS", rows, focus, "", "", "", "", "", "", "", "", false);
             var page = GuildRebornScreen.Paginate(view);
-            check(page.Rows.Length <= 4 && page.Rows[page.Focus] == rows[focus] &&
-                page.Section.EndsWith($"{focus / 4 + 1}/3"), "Page boundary keeps selected contract visible");
+            check(page.Rows.Length <= GuildRebornScreen.RowsPerPage && page.Rows[page.Focus] == rows[focus] &&
+                page.Section.EndsWith($"{focus / GuildRebornScreen.RowsPerPage + 1}/2"), "Page boundary keeps selected contract visible");
         }
         menu.Open(false,10);
         Confirm();
@@ -45,6 +45,8 @@ internal static class GuildRebornTests
             menu.Open(false,10);
             Down();
             Confirm();
+            check(menu.Page==GuildPage.ArmyCommand,"Army service opens a dedicated management hub");
+            Confirm();
             for (int row = 0; row < drill; row++) Down();
             check(Confirm(available:false) == GuildChoice.None && menu.Page == GuildPage.Training,
                 "Unavailable drill cannot advance");
@@ -56,7 +58,7 @@ internal static class GuildRebornTests
             Down();
             check(Confirm() == GuildChoice.Start && menu.Focus == 1, "Veteran reachable as a separate row");
             check(menu.Back() && menu.Page == GuildPage.Training && menu.Focus == drill &&
-                menu.Back() && !menu.Back(), "Cancel returns through the correct parent");
+                menu.Back() && menu.Page==GuildPage.ArmyCommand && menu.Back() && !menu.Back(), "Cancel returns through the correct parent");
         }
         menu.Open(true,10);
         check(Confirm(GuildQuestState.AwaitingReport)==GuildChoice.Report, "Completed hunt opens report directly");
@@ -135,7 +137,7 @@ internal static class GuildRebornTests
         check(menu.Page==GuildPage.Echoes&&menu.Focus==HallTrialCatalogue.Entries.Length-1,"Expanded Hall navigation reaches the final selectable row");
         var echoes=HallTrialCatalogue.Entries.Select(x=>new GuildMenuRow(x.Name,"Locked")).ToArray();
         var echoPage=GuildRebornScreen.Paginate(new GuildMenuView("HALL",echoes,7,"","","","","","","","",false));
-        check(echoPage.Rows.Length==4&&echoPage.Focus==3&&echoPage.Rows[3]==echoes[7],"Hall pagination keeps final selected memory visible");
+        check(echoPage.Rows.Length==GuildRebornScreen.RowsPerPage&&echoPage.Focus==1&&echoPage.Rows[1]==echoes[7],"Hall pagination keeps final selected memory visible");
         var unknown=HallPresentation.View(0,_=>false,_=>true,"Locked","Back",false);
         check(unknown.Title=="Unknown Echo"&&unknown.Rows.All(x=>x==new GuildMenuRow("???","Locked")),"Locked memories hide boss identities");
         menu.Open(false,10);

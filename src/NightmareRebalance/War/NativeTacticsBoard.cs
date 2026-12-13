@@ -48,7 +48,8 @@ internal sealed class NativeTacticsBoard
             (side==1?b.Friends:b.Enemies).Add(view);if(side==1&&i==slot)b.Actor=view;
         }
         int war=war_h.g_w_war_no;var goal=b.Enemies.OrderBy(u=>u.Slot).FirstOrDefault();
-        (b.GoalX,b.GoalY)=war==2?(4,7):war==6?(3,2):war==13?(5,8):(goal.X,goal.Y);
+        (b.GoalX,b.GoalY)=TrainingWar.ActiveSkirmish?.Objective==SkirmishObjective.Breakthrough?(5,2):
+            war==2?(4,7):war==6?(3,2):war==13?(5,8):(goal.X,goal.Y);
         var costs=Costs(1,slot,b.GoalX,b.GoalY,1,true);Array.Copy(costs,b.GoalCosts,192);
         var moveScratch=new Il2CppStructArray<byte>(192);
         var attackScratch=new Il2CppStructArray<byte>(192);

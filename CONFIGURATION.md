@@ -1,5 +1,18 @@
 # Configuration
 
+## Dunan Ascension 10.0
+
+Generate the recommended Normal profile in a new directory with PowerShell 7.
+
+```powershell
+./tools/prepare-dunan-ascension.ps1 -OutputDirectory .\staging-dunan
+./tools/test-dunan-ascension.ps1
+```
+
+This extends Homecoming with `[Castle Guild] EnableDunanExpeditions = true`. The standalone option defaults off. Expeditions need functioning treasure discovery, regional tables, the Guild and the campaign ledger. Keep the matching JSON files with the generated CFG. Older custom role factors can override the 10.0 balance. The generator refuses to overwrite an existing profile and produces a checksum manifest. It never deploys to Steam.
+
+Keep Normal, base treasure settings, story availability and stock defeat. Leave anti-overlevel scaling, debug options, scene insertion and experimental warp off. S2Tower 0.9.0 by dimirkoden is separately required for Sajah. See the [player guide](docs/DUNAN-PLAYER-GUIDE.md).
+
 ## Reforged Treasures — 9.2
 
 The `[Reforged Treasures]` section is independent. A newly generated Homecoming

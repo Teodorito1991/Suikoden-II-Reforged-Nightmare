@@ -50,7 +50,7 @@ internal static class WarTacticsRuntime
         var units=(Il2CppReferenceArray<Il2CppReferenceArray<Il2CppStructArray<sbyte>>>)type.GetProperty("unit_init_data_"+war)!.GetValue(null)!;
         return units.Length==2&&units.All(s=>s.Length==15)&&Convert.ToHexString(SHA256.HashData(units.SelectMany(s=>s.SelectMany(u=>u.Select(v=>unchecked((byte)v)))).ToArray()))==row.GetProperty("Roster").GetString();
     }
-    internal static void Arm(){Clear();if(TrainingWar.Active&&!TrainingWar.VeteranActive)return;Armed=true;}
+    internal static void Arm(){Clear();if(TrainingWar.Active&&!TrainingWar.VeteranActive&&TrainingWar.ActiveSkirmish==null)return;Armed=true;}
     internal static void Begin()
     {
         Ready=false;AiFaulted=false;War=war_h.g_w_war_no;Generation++;Routed.Clear();Focus.Clear();Commitments.Clear();History.Clear();PhaseTurn=-1;ScoreChanges=SelectedChanges=0;ScoreTrace.Clear();CommandTrace.Clear();
@@ -63,7 +63,7 @@ internal static class WarTacticsRuntime
         Ready=true;Evidence=new(){War=War};
         if(!Probe)Plugin.Logger.LogInfo($"War Tactics {War} READY: native map {war_h.g_w_map_no}; tactical AI={AiAllowed(War)}; no launch/story edits.");
     }
-    internal static bool AiAllowed(int war)=>Ready&&Armed&&!AiFaulted&&War==war&&Config.Enabled&&Config.EnabledWars.Contains(war)&&Plugin.Options.EnableWarTactics.Value&&Plugin.Options.EnableNativeWarAI.Value&&(TrainingWar.VeteranActive||(war==2?War2Runtime.Policy is {EnemyAi:true}:war is 3 or 6 or 13?TotalWarRuntime.Rules.Scenarios.Any(p=>p.WarNumber==war&&p.EnemyAi):true));
+    internal static bool AiAllowed(int war)=>Ready&&Armed&&!AiFaulted&&War==war&&Config.Enabled&&Config.EnabledWars.Contains(war)&&Plugin.Options.EnableWarTactics.Value&&Plugin.Options.EnableNativeWarAI.Value&&(TrainingWar.VeteranActive||TrainingWar.ActiveSkirmish!=null||(war==2?War2Runtime.Policy is {EnemyAi:true}:war is 3 or 6 or 13?TotalWarRuntime.Rules.Scenarios.Any(p=>p.WarNumber==war&&p.EnemyAi):true));
     internal static void Clear(){if(Armed)Evidence.ChapterDestroyed=true;Armed=Ready=false;Routed.Clear();Focus.Clear();Commitments.Clear();History.Clear();PhaseTurn=-1;}
     internal static void Capture()
     {
@@ -102,13 +102,18 @@ internal static class WarTacticsRuntime
         int after=WarTacticsRules.Score(before,Config,b.Actor,c.act,chance,facts);
         int from=b.GoalCosts[b.Actor.Y*16+b.Actor.X],to=b.GoalCosts[c.ty*16+c.tx];
         if(c.act==1&&from<10000&&to<10000)after=(int)Math.Clamp((long)after+Math.Clamp(from-to,-3,3)*Config.FocusWeight,-30000,30000);
+        var scenario=TrainingWar.ActiveSkirmish;
+        WarManeuver maneuver=default;
+        if(Plugin.Options.EnableWarManeuvers.Value||scenario!=null)maneuver=b.Maneuver(c);
         if(Plugin.Options.EnableWarManeuvers.Value && NativeTacticsBoard.Cell(b.Actor.X,b.Actor.Y) &&
             b.Actor.Slot==slot && b.Actor.Hp>0)
         {
-            int revised=WarTacticsRules.Maneuver(after,War,b.Actor,c.act,chance,facts,b.Maneuver(c));
+            int revised=WarTacticsRules.Maneuver(after,War,b.Actor,c.act,chance,facts,maneuver);
             if(revised!=after)scope.ManeuverChanges++;
             after=revised;
         }
+        if(scenario!=null)
+            after=SkirmishRules.PersonalityScore(after,scenario,TrainingWar.VeteranActive,b.Actor,c.act,chance,facts,maneuver);
         var evidence=new CandidateEvidence(c.Pointer.ToInt64(),c.act,c.tx,c.ty,c.target,before,after);
         if(scope.TacticalCandidates.Count<2048)scope.TacticalCandidates.Add(evidence);else scope.Overflow=true;
         var native=evidence with{Before=originalNative};

@@ -80,6 +80,7 @@ internal sealed class ArmyLedgerState
 {
     public int SchemaVersion { get; set; } = 1;
     public Dictionary<int, CommanderProgress> Commanders { get; set; } = new();
+    public Dictionary<string, SkirmishRecord> TrainingRecords { get; set; } = new(StringComparer.Ordinal);
     public Dictionary<int, CharacterMastery> PartyMastery { get; set; } = new();
     public Dictionary<string, HallBossRecord> HallRecords { get; set; } = new(StringComparer.Ordinal);
     public HashSet<string> CastleUpgrades { get; set; } = new(StringComparer.Ordinal);
@@ -89,6 +90,7 @@ internal sealed class ArmyLedgerState
     public int CirculatingClears { get; set; }
     public Dictionary<string, BestiaryEntry> Bestiary { get; set; } = new(StringComparer.Ordinal);
     public Dictionary<string, TreasureJournalEntry> TreasureJournal { get; set; } = new(StringComparer.Ordinal);
+    public ExpeditionCampaign Expeditions { get; set; } = new();
     public NemesisRecord? ActiveNemesis { get; set; }
     public int NemesesSlain { get; set; }
     public int HighestTowerFloor { get; set; }
@@ -115,6 +117,7 @@ internal sealed class ArmyLedgerState
         var copy = new ArmyLedgerState
         {
             SchemaVersion = SchemaVersion,
+            Expeditions = Expeditions?.Clone() ?? new(),
             ActiveNemesis = ActiveNemesis?.Clone(),
             NemesesSlain = NemesesSlain,
             HighestTowerFloor = HighestTowerFloor,
@@ -140,6 +143,9 @@ internal sealed class ArmyLedgerState
         };
         foreach (var kv in Commanders)
             copy.Commanders[kv.Key] = kv.Value.Clone();
+        if(TrainingRecords!=null)
+            foreach(var kv in TrainingRecords)
+                if(kv.Value!=null)copy.TrainingRecords[kv.Key]=kv.Value.Clone();
         if (PartyMastery != null)
             foreach (var kv in PartyMastery)
                 copy.PartyMastery[kv.Key] = kv.Value.Clone();
@@ -209,6 +215,21 @@ internal static class ArmyProgressionRules
         _ => "Recruit"
     };
 
+    internal static string RankBenefits(ArmyRank rank) => rank switch
+    {
+        ArmyRank.Lieutenant => "+1 ATK",
+        ArmyRank.Captain => "+1 ATK / +1 DEF; doctrine specialization",
+        ArmyRank.General => "+2 ATK / +1 DEF; doctrine support bonus",
+        ArmyRank.Marshal => "+3 ATK / +2 DEF; full doctrine benefits",
+        _ => "Native base stats; promotion starts at 100 XP"
+    };
+    internal static string PromotionSummary(CommanderProgress p)
+    {
+        var rank=RankForXp(p.Xp);
+        return rank==ArmyRank.Marshal?$"Marshal · {p.Xp:N0} XP · {RankBenefits(rank)}":
+            $"{RankTitle(rank)} · {p.Xp}/{NextRankXp(rank)} XP · Next: {RankBenefits(rank+1)}";
+    }
+
     internal static string DoctrineTitle(ArmyDoctrine doctrine) => doctrine switch
     {
         ArmyDoctrine.Vanguard => "Vanguard",
@@ -219,9 +240,9 @@ internal static class ArmyProgressionRules
 
     internal static string DoctrineDescription(ArmyDoctrine doctrine) => doctrine switch
     {
-        ArmyDoctrine.Vanguard => "Captain: SP_MOUNT/SP_CRITICAL. General: +1 Assist ATK & offense ability.",
-        ArmyDoctrine.Bulwark => "Captain: SP_HP_PLUS. General: +1 Assist DEF & SP_BODY_GUARD.",
-        ArmyDoctrine.Tactician => "Captain: SP_SCOUT or +1 active use. General: +1 Assist DEF & SP_SEE_THROUGH.",
+        ArmyDoctrine.Vanguard => "Captain: Mounted ability (or Critical if already present). General: +1 support ATK and Critical, or +1 ATK if unavailable.",
+        ArmyDoctrine.Bulwark => "Captain: extra durability (or +1 DEF if already present). General: +1 support DEF and Bodyguard, or +1 DEF if unavailable.",
+        ArmyDoctrine.Tactician => "Captain: +1 use of a native active ability, or Scout if none. General: +1 support DEF and See Through, or another available active use.",
         _ => "Balanced rank stats only. Choose a Doctrine at Captain or higher."
     };
 
@@ -390,12 +411,30 @@ internal static class ArmyProgressionRules
         }
         try
         {
+            using var document = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 64 });
+            if (HasDuplicateProperties(document.RootElement))
+            {
+                status = LedgerParseStatus.Corrupt;
+                return false;
+            }
             var parsed = JsonSerializer.Deserialize<ArmyLedgerIndex>(json);
             if (parsed == null || parsed.SchemaVersion != 1 || parsed.Snapshots == null)
             {
                 status = LedgerParseStatus.Corrupt;
                 return false;
             }
+            if (parsed.Snapshots.Any(kv => string.IsNullOrWhiteSpace(kv.Key) ||
+                kv.Value == null || kv.Value.SchemaVersion != 1 || kv.Value.Commanders == null ||
+                kv.Value.Commanders.Any(c => c.Value == null) ||
+                kv.Value.PartyMastery?.Any(c => c.Value == null) == true ||
+                kv.Value.HallRecords?.Any(c => c.Value == null) == true ||
+                kv.Value.Bestiary?.Any(c => c.Value == null) == true) ||
+                parsed.Snapshots.Keys.Distinct(StringComparer.OrdinalIgnoreCase).Count() != parsed.Snapshots.Count)
+            {
+                status = LedgerParseStatus.Corrupt;
+                return false;
+            }
+            parsed.Snapshots = new(parsed.Snapshots, StringComparer.OrdinalIgnoreCase);
             index = parsed;
             status = LedgerParseStatus.Ok;
             return true;
@@ -405,6 +444,20 @@ internal static class ArmyProgressionRules
             status = LedgerParseStatus.Corrupt;
             return false;
         }
+    }
+
+    static bool HasDuplicateProperties(JsonElement value)
+    {
+        if (value.ValueKind == JsonValueKind.Object)
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var property in value.EnumerateObject())
+                if (!names.Add(property.Name) || HasDuplicateProperties(property.Value)) return true;
+        }
+        else if (value.ValueKind == JsonValueKind.Array)
+            foreach (var item in value.EnumerateArray())
+                if (HasDuplicateProperties(item)) return true;
+        return false;
     }
 
     internal static ArmyLedgerIndex ParseIndex(string json) =>
@@ -442,27 +495,33 @@ internal static class ArmyProgressionRules
         string SaveHash,
         IntPtr CampaignOwner,
         ArmyLedgerState FrozenSnapshot,
-        long CapturedUtcTicks);
+        long CapturedUtcTicks,
+        long CampaignEpoch = 0);
 
     internal static PendingCampaignSave? CapturePendingSaveSnapshot(
-        string path, string? saveHash, IntPtr campaignOwner, ArmyLedgerState liveCurrent, long utcTicks)
+        string path, string? saveHash, IntPtr campaignOwner, ArmyLedgerState liveCurrent, long utcTicks, long campaignEpoch = 0)
     {
         if (string.IsNullOrWhiteSpace(saveHash) || campaignOwner == IntPtr.Zero || liveCurrent == null)
             return null;
         return new PendingCampaignSave(
-            path, ExtractSaveSlot(path), saveHash, campaignOwner, liveCurrent.Clone(), utcTicks);
+            path, ExtractSaveSlot(path), saveHash, campaignOwner, liveCurrent.Clone(), utcTicks, campaignEpoch);
     }
 
     internal static bool TryCommitPendingSave(
         ArmyLedgerIndex index,
         PendingCampaignSave? pending,
         ref IntPtr boundCampaignOwner,
-        bool succeeded)
+        bool succeeded, long expectedEpoch = 0)
     {
         if (!succeeded || pending == null || string.IsNullOrWhiteSpace(pending.SaveHash) || pending.CampaignOwner == IntPtr.Zero)
             return false;
+        if (pending.CampaignEpoch != expectedEpoch) return false;
         if (boundCampaignOwner != IntPtr.Zero && pending.CampaignOwner != boundCampaignOwner)
             return false;
+        // A delayed completion cannot replace a newer snapshot of identical native
+        // bytes. Slot/name guessing is deliberately not used to resolve identity.
+        if (index.Snapshots.TryGetValue(pending.SaveHash, out var newer) &&
+            newer != null && newer.UpdatedUtcTicks > pending.CapturedUtcTicks) return false;
         boundCampaignOwner = pending.CampaignOwner;
         BindSnapshot(index, pending.SaveHash, pending.FrozenSnapshot, pending.CapturedUtcTicks, pending.SaveSlot);
         return true;
@@ -475,7 +534,7 @@ internal static class ArmyProgressionRules
     // still holds an index entry that never reached disk.
     internal static bool TryPersistPendingSave(string path, ref ArmyLedgerIndex index,
         PendingCampaignSave? pending, ref IntPtr owner, bool nativeSucceeded,
-        bool writeBlocked, out string? error)
+        bool writeBlocked, out string? error, long expectedEpoch = 0)
     {
         error = null;
         var candidate = new ArmyLedgerIndex {
@@ -483,7 +542,7 @@ internal static class ArmyProgressionRules
             Snapshots = new(index.Snapshots, index.Snapshots.Comparer)
         };
         IntPtr candidateOwner = owner;
-        if (!TryCommitPendingSave(candidate, pending, ref candidateOwner, nativeSucceeded)) return false;
+        if (!TryCommitPendingSave(candidate, pending, ref candidateOwner, nativeSucceeded, expectedEpoch)) return false;
         if (!SaveIndexToDisk(path, candidate, writeBlocked, out error)) return false;
         index = candidate;
         owner = candidateOwner;
@@ -645,11 +704,13 @@ internal static class ArmyProgressionRules
         int updated = 0, ranksGained = 0, leaderSample = 0;
         var seen = new HashSet<int>();
 
-        foreach (var p in participants)
+        foreach (var p in participants.Where(p=>p.NameId>0).GroupBy(p=>p.NameId).Select(g=>
+            new CommanderParticipation(g.Key,g.Select(p=>p.Name).FirstOrDefault(n=>!string.IsNullOrEmpty(n))??"",g.Any(p=>p.Leader),g.Any(p=>p.Survived))))
         {
-            if (p.NameId <= 0 || !seen.Add(p.NameId)) continue;
+            if (!seen.Add(p.NameId)) continue;
             int raw = baseXp + (p.Survived ? 20 : 0);
-            int awarded = (int)Math.Round(raw * mult * (p.Leader ? 1.0 : 0.75), MidpointRounding.AwayFromZero);
+            int awarded = (int)Math.Round(raw * mult * (p.Leader ? 1.0 : 0.75) *
+                (state.CastleUpgrades?.Contains("war-college")==true?1.25:1), MidpointRounding.AwayFromZero);
             if (p.Leader && leaderSample == 0) leaderSample = awarded;
 
             if (!state.Commanders.TryGetValue(p.NameId, out var entry))
@@ -663,7 +724,7 @@ internal static class ArmyProgressionRules
             }
 
             var before = RankForXp(entry.Xp);
-            entry.Xp = Math.Min(99999, entry.Xp + Math.Max(0, awarded));
+            entry.Xp = (int)Math.Min(int.MaxValue,(long)Math.Max(0,entry.Xp)+Math.Max(0,awarded));
             entry.DrillsWon++;
             if (RankForXp(entry.Xp) > before) ranksGained++;
             updated++;
@@ -682,26 +743,29 @@ internal static class ArmyProgressionRules
 
     internal static XpAwardSummary AwardStoryWarXp(ArmyLedgerState state, IReadOnlyList<CommanderParticipation> participants)
     {
-        int updated = 0, ranksGained = 0;
+        int updated = 0, ranksGained = 0, leaderSample = 0;
         var seen = new HashSet<int>();
-        foreach (var p in participants)
+        foreach (var p in participants.Where(p=>p.NameId>0).GroupBy(p=>p.NameId).Select(g=>
+            new CommanderParticipation(g.Key,g.Select(p=>p.Name).FirstOrDefault(n=>!string.IsNullOrEmpty(n))??"",g.Any(p=>p.Leader),g.Any(p=>p.Survived))))
         {
-            if (p.NameId <= 0 || !seen.Add(p.NameId)) continue;
+            if (!seen.Add(p.NameId)) continue;
             int raw = 60 + (p.Survived ? 20 : 0);
-            int awarded = (int)Math.Round(raw * (p.Leader ? 1.0 : 0.75), MidpointRounding.AwayFromZero);
+            int awarded = (int)Math.Round(raw * (p.Leader ? 1.0 : 0.75) *
+                (state.CastleUpgrades?.Contains("war-college")==true?1.25:1), MidpointRounding.AwayFromZero);
+            if(p.Leader&&leaderSample==0)leaderSample=awarded;
             if (!state.Commanders.TryGetValue(p.NameId, out var entry))
             {
                 entry = new CommanderProgress { NameId = p.NameId, Name = p.Name };
                 state.Commanders[p.NameId] = entry;
             }
             var before = RankForXp(entry.Xp);
-            entry.Xp = Math.Min(99999, entry.Xp + awarded);
+            entry.Xp = (int)Math.Min(int.MaxValue,(long)Math.Max(0,entry.Xp)+Math.Max(0,awarded));
             entry.StoryWarsWon++;
             if (RankForXp(entry.Xp) > before) ranksGained++;
             updated++;
         }
         state.TotalStoryWarsWon++;
-        return new XpAwardSummary(updated, ranksGained, 80, true);
+        return new XpAwardSummary(updated, ranksGained, leaderSample, true);
     }
 
     internal static XpAwardSummary AwardHallNightmareXp(ArmyLedgerState state, IReadOnlyList<(int NameId, string Name)> partyCommanders)
@@ -717,7 +781,7 @@ internal static class ArmyProgressionRules
                 state.Commanders[nameId] = entry;
             }
             var before = RankForXp(entry.Xp);
-            entry.Xp = Math.Min(99999, entry.Xp + 35);
+            entry.Xp = (int)Math.Min(int.MaxValue,(long)Math.Max(0,entry.Xp)+35);
             entry.NightmareClears++;
             if (RankForXp(entry.Xp) > before) ranksGained++;
             updated++;

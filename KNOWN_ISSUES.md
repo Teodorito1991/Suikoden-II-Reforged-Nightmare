@@ -1,6 +1,13 @@
 # Known issues and validation limits
 
-## Current — Reforged Treasures 9.2
+## Dunan Ascension 10.0
+
+- Ten contracts share two stock maps. Native armies, story gates, control timing and stock loss outcomes still apply. Some defeats lead to Game Over. See [individual conditions](docs/DUNAN-WARFARE.md).
+- A profile alone cannot add S2Tower or make a region reachable early. Expedition Recovery requires an actual eligible drop and inventory space. Survey has no loot requirement.
+- Preserve the mod ledger and its recovery file with the corresponding game saves. Reloading a branch or starting a new campaign changes which earned state applies. Older plugins cannot be expected to retain 10.0-only fields.
+- [Current verification](docs/DUNAN-ASCENSION.md) distinguishes component measurements and preview captures from live outcomes. Whole-campaign difficulty, every objective combination and final Sajah floors remain unverified.
+
+## Historical — Reforged Treasures 9.2
 
 - 212 source-backed monster/region profiles cover 70 names and 43 walking tables;
   unaudited regular records and mixed/unknown contexts retain native rewards.

@@ -44,8 +44,8 @@ internal static class WarRuntime
     static readonly HashSet<int> unsafeAbilities=new();
     internal static bool Active=>session.Active;
     internal static int Generation=>session.Generation;
-    internal static void Arm(){if(!TrainingWar.Active||ArmyProgressionRuntime.Enabled||ArmyProgressionRuntime.DirectivesEnabled)session.Arm();unsafeAbilities.Clear();}
-    internal static void Begin(){unsafeAbilities.Clear();bool allowTraining=TrainingWar.Active&&(ArmyProgressionRuntime.Enabled||ArmyProgressionRuntime.DirectivesEnabled);session.Begin(((!TrainingWar.Active&&Plugin.Options.EnableWarUnitProfiles.Value)||allowTraining)&&Plugin.CheckCompatibility(),war_h.g_w_war_no);}
+    internal static void Arm(){if(!TrainingWar.Active||ArmyProgressionRuntime.Enabled||ArmyProgressionRuntime.DirectivesEnabled||TrainingWar.ActiveSkirmish!=null)session.Arm();unsafeAbilities.Clear();}
+    internal static void Begin(){unsafeAbilities.Clear();bool allowTraining=TrainingWar.Active&&(ArmyProgressionRuntime.Enabled||ArmyProgressionRuntime.DirectivesEnabled||TrainingWar.ActiveSkirmish!=null);session.Begin(((!TrainingWar.Active&&Plugin.Options.EnableWarUnitProfiles.Value)||allowTraining)&&Plugin.CheckCompatibility(),war_h.g_w_war_no);}
     internal static void Clear(){session.Clear();unsafeAbilities.Clear();}
     static string Branch(byte type)=>type==war_data_h.INFANTRY?"Infantry":type==war_data_h.ARCHER?"Archer":type==war_data_h.MAGICIANS?"Magicians":"Unknown";
     static bool Usable(int id)

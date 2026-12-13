@@ -1,0 +1,835 @@
+{
+  "baseline": "9.2 Homecoming as installed, source9ab21a0",
+  "evidence": "Current authored source/formula projections reusing existing original-engine immutable-record components from v1.54. Not new rendered/native gameplay or final fairness certification.",
+  "native_fixture_provenance": "Existing original game/build and original raw damage/growth data; previous mod factors are NOT copied as new results.",
+  "normal_global_fallback": {
+    "hp": 1.6,
+    "damage": 1.45,
+    "experience": 1,
+    "potch": 1,
+    "recovery_max_level": 2
+  },
+  "role_counts": {
+    "Bruiser": 139,
+    "Bulwark": 34,
+    "Raider": 82,
+    "FragilePressure": 25
+  },
+  "old_role_factors": {
+    "Bruiser": [
+      1.35,
+      1.3
+    ],
+    "Raider": [
+      1.25,
+      1.4
+    ],
+    "Bulwark": [
+      1.6,
+      1.2
+    ],
+    "FragilePressure": [
+      1.2,
+      1.25
+    ]
+  },
+  "new_role_factors": {
+    "Bruiser": [
+      1.35,
+      1.3
+    ],
+    "Raider": [
+      1.25,
+      1.4
+    ],
+    "Bulwark": [
+      1.45,
+      1.25
+    ],
+    "FragilePressure": [
+      1.15,
+      1.3
+    ]
+  },
+  "stage_comparisons": [
+    {
+      "stage_comparison": "Opening / Highland",
+      "native_record": "va01_00_00",
+      "illustrative_player_level_bracket": "2\u20136",
+      "native_enemy_level": 2,
+      "role": "Bruiser",
+      "9_2_hp_projection": 20,
+      "10_0_hp_projection": 20,
+      "native_potch_per_enemy": 50,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 24,
+          "fixture_magic_defence": 22,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Armored": {
+          "fixture_defence": 59,
+          "fixture_magic_defence": 7,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 9,
+          "fixture_magic_defence": 57,
+          "prior_native_max_raw": 14,
+          "9_2_role_projection": 18,
+          "10_0_role_projection": 18
+        }
+      }
+    },
+    {
+      "stage_comparison": "Fortress / early wilderness comparison",
+      "native_record": "vb07_00_00",
+      "illustrative_player_level_bracket": "8\u201315",
+      "native_enemy_level": 10,
+      "role": "Bulwark",
+      "9_2_hp_projection": 480,
+      "10_0_hp_projection": 435,
+      "native_potch_per_enemy": 250,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 24,
+          "fixture_magic_defence": 22,
+          "prior_native_max_raw": 44,
+          "9_2_role_projection": 53,
+          "10_0_role_projection": 55
+        },
+        "Armored": {
+          "fixture_defence": 59,
+          "fixture_magic_defence": 7,
+          "prior_native_max_raw": 3,
+          "9_2_role_projection": 4,
+          "10_0_role_projection": 4
+        },
+        "Warded": {
+          "fixture_defence": 9,
+          "fixture_magic_defence": 57,
+          "prior_native_max_raw": 59,
+          "9_2_role_projection": 71,
+          "10_0_role_projection": 74
+        }
+      }
+    },
+    {
+      "stage_comparison": "Muse comparison",
+      "native_record": "vc02_00_00",
+      "illustrative_player_level_bracket": "12\u201320",
+      "native_enemy_level": 19,
+      "role": "Bruiser",
+      "9_2_hp_projection": 95,
+      "10_0_hp_projection": 95,
+      "native_potch_per_enemy": 150,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 68,
+          "fixture_magic_defence": 65,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Armored": {
+          "fixture_defence": 103,
+          "fixture_magic_defence": 50,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 53,
+          "fixture_magic_defence": 100,
+          "prior_native_max_raw": 22,
+          "9_2_role_projection": 29,
+          "10_0_role_projection": 29
+        }
+      }
+    },
+    {
+      "stage_comparison": "Sindar Ruins",
+      "native_record": "vc12_00_00",
+      "illustrative_player_level_bracket": "15\u201322",
+      "native_enemy_level": 16,
+      "role": "Bulwark",
+      "9_2_hp_projection": 432,
+      "10_0_hp_projection": 392,
+      "native_potch_per_enemy": 400,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 68,
+          "fixture_magic_defence": 65,
+          "prior_native_max_raw": 35,
+          "9_2_role_projection": 42,
+          "10_0_role_projection": 44
+        },
+        "Armored": {
+          "fixture_defence": 103,
+          "fixture_magic_defence": 50,
+          "prior_native_max_raw": 50,
+          "9_2_role_projection": 60,
+          "10_0_role_projection": 63
+        },
+        "Warded": {
+          "fixture_defence": 53,
+          "fixture_magic_defence": 100,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 2,
+          "10_0_role_projection": 3
+        }
+      }
+    },
+    {
+      "stage_comparison": "Headquarters / Cave of the Wind",
+      "native_record": "vd06_00_00",
+      "illustrative_player_level_bracket": "20\u201328",
+      "native_enemy_level": 21,
+      "role": "Bruiser",
+      "9_2_hp_projection": 182,
+      "10_0_hp_projection": 182,
+      "native_potch_per_enemy": 550,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 68,
+          "fixture_magic_defence": 65,
+          "prior_native_max_raw": 70,
+          "9_2_role_projection": 91,
+          "10_0_role_projection": 91
+        },
+        "Armored": {
+          "fixture_defence": 103,
+          "fixture_magic_defence": 50,
+          "prior_native_max_raw": 35,
+          "9_2_role_projection": 46,
+          "10_0_role_projection": 46
+        },
+        "Warded": {
+          "fixture_defence": 53,
+          "fixture_magic_defence": 100,
+          "prior_native_max_raw": 85,
+          "9_2_role_projection": 111,
+          "10_0_role_projection": 111
+        }
+      }
+    },
+    {
+      "stage_comparison": "Two River comparison",
+      "native_record": "vh04_00_00",
+      "illustrative_player_level_bracket": "25\u201335",
+      "native_enemy_level": 27,
+      "role": "Raider",
+      "9_2_hp_projection": 138,
+      "10_0_hp_projection": 138,
+      "native_potch_per_enemy": 800,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 68,
+          "fixture_magic_defence": 65,
+          "prior_native_max_raw": 70,
+          "9_2_role_projection": 98,
+          "10_0_role_projection": 98
+        },
+        "Armored": {
+          "fixture_defence": 103,
+          "fixture_magic_defence": 50,
+          "prior_native_max_raw": 81,
+          "9_2_role_projection": 113,
+          "10_0_role_projection": 113
+        },
+        "Warded": {
+          "fixture_defence": 53,
+          "fixture_magic_defence": 100,
+          "prior_native_max_raw": 85,
+          "9_2_role_projection": 119,
+          "10_0_role_projection": 119
+        }
+      }
+    },
+    {
+      "stage_comparison": "Greenhill comparison",
+      "native_record": "ve03_00_00",
+      "illustrative_player_level_bracket": "25\u201335",
+      "native_enemy_level": 15,
+      "role": "Bruiser",
+      "9_2_hp_projection": 61,
+      "10_0_hp_projection": 61,
+      "native_potch_per_enemy": 100,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 24,
+          "fixture_magic_defence": 22,
+          "prior_native_max_raw": 22,
+          "9_2_role_projection": 29,
+          "10_0_role_projection": 29
+        },
+        "Armored": {
+          "fixture_defence": 59,
+          "fixture_magic_defence": 7,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 9,
+          "fixture_magic_defence": 57,
+          "prior_native_max_raw": 37,
+          "9_2_role_projection": 48,
+          "10_0_role_projection": 48
+        }
+      }
+    },
+    {
+      "stage_comparison": "Matilda approach",
+      "native_record": "ve04_00_00",
+      "illustrative_player_level_bracket": "30\u201340",
+      "native_enemy_level": 15,
+      "role": "Bruiser",
+      "9_2_hp_projection": 61,
+      "10_0_hp_projection": 61,
+      "native_potch_per_enemy": 150,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 24,
+          "fixture_magic_defence": 22,
+          "prior_native_max_raw": 22,
+          "9_2_role_projection": 29,
+          "10_0_role_projection": 29
+        },
+        "Armored": {
+          "fixture_defence": 59,
+          "fixture_magic_defence": 7,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 9,
+          "fixture_magic_defence": 57,
+          "prior_native_max_raw": 37,
+          "9_2_role_projection": 48,
+          "10_0_role_projection": 48
+        }
+      }
+    },
+    {
+      "stage_comparison": "Luca-era / Twin Head Pass comparison",
+      "native_record": "vg04_00_00",
+      "illustrative_player_level_bracket": "32\u201342",
+      "native_enemy_level": 42,
+      "role": "Bruiser",
+      "9_2_hp_projection": 473,
+      "10_0_hp_projection": 473,
+      "native_potch_per_enemy": 2000,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 130,
+          "fixture_magic_defence": 120,
+          "prior_native_max_raw": 75,
+          "9_2_role_projection": 98,
+          "10_0_role_projection": 98
+        },
+        "Armored": {
+          "fixture_defence": 165,
+          "fixture_magic_defence": 105,
+          "prior_native_max_raw": 79,
+          "9_2_role_projection": 103,
+          "10_0_role_projection": 103
+        },
+        "Warded": {
+          "fixture_defence": 115,
+          "fixture_magic_defence": 155,
+          "prior_native_max_raw": 90,
+          "9_2_role_projection": 117,
+          "10_0_role_projection": 117
+        }
+      }
+    },
+    {
+      "stage_comparison": "Tinto Mines",
+      "native_record": "vg15_00_00",
+      "illustrative_player_level_bracket": "40\u201350",
+      "native_enemy_level": 43,
+      "role": "Bruiser",
+      "9_2_hp_projection": 284,
+      "10_0_hp_projection": 284,
+      "native_potch_per_enemy": 384,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 130,
+          "fixture_magic_defence": 120,
+          "prior_native_max_raw": 38,
+          "9_2_role_projection": 49,
+          "10_0_role_projection": 49
+        },
+        "Armored": {
+          "fixture_defence": 165,
+          "fixture_magic_defence": 105,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 115,
+          "fixture_magic_defence": 155,
+          "prior_native_max_raw": 53,
+          "9_2_role_projection": 69,
+          "10_0_role_projection": 69
+        }
+      }
+    },
+    {
+      "stage_comparison": "Late Highland / L'Renouille",
+      "native_record": "vj02_00_00",
+      "illustrative_player_level_bracket": "50\u201360",
+      "native_enemy_level": 58,
+      "role": "Bulwark",
+      "9_2_hp_projection": 2720,
+      "10_0_hp_projection": 2465,
+      "native_potch_per_enemy": 20000,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 130,
+          "fixture_magic_defence": 120,
+          "prior_native_max_raw": 253,
+          "9_2_role_projection": 304,
+          "10_0_role_projection": 316
+        },
+        "Armored": {
+          "fixture_defence": 165,
+          "fixture_magic_defence": 105,
+          "prior_native_max_raw": 218,
+          "9_2_role_projection": 262,
+          "10_0_role_projection": 273
+        },
+        "Warded": {
+          "fixture_defence": 115,
+          "fixture_magic_defence": 155,
+          "prior_native_max_raw": 268,
+          "9_2_role_projection": 322,
+          "10_0_role_projection": 335
+        }
+      }
+    },
+    {
+      "stage_comparison": "Final approach / world table",
+      "native_record": "wj_00_00",
+      "illustrative_player_level_bracket": "55\u201365",
+      "native_enemy_level": 58,
+      "role": "Bulwark",
+      "9_2_hp_projection": 2400,
+      "10_0_hp_projection": 2175,
+      "native_potch_per_enemy": 15000,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 130,
+          "fixture_magic_defence": 120,
+          "prior_native_max_raw": 248,
+          "9_2_role_projection": 298,
+          "10_0_role_projection": 310
+        },
+        "Armored": {
+          "fixture_defence": 165,
+          "fixture_magic_defence": 105,
+          "prior_native_max_raw": 213,
+          "9_2_role_projection": 256,
+          "10_0_role_projection": 266
+        },
+        "Warded": {
+          "fixture_defence": 115,
+          "fixture_magic_defence": 155,
+          "prior_native_max_raw": 263,
+          "9_2_role_projection": 316,
+          "10_0_role_projection": 329
+        }
+      }
+    },
+    {
+      "stage_comparison": "Optional Sajah",
+      "native_record": "vj18_00_00",
+      "illustrative_player_level_bracket": "55\u201365+",
+      "native_enemy_level": 1,
+      "role": "Bruiser",
+      "9_2_hp_projection": 14,
+      "10_0_hp_projection": 14,
+      "native_potch_per_enemy": 5,
+      "prior_native_formula_fixture_inputs": {
+        "Balanced": {
+          "fixture_defence": 24,
+          "fixture_magic_defence": 22,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Armored": {
+          "fixture_defence": 59,
+          "fixture_magic_defence": 7,
+          "prior_native_max_raw": 2,
+          "9_2_role_projection": 3,
+          "10_0_role_projection": 3
+        },
+        "Warded": {
+          "fixture_defence": 9,
+          "fixture_magic_defence": 57,
+          "prior_native_max_raw": 3,
+          "9_2_role_projection": 4,
+          "10_0_role_projection": 4
+        }
+      }
+    }
+  ],
+  "treasure_estimates_with_corrected_potch_baseline": [
+    {
+      "habitat": "Unnamed wilderness",
+      "additional_offers_per100": 43.23,
+      "rare_per100": 3.68,
+      "exceptional_per100": 0.92,
+      "extra_native_item_base_value_upper_bound_per100": 31368,
+      "actual_homecoming_base_potch_per100": 75000
+    },
+    {
+      "habitat": "North Swallow Pass",
+      "additional_offers_per100": 27.69,
+      "rare_per100": 2.36,
+      "exceptional_per100": 0.59,
+      "extra_native_item_base_value_upper_bound_per100": 23307,
+      "actual_homecoming_base_potch_per100": 90000
+    },
+    {
+      "habitat": "Sindar Ruins",
+      "additional_offers_per100": 40.94,
+      "rare_per100": 3.48,
+      "exceptional_per100": 0.87,
+      "extra_native_item_base_value_upper_bound_per100": 58626,
+      "actual_homecoming_base_potch_per100": 50000
+    },
+    {
+      "habitat": "Greenhill City",
+      "additional_offers_per100": 43.39,
+      "rare_per100": 3.69,
+      "exceptional_per100": 0.92,
+      "extra_native_item_base_value_upper_bound_per100": 91480,
+      "actual_homecoming_base_potch_per100": 160000
+    },
+    {
+      "habitat": "Tinto Mines",
+      "additional_offers_per100": 46.08,
+      "rare_per100": 3.92,
+      "exceptional_per100": 0.98,
+      "extra_native_item_base_value_upper_bound_per100": 253627,
+      "actual_homecoming_base_potch_per100": 400000
+    },
+    {
+      "habitat": "L'Renouille",
+      "additional_offers_per100": 46.08,
+      "rare_per100": 3.92,
+      "exceptional_per100": 0.98,
+      "extra_native_item_base_value_upper_bound_per100": 220098,
+      "actual_homecoming_base_potch_per100": 2000000
+    },
+    {
+      "habitat": "Sajah Tower",
+      "additional_offers_per100": 39.92,
+      "rare_per100": 3.4,
+      "exceptional_per100": 0.85,
+      "extra_native_item_base_value_upper_bound_per100": 222938,
+      "actual_homecoming_base_potch_per100": 1000
+    }
+  ],
+  "changes": [
+    "Once-per-defender-per-turn guard recovery",
+    "Lifesteal based on committed post-defence damage",
+    "Native ordinary provenance prevents HP-based boss promotion",
+    "Nemesis cannot be promoted from specialized/nonwalking encounters",
+    "Fatigue starts8/6, grows4percent perturn and stops30percent",
+    "Bulwark/FragilePressure pacing tradeoff"
+  ],
+  "character_growth_or_slots_changed": false,
+  "native_story_boss_or_hall_hp_changed": false,
+  "superboss_dragon_hp_and_shields_unchanged": [
+    30260,
+    7
+  ],
+  "native_raw_rng_changed": false,
+  "live_gameplay_balance_claim": false,
+  "counterfactual_party_vectors": [
+    {
+      "stage": "Opening",
+      "assumed_build": "Mixed",
+      "assumed_final_physical_attack": 30,
+      "assumed_magic": 20,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 26,
+      "spell_net_damage_formula_projection": 94,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Physical",
+      "assumed_final_physical_attack": 36,
+      "assumed_magic": 15,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 32,
+      "spell_net_damage_formula_projection": 89,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Magic",
+      "assumed_final_physical_attack": 24,
+      "assumed_magic": 24,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 20,
+      "spell_net_damage_formula_projection": 98,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Defensive",
+      "assumed_final_physical_attack": 26,
+      "assumed_magic": 18,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 22,
+      "spell_net_damage_formula_projection": 92,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Reasonably underprepared",
+      "assumed_final_physical_attack": 26,
+      "assumed_magic": 17,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 22,
+      "spell_net_damage_formula_projection": 91,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Optimized",
+      "assumed_final_physical_attack": 39,
+      "assumed_magic": 26,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 35,
+      "spell_net_damage_formula_projection": 100,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Opening",
+      "assumed_build": "Optional grinder",
+      "assumed_final_physical_attack": 45,
+      "assumed_magic": 30,
+      "enemy_defence_budget": 8,
+      "enemy_magic_defence_budget": 10,
+      "audited_spell_effect": 80,
+      "basic_net_damage_formula_projection": 41,
+      "spell_net_damage_formula_projection": 104,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Mixed",
+      "assumed_final_physical_attack": 150,
+      "assumed_magic": 90,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 84,
+      "spell_net_damage_formula_projection": 214,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Physical",
+      "assumed_final_physical_attack": 180,
+      "assumed_magic": 68,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 114,
+      "spell_net_damage_formula_projection": 192,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Magic",
+      "assumed_final_physical_attack": 120,
+      "assumed_magic": 108,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 54,
+      "spell_net_damage_formula_projection": 232,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Defensive",
+      "assumed_final_physical_attack": 128,
+      "assumed_magic": 81,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 62,
+      "spell_net_damage_formula_projection": 205,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Reasonably underprepared",
+      "assumed_final_physical_attack": 128,
+      "assumed_magic": 76,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 62,
+      "spell_net_damage_formula_projection": 200,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Optimized",
+      "assumed_final_physical_attack": 195,
+      "assumed_magic": 117,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 129,
+      "spell_net_damage_formula_projection": 241,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Midgame",
+      "assumed_build": "Optional grinder",
+      "assumed_final_physical_attack": 225,
+      "assumed_magic": 135,
+      "enemy_defence_budget": 70,
+      "enemy_magic_defence_budget": 60,
+      "audited_spell_effect": 180,
+      "basic_net_damage_formula_projection": 159,
+      "spell_net_damage_formula_projection": 259,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Mixed",
+      "assumed_final_physical_attack": 240,
+      "assumed_magic": 150,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 114,
+      "spell_net_damage_formula_projection": 404,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Physical",
+      "assumed_final_physical_attack": 288,
+      "assumed_magic": 112,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 162,
+      "spell_net_damage_formula_projection": 366,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Magic",
+      "assumed_final_physical_attack": 192,
+      "assumed_magic": 180,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 66,
+      "spell_net_damage_formula_projection": 434,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Defensive",
+      "assumed_final_physical_attack": 204,
+      "assumed_magic": 135,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 78,
+      "spell_net_damage_formula_projection": 389,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Reasonably underprepared",
+      "assumed_final_physical_attack": 204,
+      "assumed_magic": 128,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 78,
+      "spell_net_damage_formula_projection": 382,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Optimized",
+      "assumed_final_physical_attack": 312,
+      "assumed_magic": 195,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 186,
+      "spell_net_damage_formula_projection": 449,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    },
+    {
+      "stage": "Late",
+      "assumed_build": "Optional grinder",
+      "assumed_final_physical_attack": 360,
+      "assumed_magic": 225,
+      "enemy_defence_budget": 130,
+      "enemy_magic_defence_budget": 120,
+      "audited_spell_effect": 370,
+      "basic_net_damage_formula_projection": 234,
+      "spell_net_damage_formula_projection": 479,
+      "actual_party_or_equipment_observed": false,
+      "critical_runes_affinity_combos_not_applied": true
+    }
+  ],
+  "counterfactual_party_vector_limits": "21 net-stat arithmetic vectors using source-backed base formula/spell effects and hypothetical plausible combat parameters. Not actual recruited parties, native action dispatch, battle durations or win rates; each tier spells/ATK budgets are assumptions, not availability guarantees."
+}

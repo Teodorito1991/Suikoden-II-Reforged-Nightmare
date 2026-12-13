@@ -1,6 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup>
+    <Compile Include="../src/NightmareRebalance/War/SkirmishRules.cs" Link="SkirmishRules.cs" />
+    <Compile Include="../src/NightmareRebalance/Progression/ExpeditionRules.cs" Link="ExpeditionRules.cs" />
+    <Compile Include="../src/NightmareRebalance/Guild/GuildPurchaseRules.cs" Link="GuildPurchaseRules.cs" />
+    <Compile Include="../src/NightmareRebalance/Progression/ProgressionSaveRules.cs" Link="ProgressionSaveRules.cs" />
+    <Compile Include="../src/NightmareRebalance/Combat/CombatSustainRules.cs" Link="CombatSustainRules.cs" />
     <Compile Include="../src/NightmareRebalance/Treasures/TreasureRules.cs" Link="TreasureRules.cs" />
  <Compile Include="../src/NightmareRebalance/Core/S2TowerDependencyRules.cs" Link="S2TowerDependencyRules.cs" />
  <Compile Include="../src/NightmareRebalance/Hall/PortalVisitRules.cs" Link="PortalVisitRules.cs" />

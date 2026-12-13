@@ -1,5 +1,14 @@
 # Development history
 
+## 13 December 2026 — Dunan Ascension 10.0.0-dunan-ascension.1
+
+- Reworked ten native skirmish objectives on three stock war sources, unified source selection and Veteran admission, added an objective HUD, contract records, tactical preferences and role-correct War College awards.
+- Replaced the long Guild list with a headquarters dashboard, Army Command, regional Archives, separate supplies and upgrades, and deliberate purchase confirmation.
+- Added regional Survey and Recovery expeditions with earned supply lines and native requisitions.
+- Repaired Defend stacking, healing from uncommitted damage, ordinary high-HP classification and unreachable Nemeses. Adjusted fatigue and two enemy roles. Kept native growth, rune limits and story-boss safeguards.
+- Fixed treasure-only save completion, stale callbacks, fresh campaign carryover, ledger validation and purchase ownership. Repaired graphical preview collection.
+- [Evidence and limitations](docs/DUNAN-ASCENSION.md) · [Player guide](docs/DUNAN-PLAYER-GUIDE.md). Protected candidate only. Steam stays on 9.2.
+
 ## 11 December 2026 — final personal installation (no new gameplay version)
 
 - Install exact accepted 9.2 DLL and complete unmodified S2Tower 0.9.0 locally

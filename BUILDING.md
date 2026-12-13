@@ -1,6 +1,6 @@
 # Building the source
 
-Players install the binary ZIP; no developer tooling is required for that.
+This repository distributes source only. The 10.0 candidate uses the [Dunan Ascension profile](CONFIGURATION.md). Original game files, generated interop and S2Tower must stay outside Git.
 
 The C# plugin targets **net6.0**, using BepInEx 6 IL2CPP and Harmony. Retained managed
 tests target **net9.0**. The verified SDK was **9.0.320**; install .NET9 SDK from

@@ -1,6 +1,12 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — personal Steam installation complete / development frozen
+## Current — Dunan Ascension protected development candidate
+
+Owner reopened development for 10.0.0-dunan-ascension.1.
+DLL SHA256 6F7A428BB11EA90985584000F76C59B2F94D267861EACA4DB250839A5BAF4D78.
+Read docs/DUNAN-ASCENSION.md, docs/DUNAN-PLAYER-GUIDE.md and the linked domain records before continuing. Use tools/prepare-dunan-ascension.ps1 in a fresh directory. Source-only PUBLIC synchronization remains authorized. Keep native material, screenshots, saves, copied runtime, logs, dependency files and builds out of Git. No release or beta. Do not deploy to Steam without new authorization. Preserve installed 9.2 and earlier accepted fallbacks. Historical acceptance applies to the recorded hashes only.
+
+## Previous — personal 9.2 Steam installation complete / development frozen
 
 Owner explicitly authorized final personal installation on 11 December 2026.
 Read docs/INSTALLATION-STATUS-V92.md. Exact unchanged9.2 DLL C457...A45DC is now

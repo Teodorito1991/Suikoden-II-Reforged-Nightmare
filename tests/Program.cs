@@ -161,3 +161,11 @@ ArmyProgressionTests.Run();
 OperationResurrectionTests.Run();
 S2TowerDependencyTests.Run();
 TreasureTests.Run();
+AscensionPersistenceTests.Run();
+ExpeditionTests.Run();
+
+GuildAscensionTests.Run(Check);
+
+BalanceAscensionTests.Run();
+
+DunanWarfareTests.Run();

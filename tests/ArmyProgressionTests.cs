@@ -111,22 +111,19 @@ internal static class ArmyProgressionTests
         Check(branchB.Commanders[3].Xp == 950, "Branch B preserves independent Marshal XP");
         Check(unknown.Commanders.Count == 0, "Unknown/vanilla save starts cleanly at 0 XP");
 
-        // 6. Guild Menu navigation for Roster, Directive, Codex
+        // 6. Production army management is separated from battle lists.
         var menu = new GuildMenuNavigation { ArmyRosterCount = 3 };
-        GuildChoice Confirm() { menu.Confirm(false, false, GuildQuestState.NoContract, true); return menu.Confirm(true, true, GuildQuestState.NoContract, true); }
-        menu.Open(false, 10);
-        menu.Move(false, true); // Training
-        Confirm();
-        for (int i = 0; i < GuildMenuNavigation.RosterRow; i++) menu.Move(false, true);
-        Check(Confirm() == GuildChoice.None && menu.Page == GuildPage.ArmyRoster, "Roster row opens ArmyRoster page");
-        Check(Confirm() == GuildChoice.CycleDoctrine, "Confirm inside ArmyRoster cycles Doctrine");
-        Check(menu.Back() && menu.Page == GuildPage.Training && menu.Focus == GuildMenuNavigation.RosterRow, "Back from ArmyRoster restores RosterRow focus");
-        menu.Move(false, true); // DirectiveRow
-        Check(Confirm() == GuildChoice.CycleDirective && menu.Page == GuildPage.Training, "DirectiveRow cycles Directive in place");
-        menu.Move(false, true); // QuartermasterRow
-        menu.Move(false, true); // CodexRow
-        Check(Confirm() == GuildChoice.None && menu.Page == GuildPage.Codex, "CodexRow opens Tactician's Codex");
-        Check(Confirm() == GuildChoice.None && menu.Page == GuildPage.Training && menu.Focus == GuildMenuNavigation.CodexRow, "Codex confirm returns to Training");
+        GuildChoice Confirm() { menu.Confirm(false,false,GuildQuestState.NoContract,true); return menu.Confirm(true,true,GuildQuestState.NoContract,true); }
+        menu.Open(false,10);menu.Move(false,true);Confirm();
+        Check(menu.Page==GuildPage.ArmyCommand,"Army service opens dedicated command hub");
+        menu.Move(false,true);menu.Move(false,true);
+        Check(Confirm()==GuildChoice.None&&menu.Page==GuildPage.ArmyRoster,"Officer route opens roster without browsing battles");
+        Check(Confirm()==GuildChoice.CycleDoctrine,"Roster confirm retains doctrine assignment");
+        Check(menu.Back()&&menu.Page==GuildPage.ArmyCommand&&menu.Focus==2,"Roster cancel restores command hub focus");
+        for(int i=0;i<3;i++)menu.Move(false,true);
+        Check(Confirm()==GuildChoice.CycleDirective&&menu.Page==GuildPage.ArmyCommand,"Directive changes in management, separate from battle list");
+        menu.OpenDirect(GuildPage.Codex,10);
+        Check(Confirm()==GuildChoice.None&&menu.Page==GuildPage.Training&&menu.Focus==GuildMenuNavigation.CodexRow,"Historical direct Codex retains its fallback parent");
 
         // 7. Menu UX: Left/Right page-flipping, hold-to-repeat timer, NPC banners, semantic tones
         Check(GuildMenuNavigation.MovePageFocus(0, 22, 4, false, true) == 4, "Right flips to page 2");
@@ -208,7 +205,7 @@ internal static class ArmyProgressionTests
 
         Check(Reforged2Rules.Skirmishes.Length == 10, "10 Custom Skirmish scenarios defined");
         var grandBoost = Reforged2Rules.ApplySkirmishEnemyBoost(flik, Reforged2Rules.Skirmishes[2]);
-        Check(grandBoost.Attack == flik.Attack + 2 && grandBoost.Defense == flik.Defense + 2 && grandBoost.Abilities.Contains("SP_CRITICAL"), "Grand Army Skirmish boosts enemy commanders within caps");
+        Check(grandBoost.Attack == flik.Attack + 1 && grandBoost.Defense == flik.Defense + 1 && !grandBoost.Abilities.Contains("SP_CRITICAL"), "Muse contract uses modest bonuses without granting every enemy Critical");
 
         Check(Reforged2Rules.QuartermasterStock.Length == 10, "Quartermaster stocks all 10 audited rare items");
         Check(Reforged2Rules.HunterRankForClears(0) == HunterRank.Unranked && Reforged2Rules.HunterRankForClears(1) == HunterRank.Bronze && Reforged2Rules.HunterRankForClears(15) == HunterRank.Master, "Hunter Rank progression");
@@ -230,7 +227,10 @@ internal static class ArmyProgressionTests
         menu.OpenDirect(GuildPage.Training, 10);
         for (int i = 0; i < GuildMenuNavigation.QuartermasterRow; i++) menu.Move(false, true);
         Check(Confirm() == GuildChoice.None && menu.Page == GuildPage.Quartermaster, "QuartermasterRow opens Quartermaster Shop");
-        Check(Confirm() == GuildChoice.BuyQuartermaster, "Confirm inside Quartermaster triggers BuyQuartermaster");
+        Check(Confirm()==GuildChoice.None&&menu.Page==GuildPage.PurchaseConfirm&&menu.Focus==0,"Shop selection opens a decline-first confirmation");
+        Check(menu.Confirm(true,true,GuildQuestState.NoContract,true)==GuildChoice.None,"Held input cannot pay for an exchange");
+        menu.Move(false,true);
+        Check(Confirm()==GuildChoice.BuyQuartermaster&&menu.PurchaseIndex==Reforged2Rules.CastleUpgrades.Length,"A fresh second confirmation preserves the stock transaction index");
         Check(menu.Back() && menu.Page == GuildPage.Training && menu.Focus == GuildMenuNavigation.QuartermasterRow, "Back from Quartermaster restores focus");
 
         // 11. Apex Encounters, Desperation Surge, Allied War Stances, Weakness Hints & Quartermaster NPC
@@ -373,7 +373,7 @@ internal static class ArmyProgressionTests
         Check(NightmareReworkRules.ShieldBreakAmount(true, false) == 2 && NightmareReworkRules.ShieldBreakAmount(false, false) == 1, "Weakness/Combo breaks 2 shields; normal hit breaks 1");
         Check(NightmareReworkRules.ShouldChargeThisTurn(2, true, false, false) && !NightmareReworkRules.ShouldChargeThisTurn(2, true, false, true), "Boss charges on turn 2 unless Staggered");
         Check(NightmareReworkRules.AntiOverlevelHpMultiplier(30, 20) > 1.4 && NightmareReworkRules.AntiOverlevelHpMultiplier(20, 20) == 1.0, "Anti-overleveling scales underleveled enemies up");
-        Check(NightmareReworkRules.BattleFatigueMultiplier(5, ZoneHazard.Calm) == 1.0 && NightmareReworkRules.BattleFatigueMultiplier(8, ZoneHazard.Calm) > 1.15 && NightmareReworkRules.BattleFatigueMultiplier(4, ZoneHazard.BloodMist) > 1.0, "Battle Fatigue ramps on long fights and earlier in Blood Mist");
+        Check(NightmareReworkRules.BattleFatigueMultiplier(7, ZoneHazard.Calm) == 1.0 && NightmareReworkRules.BattleFatigueMultiplier(10, ZoneHazard.Calm) > 1.10 && NightmareReworkRules.BattleFatigueMultiplier(6, ZoneHazard.BloodMist) > 1.0, "Battle Fatigue ramps on long fights and earlier in Blood Mist");
         Check(NightmareReworkRules.ComputeThornedReflect(100, 50) == 12 && NightmareReworkRules.ComputeThornedReflect(100, 10) == 9, "Thorned reflects 12% and never kills attacker");
         Check(NightmareReworkRules.ComputeVampiricHeal(100) == 35 && NightmareReworkRules.ComputeDefendHeal(200) == 20, "Vampiric 35% leech & Defend 10% heal");
 

@@ -1,0 +1,56 @@
+{
+  "version": "10.0.0-dunan-ascension.1",
+  "baseline": "9ab21a0473a603f953654befd7e8190cdc91a2ee",
+  "dllSha256": "6F7A428BB11EA90985584000F76C59B2F94D267861EACA4DB250839A5BAF4D78",
+  "distribution": "source-only",
+  "deployment": "protected-copy-only",
+  "dependencies": {
+    "BepInEx": "6.0.0-be.697 IL2CPP x64",
+    "S2Tower": {
+      "author": "dimirkoden",
+      "version": "0.9.0",
+      "files": 20,
+      "dllSha256": "2B09C4DDD543E651E86BD9AFF1B265EEB9DB63F2D16A6EC2491C15FDF6BB6732",
+      "bundled": false
+    }
+  },
+  "profile": {
+    "generator": "tools/prepare-dunan-ascension.ps1",
+    "generatedChecksumFileSha256": "B0AE5599BF35D38F726DAA83A4B1E2A2AB5B88DFD7ED0E20266A86D9C86EE006",
+    "files": 23,
+    "normal": true,
+    "storyProgression": true,
+    "antiOverlevelScaling": false,
+    "defeatReturn": false,
+    "unlockAllBosses": false,
+    "expeditions": true,
+    "treasureWeights": [
+      1,
+      1,
+      1
+    ]
+  },
+  "verified": {
+    "deterministicRebuild": true,
+    "managed": true,
+    "profileSuites": 5,
+    "copiedStartup": true,
+    "previewScreensPerResolution": 17,
+    "resolutions": [
+      "1280x720",
+      "1920x1080",
+      "2560x1440",
+      "3440x1440",
+      "3840x2160"
+    ],
+    "nativeComponents": [
+      "war sources 1/2/3 with staged units and fixture XP",
+      "damage reactions and recovery",
+      "inventory receipt and rejection",
+      "Recovery order with native insertion and staged victories",
+      "title iterator creation only"
+    ]
+  },
+  "liveGameplay": "pending",
+  "evidence": "docs/DUNAN-ASCENSION.md"
+}

@@ -28,3 +28,6 @@ jobs:
       - name: Verify Homecoming campaign configuration
         shell: pwsh
         run: ./tools/test-homecoming.ps1
+      - name: Verify Dunan Ascension campaign configuration
+        shell: pwsh
+        run: ./tools/test-dunan-ascension.ps1
