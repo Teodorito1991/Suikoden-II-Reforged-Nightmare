@@ -41,6 +41,19 @@ The new profile explicitly enables the Expedition service on top of Homecoming. 
 
 ## Live checks
 
-The protected combined session is pending. No new victory, chapter return, permanent award or reload is inferred from previous versions. The smallest remaining sample is one Quartermaster purchase, Hold the Fort on Standard, and a manual save followed by loading the same branch. An ordinary regional Survey can be evaluated during subsequent play.
+**Hold the Fort, Standard — passed on the unchanged [10.0 gameplay build](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/commit/15dca787511a54355cc3e533962ab41bed570a5e).** The owner played the protected copy and confirmed retained experience after reopening the roster. The native session and ledger checks established the following.
+
+| Check | Result |
+|---|---|
+| Objective | Original War 2, eight full turns held. Victory on the turn-nine check with enemy command still standing. Native ending 4, chapter and manager result 1. |
+| Castle return | Protected flags matched. Zero save calls before the return check. Only return coordinates and timers differed in the protected comparison. Destination matched and saving resumed. |
+| Payment | 2,200 Potch earned and credited. The ledger went from 3 to 2 Commendations before battle and from 2 to 5 on victory. The one-point debit matches the Mega Medicine price. |
+| Officers | Four leaders advanced from 70 to 140 XP each. Five supports advanced from 53 to 106 each. All nine crossed the 100 XP Lieutenant threshold. |
+| History | Total drill wins increased from one to two. Hold the Fort recorded one win, zero Veteran wins and nine turns. |
+| Persistence | Return autosave and subsequent manual save both succeeded. Their mod snapshots agreed except for slot and timestamp. Reloading the manual slot restored the exact associated ledger including every officer and the contract record. |
+
+The older starting snapshot lacked three fields. Removing only the empty training records, treasure journal and expedition defaults from its normalized representation reproduced the original hash. This accounts for the initial difference. The new manual reload matched directly.
+
+This session covered one survival objective. The other contracts, Veteran behavior, earned story-war carryover, a completed regional expedition and revised RPG pacing still need their own live evidence. The two known character signature warnings are recorded in [known issues](../KNOWN_ISSUES.md).
 
 Keep the accepted 9.2 fallback until deployment is separately approved. The current development profile is intentionally separate from Steam.

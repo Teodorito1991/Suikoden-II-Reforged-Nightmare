@@ -1,5 +1,9 @@
 # Development history
 
+## 13 December 2026 — Hold the Fort gameplay acceptance
+
+The existing 10.0 DLL passed one player-earned Standard survival victory in the protected copy. Correct castle return, 2,200 Potch credited, one contract record and all nine promoted officers were verified. The manual save restored the same progression as the return autosave. [Evidence and remaining limits](docs/DUNAN-ASCENSION.md#live-checks). Documentation only.
+
 ## 13 December 2026 — Dunan Ascension 10.0.0-dunan-ascension.1
 
 - Reworked ten native skirmish objectives on three stock war sources, unified source selection and Veteran admission, added an objective HUD, contract records, tactical preferences and role-correct War College awards.

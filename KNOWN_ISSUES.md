@@ -2,6 +2,8 @@
 
 ## Dunan Ascension 10.0
 
+- The [previously documented Shiro and Kinnison warnings](docs/OPERATION-IRONCLAD-REPORT.md) recurred in the protected run. The guard left records 26 and 30 unchanged. The cause remains unconfirmed. The tested army promotion and reload checks passed.
+
 - Ten contracts share two stock maps. Native armies, story gates, control timing and stock loss outcomes still apply. Some defeats lead to Game Over. See [individual conditions](docs/DUNAN-WARFARE.md).
 - A profile alone cannot add S2Tower or make a region reachable early. Expedition Recovery requires an actual eligible drop and inventory space. Survey has no loot requirement.
 - Preserve the mod ledger and its recovery file with the corresponding game saves. Reloading a branch or starting a new campaign changes which earned state applies. Older plugins cannot be expected to retain 10.0-only fields.

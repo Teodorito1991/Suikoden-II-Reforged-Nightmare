@@ -158,11 +158,12 @@ earlier records. The copied runtime's records are never imported into Steam.
 - No independent chapter-resource framework, new native map, freely deployable
   officer roster, live War 6/13 training acceptance or ten owner-played custom
   victories is claimed by this document.
-- New contract completion, AI behavior, native return and persistence should be
-  sampled with representative original-engine gameplay in the protected copy.
-  A changed objective's rendered completion cannot be inferred solely from its
-  predecessor's accepted return. Experimental defeat redirect remains separately
-  OFF; stock Game Over stays authoritative for actual losses.
+- The protected 10.0 build passed [Hold the Fort on Standard](DUNAN-ASCENSION.md#live-checks).
+  The player held for eight complete rounds. With enemy command still standing,
+  the turn-nine check selected victory. The original castle return, payment,
+  nine promotions and reloaded record were verified. This covers the survival
+  route only. Veteran, the other nine contracts and fresh story-war carryover
+  have no new live result here. Experimental defeat redirection remains off.
 
 The final integrated build report distinguishes managed/native/rendered/gameplay
 and persistence evidence. No Steam installation or public playable release is

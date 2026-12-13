@@ -51,6 +51,27 @@
       "title iterator creation only"
     ]
   },
-  "liveGameplay": "pending",
+  "liveGameplay": {
+    "source": "15dca787511a54355cc3e533962ab41bed570a5e",
+    "protectedCopy": true,
+    "contract": "ironclad-siege",
+    "difficulty": "Standard",
+    "result": "owner-played survival victory",
+    "nativeWar": 2,
+    "turn": 9,
+    "enemyCommanderRouted": false,
+    "nativeEnding": 4,
+    "protectedFlagsMatched": true,
+    "saveCallsBeforeReturnCheck": 0,
+    "castleReturnVerified": true,
+    "potchCredited": 2200,
+    "commendationsAwarded": 3,
+    "leaders": { "count": 4, "xpBefore": 70, "xpAfter": 140 },
+    "supports": { "count": 5, "xpBefore": 53, "xpAfter": 106 },
+    "promotions": 9,
+    "contractWins": 1,
+    "autosaveAndManualProgressionMatch": true,
+    "manualReloadExactLedgerMatch": true
+  },
   "evidence": "docs/DUNAN-ASCENSION.md"
 }

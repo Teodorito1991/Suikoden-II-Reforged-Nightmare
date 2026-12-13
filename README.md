@@ -10,7 +10,7 @@ An unofficial Windows Steam gameplay overhaul and expansion for **Suikoden II HD
 
 | Track | Version | Status | Details |
 |---|---|---|---|
-| **Development candidate** | `10.0.0-dunan-ascension.1` | Protected copy only. Ten revised skirmishes, new headquarters screens, revised combat and regional expeditions. | [Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Verification](docs/DUNAN-ASCENSION.md) |
+| **Development candidate** | `10.0.0-dunan-ascension.1` | Protected copy only. Hold the Fort on Standard passed. Nine officers kept their promotions through manual save and reload. | [Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Verification](docs/DUNAN-ASCENSION.md#live-checks) |
 | **Personal Steam installation** | `9.2.0-reforged-treasures.1` (`C457…A45DC`) | Homecoming + complete S2Tower installed by owner authorization; original launcher startup verified, no campaign started | [Installed selection and preservation](docs/INSTALLATION-STATUS-V92.md) |
 | **Army Training Acceptance Reference** | `1.53.0-army-training.1` (`5414…A286`) | Owner-played Commander Rout Standard victory, castle return, autosave readback & reload passed | [v1.53 Acceptance](docs/history/ARMY-TRAINING-RESULTS-V153.md) |
 
