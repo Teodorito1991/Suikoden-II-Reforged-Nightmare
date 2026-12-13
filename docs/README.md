@@ -1,14 +1,27 @@
-# Documentation Index
+# Reforged Nightmare guides
 
-## Current Guides & Status
-- [v1.56 Development — Army Progression, Directives, Synergy, NPCs & Optimizations](ARMY-PROGRESSION-OPTIMIZATIONS-V156.md)
-- [v1.55 Steam Playtest Installation Status](INSTALLATION-STATUS-V155.md)
-- [First Campaign Readiness Decision](FIRST-CAMPAIGN-READINESS.md)
-- [First Campaign Setup & Fallback Guide](FIRST-CAMPAIGN-SETUP.md)
-- [v1.55 Story Boss Difficulty Coverage](STORY-BOSS-COVERAGE-V155.md)
-- [v1.54 Great Balance Audit](BALANCE-AUDIT-V154.md)
-- [Exact-Build Gameplay Acceptance Record](ACCEPTANCE.md)
+**Current version · 10.0 Dunan Ascension**
 
-## Historical Reports & Media
-- [Historical Milestone Reports (`v1.14`–`v1.54`)](history/)
-- [Media & Historical Captures](media/README.md)
+## Playing
+
+| I want to… | Read |
+|---|---|
+| Start a campaign and learn the controls | [First campaign guide](DUNAN-PLAYER-GUIDE.md) |
+| Understand the overhaul | [Features](../FEATURES.md) and [combat balance](DUNAN-BALANCE.md) |
+| Find Guild services | [Headquarters](DUNAN-GUILD.md) and [Hunt contracts](../HUNT_GUILD.md) |
+| Train officers or win a skirmish | [Army Command and all ten objectives](DUNAN-WARFARE.md) |
+| Track loot and establish supply lines | [Expeditions](DUNAN-PLAYER-GUIDE.md#expeditions-and-supply-lines) and [treasure rules](REFORGED-TREASURES.md) |
+| Enter the real Sajah dungeon | [S2Tower requirements and entrance](S2TOWER-INTEGRATION.md) |
+| Understand a limitation | [Known issues](../KNOWN_ISSUES.md) |
+
+## Installing and developing
+
+- [Installation](../INSTALL.md) · [Building from source](../BUILDING.md) · [Campaign configuration](../CONFIGURATION.md)
+- [10.0 installation record](INSTALLATION-STATUS-V10.md) · [Integration and gameplay checks](DUNAN-ASCENSION.md) · [Build manifest](../publication/dunan-ascension-10.json)
+- [Changelog](../CHANGELOG.md) · [Contributing](../CONTRIBUTING.md) · [Reporting sensitive problems](../SECURITY.md)
+
+## Earlier versions
+
+These records describe the builds that were tested at the time. For current setup, use the guides above.
+
+[9.2 installation](INSTALLATION-STATUS-V92.md) · [Homecoming](HOMECOMING-FINAL-INTEGRATION.md) · [Sajah staircase](SAJAH-STAIRCASE-REPAIR.md) · [Story bosses](STORY-BOSS-COVERAGE-V155.md) · [Earlier balance audit](BALANCE-AUDIT-V154.md) · [Acceptance history](ACCEPTANCE.md) · [Archived reports](history/) · [Earlier captures](media/README.md)

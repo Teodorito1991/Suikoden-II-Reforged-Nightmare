@@ -1,5 +1,10 @@
 # Development history
 
+## 13 December 2026 — Personal Steam installation and guide refresh
+
+- Installed the unchanged 10.0 gameplay build with the Dunan Ascension profile. Verified Steam launcher startup, both plugins, all 20 S2Tower files and unchanged saves. No campaign was started.
+- Updated the project overview, installation steps and [guide index](docs/README.md). [Installation evidence](docs/INSTALLATION-STATUS-V10.md) is separate from the protected battle result. No new gameplay build or public release.
+
 ## 13 December 2026 — Hold the Fort gameplay acceptance
 
 The existing 10.0 DLL passed one player-earned Standard survival victory in the protected copy. Correct castle return, 2,200 Potch credited, one contract record and all nine promoted officers were verified. The manual save restored the same progression as the return autosave. [Evidence and remaining limits](docs/DUNAN-ASCENSION.md#live-checks). Documentation only.
@@ -559,7 +564,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
   No Hall/Hunt retest, gameplay code change, rebuild, Steam install or beta release.
 - Reuses accepted build `1.53.0-army-training.1`, SHA256
   `54144F2F61644F6B632F4513B2A4F30C240033AFD68F6F80CE1453051F7BA286`.
-  [Exact results](docs/ARMY-TRAINING-RESULTS-V153.md).
+  [Exact results](docs/history/ARMY-TRAINING-RESULTS-V153.md).
 
 
 ## v1.53 — Army Training save contract simplified (development; owner playtest pending)
@@ -577,7 +582,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
   Steam install touched. Training remains default OFF.
 - Build `1.53.0-army-training.1`, SHA256
   `54144F2F61644F6B632F4513B2A4F30C240033AFD68F6F80CE1453051F7BA286`.
-  [Contract and owner playtest](docs/ARMY-TRAINING-ACCEPTANCE-V153.md).
+  [Contract and owner playtest](docs/history/ARMY-TRAINING-ACCEPTANCE-V153.md).
 
 ## v1.53 acceptance preparation — documentation only, gameplay pending
 
@@ -588,7 +593,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
   setup. Did not retry/bypass it. Training remains default OFF; XP unimplemented.
 - Latest verified gameplay code/build stays1.52.0-army-legacy.1. Full22 Original
   Hall/10Hunt/RPG/story-war configuration and unpublished beta remain unchanged.
-- [Acceptance handoff](docs/ARMY-TRAINING-ACCEPTANCE-V153.md). No gameplay tag.
+- [Acceptance handoff](docs/history/ARMY-TRAINING-ACCEPTANCE-V153.md). No gameplay tag.
 
 ## v1.52 — Army Legacy (development; training acceptance incomplete)
 
@@ -606,7 +611,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
 - Hall/RPG/Hunts/story wars unchanged. No Steam install, save change or beta release.
 - Build `1.52.0-army-legacy.1`, SHA256
   `0840237D7ECB736BABADBD0C35F105954B1447AB757883ADB66D8099F6238895`.
-  [Evidence and practical decision](docs/ARMY-LEGACY-V152.md).
+  [Evidence and practical decision](docs/history/ARMY-LEGACY-V152.md).
 
 
 ## v1.51.1 — Full Content integration (development)
@@ -620,7 +625,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
 - Training native-save acceptance remains incomplete/default OFF; no commander XP.
 - Build `1.51.1-feature-completion.1`, SHA256
   `DB2EA401C0F3C0DCC30E4F079AF8A29A2D5C8B70A31E42ABAE68E75998282AE9`.
-  [Verification](docs/FEATURE-COMPLETION-V1511.md). No beta/release or Steam installation.
+  [Verification](docs/history/FEATURE-COMPLETION-V1511.md). No beta/release or Steam installation.
 
 ## v1.51 — Last Challenge (development checkpoint)
 
@@ -636,7 +641,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
   Nightmare/defeat and a second full gauntlet remain unverified.
 - Build `1.51.0-last-challenge.1`, SHA256
   `7D368B2E115082BEDA83AF7F2590E733114512C73A49487619F64A496705534B`.
-  [Evidence](docs/LAST-CHALLENGE-V151.md). No public beta/release.
+  [Evidence](docs/history/LAST-CHALLENGE-V151.md). No public beta/release.
 
 ## v1.50 — Final Encounters (development)
 
@@ -655,7 +660,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
 - Preserved prior content, fallback artifacts, personal settings and Steam game.
 - Build `1.50.0-final-encounters.2`, SHA256
   `EAF67EB039F569149C9AB811AE770C82EC48DCB6D466AD070458C39D1D5338DF`.
-  [Verification scope and remaining gates](docs/FINAL-ENCOUNTERS-V150.md).
+  [Verification scope and remaining gates](docs/history/FINAL-ENCOUNTERS-V150.md).
 
 ## v1.49 — Grand Expansion (development)
 
@@ -675,7 +680,7 @@ The existing 10.0 DLL passed one player-earned Standard survival victory in the 
   Actual Mist Shade/Rowd earned victories, native item gains and clean returns
   passed; other new fights and Nightmare rewards remain native-only. Preview
   capture frame ownership improved; intermittent fixed-text omission remains.
-  [Complete coverage and evidence](docs/GRAND-EXPANSION-V149.md).
+  [Complete coverage and evidence](docs/history/GRAND-EXPANSION-V149.md).
 
 
 This changelog records development milestones. The source repository is public.
@@ -701,7 +706,7 @@ Binary distribution requires separate owner approval.
   protected-copy-only; no commander XP or new war experiments.
 - Build `1.48.0-campaign-integration.1`, SHA256
   `56BAB506B49F10A9D2206C9E5903769C3C79A8D092B8748A67C6D53F4923D469`.
-  [Profile, evidence and limitations](docs/FRESH-CAMPAIGN-V148.md).
+  [Profile, evidence and limitations](docs/history/FRESH-CAMPAIGN-V148.md).
 
 ## v1.47 — Hall of Echoes: The Nightmare Trials (development only)
 
@@ -723,7 +728,7 @@ Binary distribution requires separate owner approval.
   default off; original installed DLL/saves and v1.46 fallback preserved.
 - Build `1.47.0-nightmare-trials.2`, SHA256
   `7283F4B6873C6AFA8BE4277ADF6A7E09CEB42E4607C168D3AB3A381CABE211BF`.
-  [Detailed rules and evidence](docs/HALL-NIGHTMARE-TRIALS-V147.md).
+  [Detailed rules and evidence](docs/history/HALL-NIGHTMARE-TRIALS-V147.md).
 
 ## v1.46 — Hall of Echoes: New Memories (development only)
 
@@ -740,7 +745,7 @@ Binary distribution requires separate owner approval.
   existing beta and prior accepted artifacts preserved. No binary publication.
 - Build `1.46.0-new-memories.1`, SHA256
   `35F2E3BC0A8A84EB401E92C535D503ABF3059F87112AA6F3921BE87BDD59F50D`.
-  [Detailed evidence](docs/HALL-NEW-MEMORIES-V146.md).
+  [Detailed evidence](docs/history/HALL-NEW-MEMORIES-V146.md).
 
 ## v1.45 — Hall of Echoes: Echoes Earned (development only)
 
@@ -759,7 +764,7 @@ Binary distribution requires separate owner approval.
   Post-Harpy Pest Rat flee passed with zero payout and working Guild interaction.
 - Preserves historical reports, both accepted fallback artifacts, normal default-
   off settings and all existing RPG/Hunt/war systems.
-  [Exact-build results and limitations](docs/HALL-ECHOES-EARNED-V145.md).
+  [Exact-build results and limitations](docs/history/HALL-ECHOES-EARNED-V145.md).
 
 ## v1.44 — Hall of Echoes: Echoes of the Past (development only)
 
@@ -777,7 +782,7 @@ Binary distribution requires separate owner approval.
   owned cleanup passed. Revised candidate .2 passed Pest Rat victory, native rewards and Guild reopening;
   second Harpy victory and original-story unlock timing remain unaccepted.
 - Preserves exact v1.43 fallback, installed Steam game, RPG/Hunts/war systems and
-  unpublished beta. [Evidence and limitations](docs/HALL-ECHOES-PAST-V144.md).
+  unpublished beta. [Evidence and limitations](docs/history/HALL-ECHOES-PAST-V144.md).
 
 ## v1.43 — Hall of Echoes Second Challenger (development only)
 
@@ -799,7 +804,7 @@ Binary distribution requires separate owner approval.
   Hall hooks. The accepted v1.42 fallback and fourteen original saves were preserved.
 - Private automation failures are excluded from acceptance. No player package
   or release was published.
-  [Build hash, verification and remaining limits](docs/HALL-SECOND-CHALLENGER-V143.md).
+  [Build hash, verification and remaining limits](docs/history/HALL-SECOND-CHALLENGER-V143.md).
 
 ## v1.42 — Hall of Echoes Safe Return (development only)
 
@@ -817,7 +822,7 @@ Binary distribution requires separate owner approval.
 - Final acceptance on the exact normal DLL passed native victory and
   defeat → Retry → Guild → rematch. Produced a separate reproducible local
   rebuild without private debug paths.
-  [Exact build and verification](docs/HALL-SAFE-RETURN-V142.md).
+  [Exact build and verification](docs/history/HALL-SAFE-RETURN-V142.md).
 
 ## v1.41 — Hall of Echoes First Contact (development only)
 
@@ -829,14 +834,14 @@ Binary distribution requires separate owner approval.
 - Native victory delivered a Poison Orb. The test party was already at the
   Potch cap. Stock Retry restored movement but the Guild attendant was absent
   in the reloaded corridor.
-  [Exact build and limitations](docs/HALL-FIRST-CONTACT-V141.md).
+  [Exact build and limitations](docs/history/HALL-FIRST-CONTACT-V141.md).
 
 ## Hall of Echoes investigation (untagged)
 
 - Rehearses a native RPG request and detached Pest Rat setup on disposable owners.
 - Adds an unavailable Hall information page to the development Guild source.
 - Documents blockers for live chapter entry, return and battle-only guests.
-  [Engineering handoff](docs/HALL-OF-ECHOES-ENGINEERING-HANDOFF-V141.md).
+  [Engineering handoff](docs/history/HALL-OF-ECHOES-ENGINEERING-HANDOFF-V141.md).
 
 ## v1.40 — 108 Stars: Party Revolution
 
@@ -847,7 +852,7 @@ Binary distribution requires separate owner approval.
 - Adds Party Strategy to the original-style Castle Guild services menu.
 - Native damage and growth lookup comparisons, managed tests and copied-game
   graphical preview passed. Full battle and campaign acceptance remain pending.
-  [Party Revolution evidence](docs/PARTY-REVOLUTION-V140.md).
+  [Party Revolution evidence](docs/history/PARTY-REVOLUTION-V140.md).
 
 ## v1.39 — Tactical Revolution
 
@@ -860,7 +865,7 @@ Binary distribution requires separate owner approval.
   optional.
 - Original native attack and target comparisons, damage checks and copied-game
   startup passed. Full RPG battle play and campaign balance await acceptance.
-  [Profiles, exact build and evidence](docs/TACTICAL-REVOLUTION-V139.md).
+  [Profiles, exact build and evidence](docs/history/TACTICAL-REVOLUTION-V139.md).
 
 ## v1.38 — Nightmare Campaign
 
@@ -876,7 +881,7 @@ Binary distribution requires separate owner approval.
   admission settings change before return.
 - Added three-stage pressure projections and verified the local acceptance
   path with native component fixtures. Full campaign play remains untested.
-  [Campaign settings and evidence](docs/NIGHTMARE-CAMPAIGN-V138.md).
+  [Campaign settings and evidence](docs/history/NIGHTMARE-CAMPAIGN-V138.md).
 
 ## v1.37 — Grand Guild expansion
 
@@ -889,7 +894,7 @@ Binary distribution requires separate owner approval.
   seven new defaults in memory and keep their existing settings.
 - Native checks and a rendered copied-game preview passed. Live travel and
   complete quests for the new contracts remain unplayed.
-  [Exact build and catalogue](docs/GRAND-GUILD-V137.md).
+  [Exact build and catalogue](docs/history/GRAND-GUILD-V137.md).
 
 ## v1.36.1 — Guild preview
 
@@ -898,7 +903,7 @@ Binary distribution requires separate owner approval.
 - Captures and verifies eight native-rendered screens, including both Army
   Training difficulties, using the existing Guild renderer.
 - Live Castle Guild interaction and training return remain unverified on this
-  build. [Exact build and evidence](docs/GUILD-PREVIEW-V1361.md).
+  build. [Exact build and evidence](docs/history/GUILD-PREVIEW-V1361.md).
 
 ## v1.36 — Total War Revolution and Castle Guild Reborn
 
@@ -913,7 +918,7 @@ Binary distribution requires separate owner approval.
   Guild asset loading passed. The graphical preview produced no frames. Live
   interaction, story-war battles and training returns await campaign play.
 
-[Exact build and evidence](docs/CASTLE-GUILD-TOTAL-WAR-V136.md).
+[Exact build and evidence](docs/history/CASTLE-GUILD-TOTAL-WAR-V136.md).
 
 ## v1.35 — Legendary Bosses
 
@@ -928,7 +933,7 @@ Binary distribution requires separate owner approval.
 - Solo Luca's scoped selector committed a native row attack in a disposable
   fixture. Campaign Luca tactics remain disabled.
 
-[Exact build, settings and verification](docs/LEGENDARY-BOSSES-V135.md).
+[Exact build, settings and verification](docs/history/LEGENDARY-BOSSES-V135.md).
 
 ## Documentation maintenance
 
@@ -945,7 +950,7 @@ Binary distribution requires separate owner approval.
 - Native asset, setup and coefficient tests passed. Campaign balance and full
   action playback await gameplay.
 
-[Exact build, changes and verification](docs/RPG-EVOLUTION-V134.md).
+[Exact build, changes and verification](docs/history/RPG-EVOLUTION-V134.md).
 
 ## v1.33 — Boss Revolution
 
@@ -956,7 +961,7 @@ Binary distribution requires separate owner approval.
 - Compiled and verified native selectors, retained regression and startup
   on the exact candidate. Rendered boss and story acceptance remain open.
 
-[Build hash, controls and evidence](docs/BOSS-REVOLUTION-V133.md).
+[Build hash, controls and evidence](docs/history/BOSS-REVOLUTION-V133.md).
 
 ## v1.32 — Castle Army Training (`v1.32.0-dev.2`)
 
@@ -967,7 +972,7 @@ Binary distribution requires separate owner approval.
 - Commander Rout earned 1,500 Potch at the purse cap. A below-cap payout and the guarded War 3 defeat return remain unverified.
 - Defers commander experience until campaign ownership can be verified.
 
-See [Army Training testing and configuration](docs/ARMY-TRAINING-V132.md).
+See [Army Training testing and configuration](docs/history/ARMY-TRAINING-V132.md).
 
 ## v1.31 — Commander Rout controls and defeat return
 
@@ -976,7 +981,7 @@ See [Army Training testing and configuration](docs/ARMY-TRAINING-V132.md).
 - Verified earned defeat, training-only return, manual save/reload and a subsequent Fort Defense return.
 - Both tested returns preserved audited campaign and character state. Commander Rout victory remains untested.
 
-See [War Training verification](docs/WAR-TRAINING-V130.md) for the exact hash.
+See [War Training verification](docs/history/WAR-TRAINING-V130.md) for the exact hash.
 
 ## v1.30 — Experimental Castle War Training
 
@@ -987,7 +992,7 @@ See [War Training verification](docs/WAR-TRAINING-V130.md) for the exact hash.
 - Training remains opt-in and limited to the test runtime. Repeat War 2,
   defeat and manual save/reload remain unverified on this build.
 
-See [War Training verification](docs/WAR-TRAINING-V130.md) for the exact hash.
+See [War Training verification](docs/history/WAR-TRAINING-V130.md) for the exact hash.
 
 ## v1.27 — Boss expansion and campaign combat polish
 
@@ -1001,14 +1006,14 @@ See [War Training verification](docs/WAR-TRAINING-V130.md) for the exact hash.
 - The loader banner now identifies the current development version.
 
 No new boss admissions, stat multipliers, story changes or independent
-skirmishes. See [boss expansion](docs/BOSS-EXPANSION-V127.md).
+skirmishes. See [boss expansion](docs/history/BOSS-EXPANSION-V127.md).
 
 ## v1.26 — Steam campaign installation
 
 Installed the existing candidate without rebuilding. Verified the exact DLL
 hash, plugin initialization and the original game selector in the Steam
 installation. New Game entry remains unobserved. See the
-[Normal campaign setup](docs/NORMAL-CAMPAIGN.md) for installed options.
+[Normal campaign setup](docs/history/NORMAL-CAMPAIGN.md) for installed options.
 
 ## Unreleased — Luca caller-scope architecture audit
 
@@ -1018,7 +1023,7 @@ fall through into selection; command-bearing dispatches must remain excluded.
 Prefer observing native ownership over reconstructing managers/cameras/queues.
 Campaign-capable save, preferences and Cloud isolation remains unverified.
 No gameplay source, DLL, configuration or beta change; Luca tactics unavailable.
-See [caller-scope audit](docs/LUCA-CALLER-SCOPE-AUDIT.md).
+See [caller-scope audit](docs/history/LUCA-CALLER-SCOPE-AUDIT.md).
 
 ## Historical — private staging workflow
 
@@ -1035,7 +1040,7 @@ protected checkpoint requirements and a short quest checklist. Full campaign
 isolation and rendered quest acceptance remain pending.
 
 Reused DLL SHA256 `AA27445761E1E7581FF2D32DCF5FA608E47A072F06A5B307B809A46557EA09B0`.
-[Protected gameplay candidate](docs/HUNT-ACCEPTANCE-V126.md).
+[Protected gameplay candidate](docs/history/HUNT-ACCEPTANCE-V126.md).
 
 ## v1.25 — Monster Hunt Catalogue (development only)
 
@@ -1052,7 +1057,7 @@ DLL SHA256 `AA27445761E1E7581FF2D32DCF5FA608E47A072F06A5B307B809A46557EA09B0`.
 Mapped original scene setup, camera queue consumption and teardown. Historical
 Hunt evidence does not cover these ownership boundaries for Luca. Further
 isolated Luca experiments are deferred. The v1.24 DLL remains the development
-baseline. [Integration decision](docs/LUCA-BATTLE-CONTEXT-V125.md).
+baseline. [Integration decision](docs/history/LUCA-BATTLE-CONTEXT-V125.md).
 
 ## v1.24 — Luca Manager Ownership (development only)
 
@@ -1061,7 +1066,7 @@ including reaction cleanup and re-entry. Full dispatch still requires an owned
 battle field, camera and continuation. Live tactics remain unavailable.
 
 DLL SHA256 `6543164A053D3EEFD0BBA4F60B93805472CF51E1C1AC50DA4D351AE8FBC7D427`.
-[Manager ownership audit](docs/LUCA-MANAGER-OWNERSHIP-V124.md).
+[Manager ownership audit](docs/history/LUCA-MANAGER-OWNERSHIP-V124.md).
 
 ## v1.23 — Luca Action Commitment (development only)
 
@@ -1070,7 +1075,7 @@ actions in an isolated audit. Silence and no-target cases exercise native retrie
 Live tactics remain gated on full manager initialization and damage validation.
 
 DLL SHA256 `D14F9F29939A099DE1470C5F78EDE34ADA92ABF74E4A937FA3F0184F4F00EA82`.
-[Action commitment audit](docs/LUCA-ACTION-COMMITMENT-V123.md).
+[Action commitment audit](docs/history/LUCA-ACTION-COMMITMENT-V123.md).
 
 ## v1.22 — Luca Tactical Dispatch Audit (development only)
 
@@ -1080,7 +1085,7 @@ party fixtures. Live Luca tactics remain gated on verifying action commitment
 through the original dispatcher. No configuration migration is required.
 
 DLL SHA256 `C3360B8BFB82006E84DD4434DA18BB1E30709978449930CE022591E328A3E8ED`.
-[Dispatch audit](docs/LUCA-DISPATCH-V122.md).
+[Dispatch audit](docs/history/LUCA-DISPATCH-V122.md).
 
 ## v1.21 — Luca Blight Encounter Foundation (development only)
 
@@ -1090,7 +1095,7 @@ records. Existing AI changed zero choices in the paired sequences. Luca tactics
 remain unavailable pending live dispatch and party handoff verification.
 
 DLL SHA256 `92335E7432D2805536A0409ABB366EB6E155D05EE45F4F8B0670F432863B1E8D`.
-[Encounter audit and evidence](docs/LUCA-ENCOUNTER-V121.md).
+[Encounter audit and evidence](docs/history/LUCA-ENCOUNTER-V121.md).
 
 ## v1.20 — Boss Combat Quality (development only)
 
@@ -1104,7 +1109,7 @@ Corrected a substantive audit error: lus1/lus2 are Lucia, not Luca Blight. Actua
 luc1/luc2/luc3 party transitions remain unmodified and unverified. Earlier Neclord
 forms remain excluded. Exact DLL `288B5D76311ADFE379D08174CE0C6CE0BE22A90FA294787F10A562F25593FA7B`; native/component evidence only, no full
 boss gameplay/story-return acceptance. Guild1.19, installed v1.13, original settings,
-war research and private beta preserved. [Detailed audit](docs/BOSS-COMBAT-QUALITY-V120.md).
+war research and private beta preserved. [Detailed audit](docs/history/BOSS-COMBAT-QUALITY-V120.md).
 
 ## v1.19 — Hunt Guild Gameplay Polish (development only)
 
@@ -1117,7 +1122,7 @@ No reward, drop probability, quest lifecycle, encounter or balance changes. Drea
 Thornwake remain experimental and disabled by default. Exact DLL `0EF0B648CC897C2119ED6919DA250FD1FDFFD1CAC5F8F536FB8BA8B5A8A1BEA7` passed
 unloaded native rendering and RPG/Hunt component checks; no human field/quest
 acceptance on this hash. Installed v1.13/beta preserved, war research paused.
-See [details and known limitations](docs/GUILD-POLISH-V119.md).
+See [details and known limitations](docs/history/GUILD-POLISH-V119.md).
 
 ## v1.18 — Real Field Continuation Assessment (development only)
 
@@ -1130,7 +1135,7 @@ Decision: NO-GO; pause independent skirmish development. The startup-only isolat
 guard rejects campaign loads; a protected normal field and complete ownership/write
 boundary remain unavailable. Do not substitute resource probes or fictional results.
 Exact DLL `376F51AB416C9A785F18B12B6884B690224BC6BEE4DC1F32B8607CA4937AD691`. Installed v1.13, v1.17 artifact/source reference and beta preserved.
-See [status, limitations and restart prerequisites](docs/FIELD-CONTINUATION-V118.md).
+See [status, limitations and restart prerequisites](docs/history/FIELD-CONTINUATION-V118.md).
 
 ## v1.17 — Integrated Native Session and GO/NO-GO (development only)
 
@@ -1145,7 +1150,7 @@ primitive on scratch arrays, without running casualties or story callbacks.
 Active skirmish remains NO-GO: genuine field continuation and complete campaign/
 casualty/audio isolation are unresolved. Exact DLL `DC44899D9F3A8182BE95686A831CD351C3C9C2C077ABEFB5A9C0E173DC8E8C97`. Known shutdown TMP
 exception/JobTempAlloc warning reproduce on a no-session baseline. Installed v1.13
-and beta unchanged. See [decision and evidence](docs/SKIRMISH-SESSION-V117.md).
+and beta unchanged. See [decision and evidence](docs/history/SKIRMISH-SESSION-V117.md).
 
 ## v1.16 — Native War UI Ownership and Feasibility (development only)
 
@@ -1158,7 +1163,7 @@ chapter, field return, skirmish launcher or gameplay change is enabled.
 Exact DLL: `1CA1F3F56200561B49EDCADCCF1295989716F0FB7D3AA4A7D077CC27261893C1`. Managed regressions, retained native resource adapters and two
 production component runs passed. A shutdown TMP exception also reproduces in an
 exact-hash no-header baseline; no full application error-free claim. Installed
-v1.13 and beta unchanged. See [evidence and next experiment](docs/WAR-UI-V116.md).
+v1.13 and beta unchanged. See [evidence and next experiment](docs/history/WAR-UI-V116.md).
 
 ## v1.15 — Native War Resource Lifecycle (development only)
 
@@ -1171,7 +1176,7 @@ step, including exception paths. Verified that the public atlas sub-coroutine is
 empty on the supported build; no texture/UI/audio or battle claim follows.
 All retained regressions pass. Live chapter entry, sound-bank ownership, field
 continuation and full campaign-write isolation remain blocked. No player config,
-installed DLL, saves or beta assets changed. [Exact evidence](docs/WAR-RESOURCES-V115.md).
+installed DLL, saves or beta assets changed. [Exact evidence](docs/history/WAR-RESOURCES-V115.md).
 
 ## v1.14 — Native War Skirmish Bridge (development only)
 
@@ -1183,7 +1188,7 @@ All retained managed and full production-native regressions passed. No tactical
 battle or live field return was attempted; chapter ownership, asynchronous UI/
 audio/cache lifetimes and complete campaign-write isolation remain blockers.
 Live launch and commander progression remain unavailable. No install/config/save
-or beta-release asset changes. [Exact hash/evidence](docs/WAR-BRIDGE-V114.md).
+or beta-release asset changes. [Exact hash/evidence](docs/history/WAR-BRIDGE-V114.md).
 
 ## Proposed v1.12.2-beta.1
 

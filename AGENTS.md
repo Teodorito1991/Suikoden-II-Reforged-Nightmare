@@ -1,6 +1,10 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — Dunan Ascension protected development candidate
+## Current — Dunan Ascension 10.0 personal Steam installation
+
+The owner authorized installation on 13 December 2026. Read [the installation record](docs/INSTALLATION-STATUS-V10.md) and [Hold the Fort acceptance](docs/DUNAN-ASCENSION.md#live-checks). The 10.0 DLL below is now installed with the Dunan profile and S2Tower 0.9.0. Preserve the 9.2 fallback, earlier builds, settings, progression and original saves. Future deployments require fresh authorization. Keep source PUBLIC and releases unpublished. No private test files or status logs in Git.
+
+## Previous — Dunan Ascension protected development candidate
 
 Owner reopened development for 10.0.0-dunan-ascension.1.
 DLL SHA256 6F7A428BB11EA90985584000F76C59B2F94D267861EACA4DB250839A5BAF4D78.

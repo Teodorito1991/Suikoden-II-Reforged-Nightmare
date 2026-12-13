@@ -9,6 +9,13 @@
 - Preserve the mod ledger and its recovery file with the corresponding game saves. Reloading a branch or starting a new campaign changes which earned state applies. Older plugins cannot be expected to retain 10.0-only fields.
 - [Current verification](docs/DUNAN-ASCENSION.md) distinguishes component measurements and preview captures from live outcomes. Whole-campaign difficulty, every objective combination and final Sajah floors remain unverified.
 
+- The installed launcher completed startup with an IL2CPP signature fallback. The same TextMeshPro exception during shutdown and JobTempAlloc warning seen on 9.2 recurred. The game closed normally. No gameplay impact was established by this check.
+- Keep a separate save before difficult optional encounters. The Original Luca victory path has historical evidence. Defeat, interruption and Nightmare behavior have less coverage.
+- The [Steam check](docs/INSTALLATION-STATUS-V10.md) stopped at the launcher. The [live skirmish and save check](docs/DUNAN-ASCENSION.md#live-checks) used the same DLL in a protected copy.
+
+<details>
+<summary>Historical notes from earlier versions · superseded by the guidance above</summary>
+
 ## Historical — Reforged Treasures 9.2
 
 - 212 source-backed monster/region profiles cover 70 names and 43 walking tables;
@@ -186,7 +193,7 @@ original completion gates remain and defeat return stays OFF (native Game Over).
 Only Commander Rout Standard was played on this DLL. Other drill/tier evidence is
 historical, not new exact-hash acceptance. Fresh defaults remain conservative.
 No commander XP. No Hall/Hunt/RPG/story-war code change, new DLL or Steam install.
-[Exact evidence and limits](docs/ARMY-TRAINING-RESULTS-V153.md).
+[Exact evidence and limits](docs/history/ARMY-TRAINING-RESULTS-V153.md).
 
 
 ## Historical v1.53 pre-implementation blocker
@@ -196,7 +203,7 @@ session exposes no execution-escalation route for the previously denied copied
 runtime setup; the denied action was not retried or routed through another tool.
 This is not a gameplay failure or acceptance. Keep normal-build training OFF in
 both generated profiles. The exact v1.52 DLL and all gameplay/configuration remain
-unchanged. [One bounded test](docs/ARMY-TRAINING-ACCEPTANCE-V153.md).
+unchanged. [One bounded test](docs/history/ARMY-TRAINING-ACCEPTANCE-V153.md).
 
 ## Historical v1.52 Army Legacy decision
 
@@ -210,7 +217,7 @@ Content Preview. Existing native drills, Veteran tactics and earned Potch remain
 implemented. No commander XP or story-war stat progression was added: no trustworthy
 native extension or save/branch identity has been established. All22 supported
 Original Hall entries,10 Hunts and RPG/story-war features are preserved.
-[Evidence and finish-line decision](docs/ARMY-LEGACY-V152.md).
+[Evidence and finish-line decision](docs/history/ARMY-LEGACY-V152.md).
 
 
 ## Historical v1.51.1 integration
@@ -223,7 +230,7 @@ per-entry safety/configuration gates remain; Spoiler Mode defaults OFF and requi
 confirmation. The three unresolved story witnesses can use that explicit mode.
 Nightmare stays optional. Training's normal-build direct-save contract remains
 OFF pending current-build restored autosave and fault-path acceptance. No XP.
-[Current evidence and blockers](docs/FEATURE-COMPLETION-V1511.md).
+[Current evidence and blockers](docs/history/FEATURE-COMPLETION-V1511.md).
 
 Earlier sections below retain their milestone-specific historical claims.
 
@@ -238,7 +245,7 @@ Earlier sections below retain their milestone-specific historical claims.
   open. Normal-build training remains default OFF; no persistent commander XP.
 - The complete campaign and every Hall encounter are not certified. Historical
   evidence belongs to its original DLL. No beta/release has been published.
-- [Current evidence and boundaries](docs/LAST-CHALLENGE-V151.md).
+- [Current evidence and boundaries](docs/history/LAST-CHALLENGE-V151.md).
 
 ## Historical v1.50 limits
 
@@ -265,7 +272,7 @@ Earlier sections below retain their milestone-specific historical claims.
   Legacy protected-copy training evidence does not certify every normal-install
   callback, achievement or campaign state path.
 - No whole-campaign certification, beta publication or Steam installation change.
-  [Current evidence](docs/FINAL-ENCOUNTERS-V150.md).
+  [Current evidence](docs/history/FINAL-ENCOUNTERS-V150.md).
 
 ## Historical milestone limits
 
@@ -278,7 +285,7 @@ and remaining group command controllers still need live sampling. Nightmare bala
 Seven unlocks intentionally designate bonus memories; they can precede their own
 story appearance and do not prove an individual boss-clear. Three old unresolved
 memories stay normal-locked. Twelve other native records are blocked or deferred;
-[the inventory](docs/GRAND-EXPANSION-V149.md) states why without claiming impossibility.
+[the inventory](docs/history/GRAND-EXPANSION-V149.md) states why without claiming impossibility.
 Army Training's private transition harness and ambient Steam/save side effects
 remain an unresolved normal-build release boundary. No commander XP/persistence.
 Automated fifth-page previews can intermittently omit fixed header/footer text;
@@ -290,13 +297,13 @@ begun or been certified; no public installable beta is authorized.
 
 The public source repository tracks v1.50 development. The campaign baseline is v1.40.
 Earlier campaign settings are documented for `1.38.0-nightmare-campaign.1`. An
-installable release remains unpublished. [Campaign settings and evidence](docs/NIGHTMARE-CAMPAIGN-V138.md).
+installable release remains unpublished. [Campaign settings and evidence](docs/history/NIGHTMARE-CAMPAIGN-V138.md).
 
 - **Fresh Campaign is a proposal, not full certification.** v1.48 passed a low-level
   ordinary battle, protected save/reload, one new full Hunt loop and later rune
   recovery. Mandatory story wars/boss chains, every early formation and whole
   campaign economy remain unplayed. Review the generated profile before use.
-  [Readiness and opt-ins](docs/FRESH-CAMPAIGN-V148.md).
+  [Readiness and opt-ins](docs/history/FRESH-CAMPAIGN-V148.md).
 - **Other Hunts remain unaccepted.** Undying Watch has exact v1.48 full-quest proof;
   Sun has historical proof. The fresh profile enables these two and leaves the
   other eight separately configurable. Source audits do not prove their routes.
@@ -308,13 +315,13 @@ installable release remains unpublished. [Campaign settings and evidence](docs/N
   the earlier candidate, not the final hash. New-tier defeat, reasonable midgame
   parties and full campaign economy remain unplayed. Small Abomination hits can
   round unchanged despite its 10% increment. Defaults remain off.
-  [Exact evidence](docs/HALL-NIGHTMARE-TRIALS-V147.md).
+  [Exact evidence](docs/history/HALL-NIGHTMARE-TRIALS-V147.md).
 - **v1.46 progression and balance limits.** Stone Golem and Abomination have
   source-backed post-battle gates, not paired owner-played original-story unlock
   tests. Worm, Sierra and second Harpy remain testing-only. New wins used a strong
   existing party; full campaign pacing and new-trial defeats remain untested.
   Second Harpy's native payout is retained pending real economy evidence.
-  [Current evidence](docs/HALL-NEW-MEMORIES-V146.md).
+  [Current evidence](docs/history/HALL-NEW-MEMORIES-V146.md).
 - **Hall witnesses are corrected in v1.45.** The old v1.44 first-Harpy/Sierra/
   Golden-Wolf interpretation is superseded. Verified source links now support
   Pest Rat, first Harpy and Golden Wolf; the owner exercised normal-policy
@@ -323,14 +330,14 @@ installable release remains unpublished. [Campaign settings and evidence](docs/N
 - **Sierra and second Harpy stay story-locked.** Individual earned-victory
   witnesses remain unproven. The trials are retained under the explicit developer
   availability override; no story completion is fabricated.
-  [Exact-build outcomes](docs/HALL-ECHOES-EARNED-V145.md).
+  [Exact-build outcomes](docs/history/HALL-ECHOES-EARNED-V145.md).
 - **Legendary Bosses gameplay acceptance is pending.** Original selectors ran
   with disposable phase states. Transformation playback, cinematic endings and
   campaign balance await play. All three Luca fights remain native in campaign
-  play. [v1.35 evidence](docs/LEGENDARY-BOSSES-V135.md).
+  play. [v1.35 evidence](docs/history/LEGENDARY-BOSSES-V135.md).
 - **Boss Revolution gameplay acceptance is pending.** All six new policies passed
   native selection fixtures. Rendered battles, the story endings and campaign
-  balance still need gameplay. [v1.33 checks](docs/BOSS-REVOLUTION-V133.md).
+  balance still need gameplay. [v1.33 checks](docs/history/BOSS-REVOLUTION-V133.md).
 - **Whole campaign unverified.** Native fixtures cover more than actual gameplay.
   Fairness projections are not a guarantee for every party, boss or story phase.
 - **Public-hash verification is limited.** A passed its own isolated startup smoke
@@ -343,13 +350,13 @@ installable release remains unpublished. [Campaign settings and evidence](docs/N
 - **v1.15 resource evidence only.** The original OPD async/cache stage completes;
   its public atlas iterator is empty in this binary. This does not validate actual
   tactical textures, UI/audio, full chapter ownership or live field return.
-  See [resource report](docs/WAR-RESOURCES-V115.md).
+  See [resource report](docs/history/WAR-RESOURCES-V115.md).
 - **Castle Army Training is experimental.** Three original scenarios have live
   tavern returns in the copied test runtime. v1.32 confirmed Veteran War 3's timed
   return and Veteran Commander Rout's earned victory. The latter earned 1,500
   Potch at the purse cap. Below-cap credit, War 3 defeat return and a second
   consecutive War 3 run remain unverified. Commander XP and persistent army
-  progression are deferred. [Exact-build training evidence](docs/ARMY-TRAINING-V132.md).
+  progression are deferred. [Exact-build training evidence](docs/history/ARMY-TRAINING-V132.md).
 - **Story-war transitions incompletely played.** v1.36 checks native decisions
   in wars 1, 2, 3, 6, 10, 13 and 15. Full battles and their returns await gameplay.
 - **Legacy major bosses opt-in.** Earlier Lucia/final Neclord policies have not completed rendered
@@ -424,3 +431,5 @@ v1.19 has no human current-hash field/menu/complete-quest acceptance. Dreamer/Th
 ### v1.20 development note
 
 No v1.20 player-earned boss fight or story transition was tested. Harpy can still deal heavy damage to an underprepared illustrative party; critical/status/rune/full-fight interactions remain uncertain. Existing major policies are Lucia and final Neclord; earlier references to Luca were erroneous. No new earlier-Neclord or Luca phase changes. Boss tactics remain Normal-only.
+
+</details>

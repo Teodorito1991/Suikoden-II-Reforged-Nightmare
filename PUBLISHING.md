@@ -1,5 +1,17 @@
 # Publication checklist
 
+## Current policy
+
+The source repository is public. **No installable release, beta or installation ZIP is authorized.** Keep existing drafts unpublished. See [AGENTS.md](AGENTS.md) for the standing owner instructions.
+
+1. Review the staged files, run `python tools/audit-publication.py` and keep private logs, personal files, native game assets, saves, binaries and S2Tower out of Git.
+2. Record the build identity, settings and actual verification scope. Separate managed checks, native components, startup and player-earned outcomes.
+3. Push completed changes and verify the exact commit on GitHub and in CI. Documentation updates do not need a gameplay version.
+4. Preserve dependency notices and credits. Personal installation and source synchronization do not authorize a release.
+
+<details>
+<summary>Historical notes from earlier versions · superseded by the guidance above</summary>
+
 The repository and packages are prepared for review, not approved for public
 publication. Keep repository visibility PRIVATE and releases DRAFT until the
 owner explicitly approves making them public/publishing.
@@ -48,3 +60,5 @@ The owner authenticated GitHub CLI. The private repository was created and its
 PRIVATE visibility/admin access verified. Candidate A's exact public DLL passed
 the isolated startup smoke. Draft release, upload receipts and final remote
 verification are listed in the handoff report; no public launch is approved.
+
+</details>

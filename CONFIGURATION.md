@@ -13,6 +13,22 @@ This extends Homecoming with `[Castle Guild] EnableDunanExpeditions = true`. The
 
 Keep Normal, base treasure settings, story availability and stock defeat. Leave anti-overlevel scaling, debug options, scene insertion and experimental warp off. S2Tower 0.9.0 by dimirkoden is separately required for Sajah. See the [player guide](docs/DUNAN-PLAYER-GUIDE.md).
 
+### Recommended gameplay choices
+
+| Feature | Dunan profile |
+|---|---|
+| Difficulty | Choose Normal. EXP and Potch start at 1×. Enemy role profiles take priority over fallback scaling. |
+| Rune recovery | One eligible charge per surviving character after victory, levels 1–2. |
+| Hall of Echoes | Story availability first. Use the in-game warning and confirmation for early access. Nightmare challenges are selectable. |
+| Army Command | Standard and supported Veteran choices, rewards, directives, permanent XP and doctrines on. Experimental loss redirection off. |
+| Treasures and expeditions | Regional tables, Apex bonuses, discovery, rare notifications and expeditions on. All three treasure multipliers stay at 1. |
+| Safeguards | Debug tools, anti-overlevel scaling, legacy scripted stat overrides, extended war experiments and retired arena off. |
+
+The supported boss tactics use their own configuration. Leave the legacy boss profile and scripted override switches off. [Upgrade instructions](INSTALL.md) · [Full profile test](tools/test-dunan-ascension.ps1)
+
+<details>
+<summary>Historical notes from earlier versions · superseded by the guidance above</summary>
+
 ## Reforged Treasures — 9.2
 
 The `[Reforged Treasures]` section is independent. A newly generated Homecoming
@@ -122,7 +138,7 @@ original completion gates remain and defeat return stays OFF (native Game Over).
 Only Commander Rout Standard was played on this DLL. Other drill/tier evidence is
 historical, not new exact-hash acceptance. Fresh defaults remain conservative.
 No commander XP. No Hall/Hunt/RPG/story-war code change, new DLL or Steam install.
-[Exact evidence and limits](docs/ARMY-TRAINING-RESULTS-V153.md).
+[Exact evidence and limits](docs/history/ARMY-TRAINING-RESULTS-V153.md).
 
 
 ## Historical v1.52 Army Legacy decision
@@ -137,7 +153,7 @@ Content Preview. Existing native drills, Veteran tactics and earned Potch remain
 implemented. No commander XP or story-war stat progression was added: no trustworthy
 native extension or save/branch identity has been established. All22 supported
 Original Hall entries,10 Hunts and RPG/story-war features are preserved.
-[Evidence and finish-line decision](docs/ARMY-LEGACY-V152.md).
+[Evidence and finish-line decision](docs/history/ARMY-LEGACY-V152.md).
 
 
 ## Historical v1.51.1 integration
@@ -150,7 +166,7 @@ per-entry safety/configuration gates remain; Spoiler Mode defaults OFF and requi
 confirmation. The three unresolved story witnesses can use that explicit mode.
 Nightmare stays optional. Training's normal-build direct-save contract remains
 OFF pending current-build restored autosave and fault-path acceptance. No XP.
-[Current evidence and blockers](docs/FEATURE-COMPLETION-V1511.md).
+[Current evidence and blockers](docs/history/FEATURE-COMPLETION-V1511.md).
 
 Earlier sections below retain their milestone-specific historical claims.
 
@@ -165,7 +181,7 @@ spoiler warning and second confirmation. It changes availability only, preservin
 per-entry opt-outs. Use **Restore Story Progression** to reverse it. Party drafts
 store revalidated IDs, not progression. Training's new native-save checks remain
 experimental/default OFF; no commander XP. Beast Rune victory remains unverified.
-[Exact evidence and limits](docs/LAST-CHALLENGE-V151.md).
+[Exact evidence and limits](docs/history/LAST-CHALLENGE-V151.md).
 
 The sections below retain their milestone-specific historical evidence.
 
@@ -191,7 +207,7 @@ fallbacks and the user's existing settings. No local user configuration changed.
 
 Use `tools/prepare-fresh-campaign.ps1 -OutputDirectory <empty-staging-folder>`.
 It generates configuration only and refuses existing content. It never discovers
-or changes an installed game. [Decisions and instructions](docs/FRESH-CAMPAIGN-V148.md).
+or changes an installed game. [Decisions and instructions](docs/history/FRESH-CAMPAIGN-V148.md).
 The proposal selects Normal, native EXP/Potch rates (1.00, unlike the legacy 0.85
 Potch example below), core RPG and guarded story-war systems, Sun/Undying Watch,
 and five source-backed Original Echoes. Scripted Legendary changes, protected
@@ -278,7 +294,7 @@ vanilla toggle. Restart after edits. Copy only missing files when updating.
 
 `EnableTeamwork` and `EnableArcaneGuard` default to true when absent. Set
 either to false independently to opt out. Both apply only to
-[the audited Normal formations and Hunts](docs/TACTICAL-REVOLUTION-V139.md).
+[the audited Normal formations and Hunts](docs/history/TACTICAL-REVOLUTION-V139.md).
 Formation teamwork also requires existing Combat Reforged enemy AI.
 
 ## Party Revolution
@@ -289,7 +305,7 @@ Identity revisions apply at startup only to bundled character rows and respect
 the existing character-module toggles. They use native growth and slot
 progression. Star Bonds apply only in eligible Normal battles and can be
 reviewed through **Party Strategy** at the Castle Guild.
-[Profiles, requirements and caps](docs/PARTY-REVOLUTION-V140.md).
+[Profiles, requirements and caps](docs/history/PARTY-REVOLUTION-V140.md).
 
 ## Optional content
 
@@ -305,7 +321,7 @@ Add `"EnableFieldReissue": true` to an older `castle-guild.json` to use the
 local contract option. The setting is off when omitted. Open the original
 party menu at an eligible hunting ground and use the on-screen prompt. It
 takes a fresh contract for the current party. Contract completions still clear
-on load. [Recommended Normal profile](docs/NIGHTMARE-CAMPAIGN-V138.md).
+on load. [Recommended Normal profile](docs/history/NIGHTMARE-CAMPAIGN-V138.md).
 The earlier Lucia and final Neclord policies require `EnableMajorBosses=true`.
 The v1.35 later Lucia records have their own `EnableLaterLucia` switch. All
 v1.35 policies also require Normal and the existing combat AI and boss encounter
@@ -323,7 +339,7 @@ all remain default OFF. The older protected-copy path is preserved separately.
 The Guild lists campaign prerequisites for the four drills. EnableTrainingWar2,
 EnableTrainingWar3 and EnableTrainingChallenge select the additional drills.
 EnableTrainingVeteran and EnableTrainingRewards remain independent switches.
-[Current save-contract limits](docs/ARMY-LEGACY-V152.md).
+[Current save-contract limits](docs/history/ARMY-LEGACY-V152.md).
 
 ## Development-only war bridge
 
@@ -376,3 +392,5 @@ Veteran and rewards options remain separate. Never interpret a startup or fixtur
 as full ordinary-install acceptance. The native post-return map autosave bypasses the GSD2 save-file hook; its five flags, war and party payloads passed the tested case, but direct-write
 fault handling and other outcomes remain unverified. Keep this option off for a conservative campaign.
 An unsafe return requires restart/reload before saving. No commander progression or new save bytes are written.
+
+</details>

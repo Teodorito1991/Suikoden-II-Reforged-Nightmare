@@ -1,5 +1,22 @@
 # The Castle Hunt Guild
 
+## Taking a Hunt in 10.0
+
+1. Reach headquarters through the story and form a party through Leona. Leave room for loot.
+2. Talk to the attendant beside the Suggestion Box. Choose **Hunt Contracts** and select one of ten contracts. Up and Down select entries. Left and Right move quickly.
+3. Travel normally to the destination on the card. Walk until an eligible encounter starts. A contract does not unlock travel.
+4. Win and finish the reward screens. An escape lets you retry. Native inventory rules and the Potch cap apply. The possible item is conditional.
+5. Return to **Guild Status** to report and accept another Hunt. Reporting pays no second reward.
+
+**Hunts reset on load.** The active selection and pending report are session-only. Save normally to keep actual inventory and character gains. The optional local prompt in an eligible region can issue a fresh Hunt with F6.
+
+[Expeditions](docs/DUNAN-PLAYER-GUIDE.md#expeditions-and-supply-lines) are separate orders that persist with the matching save. [Sajah](docs/S2TOWER-INTEGRATION.md) is a walkable dungeon, separate from the Sindar Spire menu challenge.
+
+[All Guild services](docs/DUNAN-GUILD.md) · [Earlier Hunt locations and formations](docs/history/GRAND-GUILD-V137.md)
+
+<details>
+<summary>Historical notes from earlier versions · superseded by the guidance above</summary>
+
 ## Current dungeon distinction
 
 On 9.0.2-s2tower.1, **Sindar & Secret Trials → Sajah Tower · Walkable Dungeon**
@@ -15,12 +32,12 @@ The versioned acceptance summary below is historical.
 Current v1.53: Army Training's normal-build Commander Rout Standard victory,
 autosave/readback/reload and Guild reopening passed. Full Preview selects four
 independent drills and supported tiers/rewards; defeat redirect stays OFF. No
-Guild/Hunt/Hall implementation changed. [Results](docs/ARMY-TRAINING-RESULTS-V153.md).
+Guild/Hunt/Hall implementation changed. [Results](docs/history/ARMY-TRAINING-RESULTS-V153.md).
 
 No Guild/Hunt/Hall behavior changed in v1.52. The Full Content Preview retains all22
 supported Original echoes and10 Hunts. Normal-build Army Training remains default
 OFF after its save-contract fixes, pending a genuine restored autosave check.
-[Army Legacy decision](docs/ARMY-LEGACY-V152.md).
+[Army Legacy decision](docs/history/ARMY-LEGACY-V152.md).
 
 ## Current v1.51.1 integration
 
@@ -32,7 +49,7 @@ per-entry safety/configuration gates remain; Spoiler Mode defaults OFF and requi
 confirmation. The three unresolved story witnesses can use that explicit mode.
 Nightmare stays optional. Training's normal-build direct-save contract remains
 OFF pending current-build restored autosave and fault-path acceptance. No XP.
-[Current evidence and blockers](docs/FEATURE-COMPLETION-V1511.md).
+[Current evidence and blockers](docs/history/FEATURE-COMPLETION-V1511.md).
 
 Earlier sections below retain their milestone-specific historical claims.
 
@@ -47,7 +64,7 @@ spoiler warning and second confirmation. It changes availability only, preservin
 per-entry opt-outs. Use **Restore Story Progression** to reverse it. Party drafts
 store revalidated IDs, not progression. Training's new native-save checks remain
 experimental/default OFF; no commander XP. Beast Rune victory remains unverified.
-[Exact evidence and limits](docs/LAST-CHALLENGE-V151.md).
+[Exact evidence and limits](docs/history/LAST-CHALLENGE-V151.md).
 
 The sections below retain their milestone-specific historical evidence.
 
@@ -64,7 +81,7 @@ payout are preserved. Existing Sun and Undying Watch acceptance retains its hist
 DLL identity. Luca is a stage/private-HP foundation, not an available gauntlet.
 Training has a new default-off normal-build ownership contract alongside the old
 protected harness. No commander XP is implemented.
-[Current implementation and evidence](docs/FINAL-ENCOUNTERS-V150.md).
+[Current implementation and evidence](docs/history/FINAL-ENCOUNTERS-V150.md).
 
 Sun King's Retinue has complete gameplay acceptance on **1.12.2-guild-ui.1**.
 v1.19 refines its presentation and feedback; it has no separate user-assisted quest session.
@@ -75,14 +92,14 @@ legitimate walking battle, earned victory, 12,236 Potch credited and Sacrificial
 Jizo received, field return, ordinary travel to the Guild, report and reacceptance.
 The level-44–46 checkpoint party was unchanged. Escape Talisman helped the owner
 leave the dungeon; no teleport/load shortcut or fabricated progression was used.
-[Current profile and exact-build evidence](docs/FRESH-CAMPAIGN-V148.md).
+[Current profile and exact-build evidence](docs/history/FRESH-CAMPAIGN-V148.md).
 The fresh proposal enables Sun and Undying; the other eight remain explicit opt-ins.
 
 The v1.37 catalogue has ten contracts. Press Up or Down to browse. The next
 page appears automatically when the cursor crosses the end of the current
 page. Tiers describe preparation, and the selected contract gives its
 destination, enemies, reward and route advice. Report or withdraw under
-**Guild Status**. [All seven additions, formations and rewards](docs/GRAND-GUILD-V137.md).
+**Guild Status**. [All seven additions, formations and rewards](docs/history/GRAND-GUILD-V137.md).
 
 In v1.38 tier order is used in the list. Open means the Guild will accept the
 contract, and the original story still controls travel. If field reissue is
@@ -141,7 +158,7 @@ Never accept at castle and load a Cave save as a shortcut.
 The v1.36 attendant is limited to **vk07, event variant 3**. The original
 Suggestion Box interaction takes priority. Unsupported castle layouts may have
 no attendant. **Army Training** has its own Guild page and opt-in in the copied
-runtime. Contracts remain session-only. [Current relocation and menu evidence](docs/CASTLE-GUILD-TOTAL-WAR-V136.md).
+runtime. Contracts remain session-only. [Current relocation and menu evidence](docs/history/CASTLE-GUILD-TOTAL-WAR-V136.md).
 
 ## v1.19 presentation
 
@@ -166,7 +183,7 @@ The existing Guild renderer produced eight in-engine screens in the copied game
 at 1920×1080 and 3200×1800. Captures cover all contract cards, both Training
 difficulties and Guild Status. The preview runs at the launcher and leaves
 live attendant interaction and training return unverified on this build.
-[Graphics and reproduction notes](docs/GUILD-PREVIEW-V1361.md).
+[Graphics and reproduction notes](docs/history/GUILD-PREVIEW-V1361.md).
 
 ## v1.25 catalogue integration
 
@@ -203,7 +220,7 @@ escape the encounter, and confirm the reward and report-back flow. The new
 contracts have no rendered or player-earned quest acceptance. Sun's historical
 v1.12.2 acceptance remains specific to that binary.
 
-For protected play preparation and the latest candidate, see the [v1.26 acceptance guide](docs/HUNT-ACCEPTANCE-V126.md).
+For protected play preparation and the latest candidate, see the [v1.26 acceptance guide](docs/history/HUNT-ACCEPTANCE-V126.md).
 
 ## Hall of Echoes in v1.43
 
@@ -216,7 +233,7 @@ The owner completed Pest Rat → Harpy → Pest Rat victories in the copied game
 Harpy uses its native mountain scene and original attacks. Its reward is native
 Potch with no item drop. Pest Rat retains its possible Poison Orb. The Hall
 uses ordinary native victory processing, with no report-back reward.
-[Exact v1.43 evidence and limitations](docs/HALL-SECOND-CHALLENGER-V143.md).
+[Exact v1.43 evidence and limitations](docs/history/HALL-SECOND-CHALLENGER-V143.md).
 
 ## Hall expansion in v1.44
 
@@ -229,7 +246,7 @@ UnrestrictedTesting policy and developer tools, and never changes story state.
 Golden Wolf/Sierra owner victories and the second Harpy defeat belong to the first
 candidate; revised exact-build evidence is separate. Historical sections above
 retain their original versions and conclusions.
-See [v1.44 evidence and configuration](docs/HALL-ECHOES-PAST-V144.md).
+See [v1.44 evidence and configuration](docs/history/HALL-ECHOES-PAST-V144.md).
 
 ## v1.45 progression correction
 
@@ -239,7 +256,7 @@ source-backed witnesses are Pest Rat B6/02, first Harpy 21/10 and Golden Wolf
 completion writes. Sierra and second Harpy have no proven normal unlock yet;
 ordinary map indices and shared battle-result flags are insufficient. All five
 encounters remain implemented without combat changes.
-[Current exact-build evidence](docs/HALL-ECHOES-EARNED-V145.md).
+[Current exact-build evidence](docs/history/HALL-ECHOES-EARNED-V145.md).
 
 Exact v1.45 DLL gameplay also passed Sierra and second Harpy victories under the
 explicit testing override (850 and 127,500 Potch), followed by Pest Rat flee with
@@ -255,7 +272,7 @@ switches. Locked names remain ???. Golem and Abomination read source-backed
 C9/01 and 56/20 witnesses; Worm, Sierra and second Harpy stay developer-only.
 Owner earned all three new wins on the exact v1.46 DLL, then fled Golem and Pest
 Rat and reopened the Guild. All observed returns preserved protected state.
-[Current native, graphical and gameplay evidence](docs/HALL-NEW-MEMORIES-V146.md).
+[Current native, graphical and gameplay evidence](docs/history/HALL-NEW-MEMORIES-V146.md).
 Earlier sections document historical versions, not current catalogue size.
 
 ## Current Nightmare tier — v1.47
@@ -270,4 +287,6 @@ Nightmare offers stronger owned HP, restrained native tactical preferences and
 10–15% extra submitted damage. With rewards enabled, an earned victory with no
 native loot makes one 25% Stone of Power offer roll. Native inventory capacity
 and item acceptance apply. Original rewards do not change, and neither reporting
-nor fleeing pays a bonus. [Exact rules and current acceptance](docs/HALL-NIGHTMARE-TRIALS-V147.md).
+nor fleeing pays a bonus. [Exact rules and current acceptance](docs/history/HALL-NIGHTMARE-TRIALS-V147.md).
+
+</details>

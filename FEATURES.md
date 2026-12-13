@@ -9,6 +9,22 @@
 
 See [evidence by system](docs/DUNAN-ASCENSION.md). The following milestones retain their original evidence levels.
 
+### What carries over from earlier versions
+
+| System | In the 10.0 profile |
+|---|---|
+| Party building | 80 character profiles, 31 spell edits, 10 physical techniques, 14 Unites and 10 Star Bonds. Compatibility checks can skip individual records. |
+| RPG battles | 280 enemy profiles, 58 formation remixes, 22 guarded story-boss AI records, Shields, Stagger, Momentum, Overdrive, charge warnings and weapon perks. |
+| Guild | Ten [Hunts](HUNT_GUILD.md), field bounties, 22 Original Echoes, optional Nightmare tiers, the Quartermaster and eight upgrades. |
+| Optional challenges | Tower of Dunan, secret bosses and the Sindar Spire menu gauntlet. The walkable Sajah dungeon requires [S2Tower](docs/S2TOWER-INTEGRATION.md). |
+| Army | Four native drills, ten skirmish objectives, Veteran options and permanent officer XP. A Standard Hold the Fort victory and exact manual reload passed on 10.0. |
+| Exploration | 43 walking habitats, 76 eligible treasure items, a discovery journal and the new expedition orders. |
+
+[Start playing](docs/DUNAN-PLAYER-GUIDE.md) · [Tested limits](KNOWN_ISSUES.md)
+
+<details>
+<summary>Historical notes from earlier versions · superseded by the guidance above</summary>
+
 ## Reforged Treasures — 9.2.0
 
 76 source-audited consumables, growth stones, equipment/accessories and orbs are
@@ -101,7 +117,7 @@ original completion gates remain and defeat return stays OFF (native Game Over).
 Only Commander Rout Standard was played on this DLL. Other drill/tier evidence is
 historical, not new exact-hash acceptance. Fresh defaults remain conservative.
 No commander XP. No Hall/Hunt/RPG/story-war code change, new DLL or Steam install.
-[Exact evidence and limits](docs/ARMY-TRAINING-RESULTS-V153.md).
+[Exact evidence and limits](docs/history/ARMY-TRAINING-RESULTS-V153.md).
 
 
 ## Historical v1.52 Army Legacy decision
@@ -116,7 +132,7 @@ Content Preview. Existing native drills, Veteran tactics and earned Potch remain
 implemented. No commander XP or story-war stat progression was added: no trustworthy
 native extension or save/branch identity has been established. All22 supported
 Original Hall entries,10 Hunts and RPG/story-war features are preserved.
-[Evidence and finish-line decision](docs/ARMY-LEGACY-V152.md).
+[Evidence and finish-line decision](docs/history/ARMY-LEGACY-V152.md).
 
 
 ## Historical v1.51.1 integration
@@ -129,7 +145,7 @@ per-entry safety/configuration gates remain; Spoiler Mode defaults OFF and requi
 confirmation. The three unresolved story witnesses can use that explicit mode.
 Nightmare stays optional. Training's normal-build direct-save contract remains
 OFF pending current-build restored autosave and fault-path acceptance. No XP.
-[Current evidence and blockers](docs/FEATURE-COMPLETION-V1511.md).
+[Current evidence and blockers](docs/history/FEATURE-COMPLETION-V1511.md).
 
 Earlier sections below retain their milestone-specific historical claims.
 
@@ -144,7 +160,7 @@ spoiler warning and second confirmation. It changes availability only, preservin
 per-entry opt-outs. Use **Restore Story Progression** to reverse it. Party drafts
 store revalidated IDs, not progression. Training's new native-save checks remain
 experimental/default OFF; no commander XP. Beast Rune victory remains unverified.
-[Exact evidence and limits](docs/LAST-CHALLENGE-V151.md).
+[Exact evidence and limits](docs/history/LAST-CHALLENGE-V151.md).
 
 The sections below retain their milestone-specific historical evidence.
 
@@ -156,24 +172,24 @@ not yet been certified.
 | Module | Implemented content | Evidence and proposed defaults |
 |---|---|---|
 | Characters |80 growth/affinity/rune-slot profiles, 14 traded growth tiers in v1.40| On; native/component coverage, not all characters played |
-| Star Bonds |Four optional conditional effects using original Attack, Defend, Fire Wall and Bandit Attack| Original-engine damage fixtures and rendered Guild preview. Full fights await gameplay. [Party Revolution](docs/PARTY-REVOLUTION-V140.md). |
+| Star Bonds |Four optional conditional effects using original Attack, Defend, Fire Wall and Bandit Attack| Original-engine damage fixtures and rendered Guild preview. Full fights await gameplay. [Party Revolution](docs/history/PARTY-REVOLUTION-V140.md). |
 | Magic |31 spell edits, seven revised in v1.34, plus healing/sleep layers| On; historical ordinary healing observed, wider interactions unplayed |
 | Regular enemies |280 guarded profiles| On; Normal/Hard production-copy checks, selected historical actual encounters |
 | Formations |58 remixes in original locations| On; native asset/setup coverage, full campaign unplayed |
-| Formation teamwork |12 ordinary remixes and five Hunts use battle-local pressure, status coordination, caster escorts and defense matchups| On for audited Normal formations; original native selector comparisons. Full fights await gameplay. [Tactical Revolution](docs/TACTICAL-REVOLUTION-V139.md). |
+| Formation teamwork |12 ordinary remixes and five Hunts use battle-local pressure, status coordination, caster escorts and defense matchups| On for audited Normal formations; original native selector comparisons. Full fights await gameplay. [Tactical Revolution](docs/history/TACTICAL-REVOLUTION-V139.md). |
 | Defend |10% additional reduction against qualifying magical monster attacks in those encounters| Independent toggle; original Guard and original damage function verified on disposable actors. |
-| Boss tactics |22 policies across eligible encounter records| Six v1.35 scripted records use the guarded Normal-mode selector. Four independent family switches. The earlier major-boss opt-in keeps its existing Lucia/final Neclord scope. [Legendary Bosses](docs/LEGENDARY-BOSSES-V135.md). |
+| Boss tactics |22 policies across eligible encounter records| Six v1.35 scripted records use the guarded Normal-mode selector. Four independent family switches. The earlier major-boss opt-in keeps its existing Lucia/final Neclord scope. [Legendary Bosses](docs/history/LEGENDARY-BOSSES-V135.md). |
 | Physical runes / Unites |Ten physical techniques and fourteen Unite options| On; guarded native-tested coefficients, wider balance uncalibrated |
 | Rune recovery |One missing charge per eligible survivor| On; genuine recovery observed; Escape exclusion on an earlier hash |
 | Sun King's Retinue |Castle contract, Cave encounter, native rewards, report/repeat| On publicly; complete exact v1.12.2 quest accepted |
 | Dreamer / Thornwake |Two native-table contracts| On in fresh v1.38 settings. Existing explicit opt-outs win. Native-tested, live quests unplayed. |
-| Grand Guild Hunts |Ten original-engine optional contracts with native rewards| v1.48 Undying Watch full field-acceptance/victory/item/return/report/reacceptance passed. Sun has historical full acceptance; other eight remain native/component-only. [Current evidence](docs/FRESH-CAMPAIGN-V148.md). |
+| Grand Guild Hunts |Ten original-engine optional contracts with native rewards| v1.48 Undying Watch full field-acceptance/victory/item/return/report/reacceptance passed. Sun has historical full acceptance; other eight remain native/component-only. [Current evidence](docs/history/FRESH-CAMPAIGN-V148.md). |
 | Story wars |Original-engine unit and objective changes for wars 1, 2, 3, 6 and 13, plus native enemy maneuver scoring for 1, 2, 3, 6, 10, 13 and 15| On; native evaluator fixtures. Full story battles await gameplay. |
 | Castle Guild |Suggestion Box attendant, paginated contracts and local party-menu acceptance| v1.48 native field acceptance and live Guild report/reacceptance passed. Exact vk07 variant 3 scope; other castle layouts not certified. |
-| Hall of Echoes |21 rematch definitions; 21 optional Nightmare profiles with four growth-stone choices| v1.50 source-backed setup for all21; exact-build transformed Worm/Moth victory/return and intermediate final-boss combat/defeat are distinct. Historical v1.49: Mist Shade phase-capable fight and Rowd group victory/return passed on this DLL; other additions unplayed. Sixteen story/bonus-unlockable; three normal-locked. Historical v1.47 Golem/Abomination earned wins, native stone receipt and cross-tier returns. Wolf won on earlier candidate; final-hash fight unobserved. Hall/Nightmare default off. [Evidence](docs/HALL-NIGHTMARE-TRIALS-V147.md). |
-| Castle Army Training |Three original war scenarios, four drills and optional Veteran tactics| Legacy copied-runtime opt-in plus a default-off experimental normal-build ownership contract. Historical tavern returns and v1.36 corridor routing are separate evidence. [Current evidence](docs/CASTLE-GUILD-TOTAL-WAR-V136.md). |
+| Hall of Echoes |21 rematch definitions; 21 optional Nightmare profiles with four growth-stone choices| v1.50 source-backed setup for all21; exact-build transformed Worm/Moth victory/return and intermediate final-boss combat/defeat are distinct. Historical v1.49: Mist Shade phase-capable fight and Rowd group victory/return passed on this DLL; other additions unplayed. Sixteen story/bonus-unlockable; three normal-locked. Historical v1.47 Golem/Abomination earned wins, native stone receipt and cross-tier returns. Wolf won on earlier candidate; final-hash fight unobserved. Hall/Nightmare default off. [Evidence](docs/history/HALL-NIGHTMARE-TRIALS-V147.md). |
+| Castle Army Training |Three original war scenarios, four drills and optional Veteran tactics| Legacy copied-runtime opt-in plus a default-off experimental normal-build ownership contract. Historical tavern returns and v1.36 corridor routing are separate evidence. [Current evidence](docs/history/CASTLE-GUILD-TOTAL-WAR-V136.md). |
 
-Current bulk coverage and honest unlock exceptions: [v1.49](docs/GRAND-EXPANSION-V149.md).
+Current bulk coverage and honest unlock exceptions: [v1.49](docs/history/GRAND-EXPANSION-V149.md).
 The Full Content Preview selects all ten Hunts; it is distinct from the conservative profile.
 
 ## Difficulty and builds
@@ -214,30 +230,30 @@ preserve regression coverage only.
 
 ## v1.16 development note
 
-v1.16 adds native-tested original war header object/font/tween ownership and repeat cleanup. This is research infrastructure, not a playable or visually accepted tactical UI. See [v1.16 evidence](docs/WAR-UI-V116.md).
+v1.16 adds native-tested original war header object/font/tween ownership and repeat cleanup. This is research infrastructure, not a playable or visually accepted tactical UI. See [v1.16 evidence](docs/history/WAR-UI-V116.md).
 
 
 ## v1.17 development note
 
-v1.17 has native-tested integrated OPD/header sessions with ordered cleanup and re-entry, not playable skirmishes. See [scope and NO-GO](docs/SKIRMISH-SESSION-V117.md).
+v1.17 has native-tested integrated OPD/header sessions with ordered cleanup and re-entry, not playable skirmishes. See [scope and NO-GO](docs/history/SKIRMISH-SESSION-V117.md).
 
 
 ## v1.18 development note
 
-v1.18 provides private passive field instrumentation, NOT a verified field lease or playable skirmish. Independent skirmish work is paused pending a real protected field and ownership proof. See [decision](docs/FIELD-CONTINUATION-V118.md).
+v1.18 provides private passive field instrumentation, NOT a verified field lease or playable skirmish. Independent skirmish work is paused pending a real protected field and ownership proof. See [decision](docs/history/FIELD-CONTINUATION-V118.md).
 
 
 ## v1.19 development note
 
-v1.19 improves Guild spacing, state/reward/destination text and visible failed-acceptance feedback, using the existing original frame/font/cursor. Thornwake region now reads Greenhill City area. See [hash-scoped evidence](docs/GUILD-POLISH-V119.md).
+v1.19 improves Guild spacing, state/reward/destination text and visible failed-acceptance feedback, using the existing original frame/font/cursor. Thornwake region now reads Greenhill City area. See [hash-scoped evidence](docs/history/GUILD-POLISH-V119.md).
 
 
 ## v1.20 development note
 
 v1.27 expands native combat-quality decisions to Sierra, both Golden Wolf
-encounters and the second Harpy encounter. [Boss expansion and evidence](docs/BOSS-EXPANSION-V127.md).
+encounters and the second Harpy encounter. [Boss expansion and evidence](docs/history/BOSS-EXPANSION-V127.md).
 
-v1.20 refines Pest Rat/first Harpy native action and target choices, without stat/damage changes. Corrected Lucia/Luca identity confusion; v1.21 audits Luca Blight’s three original records and HP carryover. Live Luca tactics remain unavailable. [Luca encounter audit](docs/LUCA-ENCOUNTER-V121.md). [Native evidence and limitations](docs/BOSS-COMBAT-QUALITY-V120.md).
+v1.20 refines Pest Rat/first Harpy native action and target choices, without stat/damage changes. Corrected Lucia/Luca identity confusion; v1.21 audits Luca Blight’s three original records and HP carryover. Live Luca tactics remain unavailable. [Luca encounter audit](docs/history/LUCA-ENCOUNTER-V121.md). [Native evidence and limitations](docs/history/BOSS-COMBAT-QUALITY-V120.md).
 
 ## v1.50 complex encounter families
 
@@ -247,4 +263,6 @@ New families retain original phase/command authority and exclude story endings.
 The final extra-texture dependency uses its original loader/release registration.
 Luca stage/private HP-view infrastructure is implemented but its gauntlet is closed.
 The experimental normal-build training contract remains separately opt-in; commander
-XP remains absent. [Evidence and limitations](docs/FINAL-ENCOUNTERS-V150.md).
+XP remains absent. [Evidence and limitations](docs/history/FINAL-ENCOUNTERS-V150.md).
+
+</details>

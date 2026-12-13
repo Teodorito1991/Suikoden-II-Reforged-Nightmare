@@ -1,8 +1,8 @@
 # Contributing
 
-Follow the standing [GitHub synchronization rules](AGENTS.md). Completed and verified
-milestones must be committed, pushed to the private development repository and
-verified remotely with CI. This does not authorize beta replacement or publication.
+Follow the [GitHub synchronization rules](AGENTS.md). The source repository is public.
+Verify completed milestones with CI on the exact commit. Do not upload installable
+packages, game files, personal saves or private testing material.
 
 Keep changes focused, independently configurable and faithful to the original
 engines. Describe the player-visible problem, evidence and resulting behaviour.

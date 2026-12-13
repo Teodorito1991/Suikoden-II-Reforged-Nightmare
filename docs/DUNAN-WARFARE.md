@@ -165,6 +165,4 @@ earlier records. The copied runtime's records are never imported into Steam.
   route only. Veteran, the other nine contracts and fresh story-war carryover
   have no new live result here. Experimental defeat redirection remains off.
 
-The final integrated build report distinguishes managed/native/rendered/gameplay
-and persistence evidence. No Steam installation or public playable release is
-part of this development assignment.
+The [owner's Steam installation](INSTALLATION-STATUS-V10.md) was verified at startup. The battle and save evidence comes from the protected copy.

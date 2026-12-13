@@ -1,6 +1,6 @@
 # Dunan Ascension 10.0 · integration record
 
-**Development candidate** `10.0.0-dunan-ascension.1` from the 9.2 installation baseline `9ab21a0`. Steam retains the owner's accepted 9.2. The protected runtime alone received 10.0. No installable release, dependency files, save data or native images are distributed here.
+**Dunan Ascension** `10.0.0-dunan-ascension.1` from the 9.2 installation baseline `9ab21a0`. The owner subsequently authorized [personal Steam installation](INSTALLATION-STATUS-V10.md) of this exact DLL. Gameplay evidence below comes from the protected copy. No installable release, dependency files, save data or native images are distributed here.
 
 **DLL SHA256** `6F7A428BB11EA90985584000F76C59B2F94D267861EACA4DB250839A5BAF4D78`
 
@@ -56,4 +56,4 @@ The older starting snapshot lacked three fields. Removing only the empty trainin
 
 This session covered one survival objective. The other contracts, Veteran behavior, earned story-war carryover, a completed regional expedition and revised RPG pacing still need their own live evidence. The two known character signature warnings are recorded in [known issues](../KNOWN_ISSUES.md).
 
-Keep the accepted 9.2 fallback until deployment is separately approved. The current development profile is intentionally separate from Steam.
+The 9.2 fallback remains available outside Steam. The installed 10.0 profile carries no test saves, private observers or test-earned progression.
