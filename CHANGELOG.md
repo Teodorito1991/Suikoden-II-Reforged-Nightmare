@@ -1,5 +1,9 @@
 # Development history
 
+## 10.0 documentation — Steam Deck
+
+Added [SteamOS and Proton setup instructions](docs/STEAM-DECK.md), including controller shortcuts, transferring progression and disabling the loader. No gameplay or configuration changes. Steam Deck play remains unverified.
+
 ## 13 December 2026 — Personal Steam installation and guide refresh
 
 - Installed the unchanged 10.0 gameplay build with the Dunan Ascension profile. Verified Steam launcher startup, both plugins, all 20 S2Tower files and unchanged saves. No campaign was started.

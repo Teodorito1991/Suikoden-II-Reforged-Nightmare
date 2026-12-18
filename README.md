@@ -8,7 +8,11 @@ Reforged Nightmare makes party choices, tactical battles and exploration matter 
 
 [![Managed checks](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/actions/workflows/managed-tests.yml/badge.svg?branch=main)](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/actions/workflows/managed-tests.yml)
 
-[Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Build and install](INSTALL.md) · [Known issues](KNOWN_ISSUES.md) · [What changed](CHANGELOG.md)
+[Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Windows installation](INSTALL.md) · [Steam Deck](docs/STEAM-DECK.md) · [Known issues](KNOWN_ISSUES.md) · [What changed](CHANGELOG.md)
+
+## Steam Deck
+
+**Experimental on SteamOS.** If you already play on Windows, you can bring your 10.0 plugin and settings to the Deck. The [Steam Deck setup guide](docs/STEAM-DECK.md) covers Desktop Mode, the Proton launch option, optional S2Tower, controller shortcuts and transferring commander progress. We have verified the mod on Windows only.
 
 ## What you can do
 

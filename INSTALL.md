@@ -1,5 +1,7 @@
 # Install Dunan Ascension 10.0 on Windows Steam
 
+**Playing on SteamOS?** Follow the [Steam Deck guide](docs/STEAM-DECK.md) for Proton setup, file transfer and troubleshooting. Deck compatibility is unverified.
+
 **This is a source project.** No installer, beta or compiled plugin is published. If you already have a working 10.0 installation, go straight to the [player guide](docs/DUNAN-PLAYER-GUIDE.md). The [owner's installation record](docs/INSTALLATION-STATUS-V10.md) identifies the tested build.
 
 ## 1. Check the game

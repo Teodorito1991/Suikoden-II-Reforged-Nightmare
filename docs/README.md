@@ -16,7 +16,8 @@
 
 ## Installing and developing
 
-- [Installation](../INSTALL.md) · [Building from source](../BUILDING.md) · [Campaign configuration](../CONFIGURATION.md)
+- [Windows installation](../INSTALL.md) · [Steam Deck setup (experimental)](STEAM-DECK.md)
+- [Building from source](../BUILDING.md) · [Campaign configuration](../CONFIGURATION.md)
 - [10.0 installation record](INSTALLATION-STATUS-V10.md) · [Integration and gameplay checks](DUNAN-ASCENSION.md) · [Build manifest](../publication/dunan-ascension-10.json)
 - [Changelog](../CHANGELOG.md) · [Contributing](../CONTRIBUTING.md) · [Reporting sensitive problems](../SECURITY.md)
 
