@@ -1,6 +1,6 @@
 # Reforged Nightmare guides
 
-**Current version · 10.0 Dunan Ascension**
+**[Download Dunan Ascension 10.0 for Windows](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · [Install in three steps](WINDOWS-SETUP.md)
 
 ## Playing
 
@@ -16,7 +16,7 @@
 
 ## Installing and developing
 
-- [Windows installation](../INSTALL.md) · [Steam Deck setup (experimental)](STEAM-DECK.md)
+- [Windows installation](WINDOWS-SETUP.md) · [Manual setup](../INSTALL.md) · [Steam Deck setup (experimental)](STEAM-DECK.md)
 - [Building from source](../BUILDING.md) · [Campaign configuration](../CONFIGURATION.md)
 - [10.0 installation record](INSTALLATION-STATUS-V10.md) · [Integration and gameplay checks](DUNAN-ASCENSION.md) · [Build manifest](../publication/dunan-ascension-10.json)
 - [Changelog](../CHANGELOG.md) · [Contributing](../CONTRIBUTING.md) · [Reporting sensitive problems](../SECURITY.md)

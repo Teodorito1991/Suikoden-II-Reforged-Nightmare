@@ -2,7 +2,7 @@
 
 **SteamOS + Proton · experimental.** Reforged Nightmare has been tested on Windows. These instructions follow [BepInEx’s Proton guide](https://docs.bepinex.dev/master/articles/advanced/steam_interop.html#protonwine). We have not verified startup, controls, performance or save transfers on a physical Steam Deck.
 
-If your Deck runs Windows, follow the [Windows installation guide](../INSTALL.md).
+If your Deck runs Windows, follow the [Windows installation guide](WINDOWS-SETUP.md).
 
 [Get the files](#1-get-the-mod-files) · [Proton launch option](#3-install-bepinex-and-set-the-launch-option) · [Controls](#controller-shortcuts) · [Move a save](#moving-a-campaign) · [Troubleshooting](#if-something-goes-wrong)
 
@@ -19,7 +19,7 @@ If your Deck runs Windows, follow the [Windows installation guide](../INSTALL.md
 
 Leave generated `interop` files, caches, logs and other plugins behind. Install the loader separately in step 3. For an existing campaign, read [Moving a campaign](#moving-a-campaign) before opening a save.
 
-**Starting from GitHub?** This repository contains source code. There is no compiled download. Follow [Windows build and profile preparation](../INSTALL.md#2-prepare-the-loader-and-build) on a PC first. Use the built DLL and the generated `staging-dunan/BepInEx/config/` files in the locations above. If you only have a Deck, we do not yet have a tested Deck-only build procedure.
+**Starting from GitHub?** Use the [10.0 installer on a Windows PC](WINDOWS-SETUP.md) with a supported Steam installation, then transfer the files above. We have not tested running the installer directly on SteamOS or installing with only a Deck.
 
 ## 2. Find the game on the Deck
 

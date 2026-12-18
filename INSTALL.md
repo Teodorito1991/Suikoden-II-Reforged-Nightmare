@@ -1,10 +1,8 @@
-# Install Dunan Ascension 10.0 on Windows Steam
+# Reforged Nightmare 10.0 installation
 
-**Playing on SteamOS?** Follow the [Steam Deck guide](docs/STEAM-DECK.md) for Proton setup, file transfer and troubleshooting. Deck compatibility is unverified.
+**[Download the Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · [Three-step setup](docs/WINDOWS-SETUP.md) · [Steam Deck](docs/STEAM-DECK.md)
 
-**This is a source project.** No installer, beta or compiled plugin is published. If you already have a working 10.0 installation, go straight to the [player guide](docs/DUNAN-PLAYER-GUIDE.md). The [owner's installation record](docs/INSTALLATION-STATUS-V10.md) identifies the tested build.
-
-**Already have the Windows setup preview?** Use the [three-step PC setup instructions](docs/WINDOWS-SETUP.md). The instructions below are for building from source and checking existing installations.
+Most players can stop here. Setup handles the loader and settings. The steps below are for building from source, upgrading an older installation or troubleshooting.
 
 ## 1. Check the game
 

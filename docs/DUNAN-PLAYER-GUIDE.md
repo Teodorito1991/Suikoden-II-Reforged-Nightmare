@@ -1,31 +1,38 @@
-# Dunan Ascension · first campaign guide
+# Your first campaign
 
-Choose **Suikoden II → New Game → Normal** when you are ready. You can finish the story without optional battles. Levels, equipment, rune choices and permanent stones keep their value as you return to familiar territory.
+[Install on Windows](WINDOWS-SETUP.md) · [Steam Deck](STEAM-DECK.md) · [Report a problem](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/issues/new?template=bug_report.yml)
 
-## Before playing
+Choose **Suikoden II → New Game → Normal**. The story is the same. You can play straight through or take time to train. Extra levels, better gear and permanent stat boosts keep their value.
 
-Use the matching 10.0 DLL and [Dunan Ascension profile](../CONFIGURATION.md). The profile generator stages files separately. Keep the matching combat JSON with the CFG. Use the complete separate [S2Tower 0.9.0 by dimirkoden](S2TOWER-INTEGRATION.md) for the actual dungeon at Sajah. Never mix plugin versions. No private helper, console command or development override is required.
+## Your first battles
 
-Keep normal availability, stock defeat and the default treasure weights. You can enable **Unlock All Bosses** through the Hall's spoiler warning and second confirmation. **Restore Story Progression** reverses it. Nightmare tiers remain a separate choice. Leave debug tools, overlevel scaling, experimental scene insertion, the old Sindar warp and defeat redirection off.
+- **Focus your attacks.** Hit the same enemy to build Armor Break. Breaking a shield can stagger an enemy and give you an opening.
+- **Watch for a charge.** Defend when a heavy attack is coming. A well-timed guard can also help build Momentum. Fill the meter to trigger Overdrive.
+- **Use your runes.** Victories can restore level 1 and 2 charges. Save your strongest spells for tougher fights.
 
-Use normal game saves and keep a separate slot before a difficult challenge. Keep `army-ledger.json` and its recovery copy together with the corresponding saves when moving machines. Native saves alone do not contain the mod's progression. Load the correct branch instead of overwriting another character's progress. Save after purchases, reports or promotions. An interrupted or rejected save is not proof of persistence.
+## Useful keys
 
-## Combat and controls
-
-- Focus attacks to build Armor Break. Watch the scanner for enemy states. Break shields for Stagger or Defend against a charged turn. Guard recovery triggers on a qualifying hit once per defender per turn. More hits cannot repeatedly refill Momentum.
-- Overdrive benefits the party at full Momentum. Healing from damage depends on the damage that gets through. Fatigue starts later, but long battles still increase enemy pressure. Victory regeneration covers rune levels 1 and 2. Conserve higher-level spells.
-- **F2** toggles the compact HUD. **F3** opens the guide and field bounty. **F4** shows battle details. **F5** cycles Bestiary, Honors, Dossier, Treasures and Off. **F6** is the optional local Hunt shortcut.
-- In the Guild use normal keyboard or controller directions, Confirm and Cancel. Up/Down selects and Left/Right moves quickly. Release Confirm between choices. Purchases start on decline. Check the cost and choose the affirmative row deliberately.
+| Key | What it does |
+|---|---|
+| F2 | Show or hide the compact display |
+| F3 | Open the field guide and see the local bounty |
+| F4 | Check battle details |
+| F5 | Cycle through Bestiary, Honors, Dossier and Treasures, then close |
+| F6 | Open the local Hunt shortcut where available |
 
 ## Headquarters
 
-Visit the attendant beside the Suggestion Box in the supported headquarters state. An unavailable service may require further story progress. Party Strategy helps compare recruits. Archives holds Honors, Bestiary and treasure records.
+Look beside the **Suggestion Box** for the Guild attendant. Use your normal keyboard or controller directions, Confirm and Cancel. Left and Right move through pages or choices. If a service is locked, check back after the story advances.
 
-**Hunts.** Pick one of ten contracts, travel normally and walk in the indicated region. Win and finish native rewards. Report at Guild Status before accepting again. Reporting does not pay twice. An escape lets you retry. Hunt selection is session-only and resets on load. Resolve an active Hunt before Army Training.
+**Try a Hunt first.** Pick a contract, travel to its region and walk until the target appears. Win, collect your rewards, then return to **Guild Status** to report. If you escape you can try again. Finish the Hunt before Army Training. Loading a save clears your current Hunt.
 
-**Hall and trials.** Choose an unlocked Original Echo or a supported Nightmare tier. A loss can cause normal Game Over. The Hall includes the three-team Luca Gauntlet and the Beast Rune Bonus Challenge. Secret Trials and the Sindar Spire are menu challenges. Reach the separate walkable S2Tower through Sajah's cave. The Tower of Dunan and Secret Superbosses retain their existing campaign requirements.
+**Want a rematch?** Visit the Hall of Echoes and choose Original or Nightmare where available. Bosses unlock as you progress. **Unlock All Bosses** reveals major spoilers. You can turn it off with **Restore Story Progression**. A defeat can mean Game Over.
 
-**Spending.** The Quartermaster starts with Mega Medicine. Check your inventory before buying. Castle Development offers eight permanent investments. War College benefits participating officers. Purchases and progression belong to your saved branch.
+**Spend your Commendations.** The Quartermaster sells supplies. Castle Development offers eight permanent upgrades. Check bag space before buying and save after purchases, promotions or reports.
+
+**Looking for the dungeon?** With [S2Tower](WINDOWS-SETUP.md#2-choose-the-optional-dungeon) installed, enter the cave at Sajah Village. The Guild’s Sindar Spire is a separate series of fights you choose from a menu.
+
+Keep a spare save before tough challenges. If you move to another PC, bring your saves and the `BepInEx/NightmareRebalance` folder together. It contains extra progress that Steam saves alone don’t carry.
 
 ## Army Command
 

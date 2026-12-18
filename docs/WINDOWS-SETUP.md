@@ -1,37 +1,60 @@
-# Reforged Nightmare for Windows PC
+# Install Reforged Nightmare on Windows
 
-**Private installer preview · Dunan Ascension 10.0**
+## [Download the 10.0 installer · 3.5 MB](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)
 
-GitHub hosts the source only. There is no public setup download yet. This guide is for someone who already has the preview. For Steam Deck, use the [separate SteamOS guide](STEAM-DECK.md).
+You need **Suikoden I&II HD Remaster** on Steam for Windows PC. Setup checks your game version and downloads the required loader. The first run needs an internet connection unless you already have the loader. On SteamOS, use the [Steam Deck guide](STEAM-DECK.md).
 
-## Install in three steps
+### 1. Find your game
 
-1. **Close the game.** You need the Steam edition of Suikoden I&II HD Remaster on Windows x64, build 20278991. Open `Reforged-Nightmare-10.0-Setup.exe`. Check the folder it found. If needed, use **Browse** to select the game executable. Steam’s **Manage → Browse local files** shows its location.
-2. **Choose whether you want the Sajah dungeon.** For the walkable dungeon, get [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) and use **Select ZIP**. Leave it zipped. You can skip this step and add it later by running setup again.
-3. **Click Install Reforged Nightmare.** Keep the game closed until setup finishes. Click **Finish**, then start the game from Steam. Allow extra time for the first start. Choose **Suikoden II → New Game → Normal** for the intended difficulty.
+Close the game. Open **Reforged-Nightmare-10.0-Setup.exe**. If the folder looks right, go straight to step 2.
 
-You do not need to run PowerShell or install a development kit to use the EXE. The preview is unsigned. Use a trusted copy and check its SHA256 against the owner’s verification record. Stop if Windows blocks it or the hash differs.
+If the box is empty, right-click the game in Steam and choose **Manage → Browse local files**. In the installer, use **Browse** to select the game’s EXE in that folder.
 
-## What setup does
+### 2. Choose the optional dungeon
 
-- Checks the two [supported game file hashes](../INSTALL.md#1-check-the-game) and looks for duplicate plugins.
-- Downloads [BepInEx build 697](https://builds.bepinex.dev/projects/bepinex_be) directly from its publisher if needed. Verifies the loader and optional S2Tower archive before installing files.
-- Adds the verified 10.0 plugin, Dunan Ascension settings and license notices. No saves, progression ledgers, generated interop files or game assets are bundled.
-- Adds missing files on a repair. Keeps existing settings, which can differ from the recommended profile. Conflicting plugin or loader files stop setup. For an older installation, see the [manual upgrade notes](../INSTALL.md#3-add-the-campaign-profile).
+Want the walkable dungeon at Sajah? Download [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) and choose **Select ZIP**. Leave it zipped.
 
-## If something goes wrong
+**You can skip this step.** The rest of the mod works without S2Tower. Run setup again later to add it.
 
-| What you see | Next step |
+### 3. Install and play
+
+Click **Install Reforged Nightmare**, wait for the success message, then click **Finish**. Start the game through Steam. The first start can take longer than usual.
+
+Choose **Suikoden II → New Game → Normal**. Once you can walk around, press **F3** to open the mod guide. [See the controls and first steps](DUNAN-PLAYER-GUIDE.md).
+
+### Quick help
+
+| Problem | What to do |
 |---|---|
-| Download timed out | Retry, or put the [official loader ZIP](https://builds.bepinex.dev/projects/bepinex_be/697/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip) beside the installer as `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip`. Run setup again. The Select ZIP button is for S2Tower only. |
-| Access denied or a linked folder | Use a writable local Steam library. Setup runs with your normal Windows permissions. |
-| A file differs | Keep the existing file. Check for an older loader or mod before trying again. Setup never merges two different DLL versions. |
-| The game opens without the mod | Check [startup and rollback](../INSTALL.md#4-check-startup) for the plugin log line. |
+| I downloaded a folder of code | Use the [Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe). GitHub’s green Code button is for the source files. |
+| Windows warns about the publisher | This fan-made installer is unsigned. Use the official [release page](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0). If Windows blocks it, stop and [report the warning](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/issues/new?template=bug_report.yml). |
+| Setup says the game is incompatible | Check that you selected the Windows Steam edition. Setup supports build 20278991. Leave the game files intact. |
+| I already have a different version | Setup keeps existing settings and stops at conflicting files. See [manual upgrade help](../INSTALL.md#3-add-the-campaign-profile). |
+| F3 does nothing on the field | Check [whether the mod loaded](../INSTALL.md#4-check-startup) and make sure there’s only one Reforged plugin. |
 
-If a file write fails, setup attempts to remove only files it just added that still match their expected hashes. It can leave empty directories. To disable the mod later, close the game and move the Reforged Nightmare plugin folder outside `BepInEx/plugins`. Keep your saves, settings and army ledger together. Other mods may still need BepInEx.
+<details>
+<summary>Download problems and offline setup</summary>
 
-## Maintainers
+Retry the download, or put the [official BepInEx loader ZIP](https://builds.bepinex.dev/projects/bepinex_be/697/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip) beside the installer. Keep its exact filename, `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip`, and run setup again. **Select ZIP** is only for S2Tower. Setup needs a writable local Steam folder.
+
+</details>
+
+<details>
+<summary>Repair, disable or move to another PC</summary>
+
+Run setup again to replace missing files. If a write fails, setup tries to remove only files it just added that still match their expected hashes.
+
+To disable Reforged, close the game and move `BepInEx/plugins/ReforgedNightmare` outside the plugins folder. S2Tower and the loader are separate. Other mods may still use them.
+
+Keep your saves, settings and the entire `BepInEx/NightmareRebalance` folder together. That folder holds extra progress, including commander promotions. Keep a second save before switching versions.
+
+</details>
+
+<details>
+<summary>How the installer works and what was tested</summary>
 
 The [build script](../tools/build-windows-setup.ps1) runs on Windows with PowerShell 7 and the .NET Framework compiler. Pass the approved 10.0 DLL as `-PluginPath`, the original archives as `-LoaderZip` and `-TowerZip`, and a fresh `-OutputDirectory` outside the repository. It validates all three inputs, generates the profile and embeds only the plugin, settings, notices and verification inventory. Archive contents stay separate. The [local integration test](../tools/test-windows-setup.ps1) accepts `-SetupPath`, `-GamePath` and `-TowerZip`. It copies three reference files into a temporary directory and never starts the game.
 
-The owner review build installed the exact [10.0 gameplay DLL](INSTALLATION-STATUS-V10.md) in a disposable Windows folder. Automated button checks covered an online install and an offline loader ZIP. File checks covered optional S2Tower, repair, duplicate detection, rollback and preserving custom settings and a test ledger. These checks did not launch a new campaign or certify a fresh Steam startup. CI compiles setup source without payloads. Keep executables, dependency archives and local test folders out of Git.
+The installer installed the exact [10.0 gameplay DLL](INSTALLATION-STATUS-V10.md) in a disposable Windows folder. Automated button checks covered an online install and an offline loader ZIP. File checks covered optional S2Tower, repair, duplicate detection, rollback and preserving custom settings and a test ledger. These checks did not launch a new campaign or certify a fresh Steam startup. CI compiles setup source without payloads. Keep executables, dependency archives and local test folders out of Git.
+
+</details>

@@ -1,4 +1,16 @@
-# Development history
+# What’s new
+
+## [10.0 · Dunan Ascension](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) — First public release
+
+**[Download the Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · [How to play](docs/DUNAN-PLAYER-GUIDE.md)
+
+- Build a new party around reworked recruits, runes and Unite attacks. Watch for charges, break shields and build Momentum.
+- Visit the Guild for ten Hunts, boss rematches, castle upgrades and expeditions.
+- Lead officers through training and ten skirmish objectives. Earn promotions that carry into supported story battles.
+- Add the optional walkable dungeon at Sajah with [S2Tower by dimirkoden](docs/WINDOWS-SETUP.md#2-choose-the-optional-dungeon).
+- Windows setup now finds the game and installs the tested 10.0 plugin and settings. The full campaign is still being playtested. [Known issues](KNOWN_ISSUES.md)
+
+## Development history before launch
 
 ## 10.0 tooling — Windows PC setup preview
 

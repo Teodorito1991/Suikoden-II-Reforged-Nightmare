@@ -1,8 +1,12 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — Dunan Ascension 10.0 personal Steam installation
+## Current — first public Windows release
 
-The owner authorized installation on 13 December 2026. Read [the installation record](docs/INSTALLATION-STATUS-V10.md) and [Hold the Fort acceptance](docs/DUNAN-ASCENSION.md#live-checks). The 10.0 DLL below is now installed with the Dunan profile and S2Tower 0.9.0. Preserve the 9.2 fallback, earlier builds, settings, progression and original saves. Future deployments require fresh authorization. Keep source PUBLIC and releases unpublished. No private test files or status logs in Git.
+The owner explicitly approved publishing the 10.0 Windows installer as the first public GitHub Release, tag `v10.0.0`. Keep the [public download](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) separate from the source tree. Do not replace the asset, publish later builds, touch earlier drafts or deploy to Steam without new authorization. The standing source synchronization and privacy rules below continue to apply.
+
+## Previous — Dunan Ascension 10.0 personal Steam installation
+
+The owner authorized installation on 13 December 2026. Read [the installation record](docs/INSTALLATION-STATUS-V10.md) and [Hold the Fort acceptance](docs/DUNAN-ASCENSION.md#live-checks). The 10.0 DLL below is now installed with the Dunan profile and S2Tower 0.9.0. Preserve the 9.2 fallback, earlier builds, settings, progression and original saves. Future deployments require fresh authorization. Keep source PUBLIC. No private test files or status logs in Git.
 
 ## Previous — Dunan Ascension protected development candidate
 

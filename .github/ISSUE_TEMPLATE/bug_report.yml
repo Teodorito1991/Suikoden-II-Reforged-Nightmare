@@ -1,36 +1,33 @@
-name: Bug report
-description: Report an observed Reforged Nightmare problem.
+name: Report a bug
+description: Something went wrong during setup or while playing.
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
-      value: "Redact personal paths. Never attach game binaries, metadata, generated interop, secrets or save collections."
-  - type: input
-    id: versions
+      value: "Thanks for helping! This page is public. Leave out personal details, saves, game files and full logs."
+  - type: dropdown
+    id: platform
     attributes:
-      label: Mod internal version and DLL SHA256
-    validations:
-      required: true
-  - type: input
-    id: environment
+      label: Where did this happen?
+      options:
+        - Windows PC
+        - Steam Deck
+        - Other
+  - type: textarea
+    id: problem
     attributes:
-      label: Game build, BepInEx version and difficulty
+      label: What went wrong?
+      description: Tell us what you were trying to do and what happened instead. Include any error message you saw.
+      placeholder: I confirmed a Hunt at the Guild, but the menu stayed open.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Area, party, enabled modules and reproduction steps
-    validations:
-      required: true
-  - type: textarea
-    id: outcome
+      label: What did you do just before it happened?
+      description: A couple of steps and the location or fight name help us try it ourselves.
+  - type: input
+    id: extras
     attributes:
-      label: Expected versus actual result
-    validations:
-      required: true
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Selected redacted log lines and evidence type
-      description: Say whether this was actual gameplay, a native fixture or simulation.
+      label: Anything else you remember?
+      placeholder: For example, 10.0, Normal, playing with S2Tower

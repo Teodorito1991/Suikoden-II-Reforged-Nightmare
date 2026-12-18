@@ -1,52 +1,42 @@
 # Suikoden II: Reforged Nightmare
 
-**10.0 · Dunan Ascension**  |  Windows Steam · HD Remaster · Normal difficulty
+A tougher journey through the same story you remember. Build a party around your favorite recruits, hunt monsters across Dunan and lead your army into battles you can replay.
 
-Reforged Nightmare makes party choices, tactical battles and exploration matter more throughout Suikoden II. You follow the original story. Back at headquarters, you can train commanders, take monster contracts, replay bosses or turn treasure discoveries into supply lines.
+## [⬇ Download for Windows PC · 10.0](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)
 
-**Public source only.** There is no downloadable mod release, beta or installer. GitHub’s **Download ZIP** contains source code. Building the plugin requires a supported game installation.
+**Dunan Ascension** · Requires **Suikoden I&II HD Remaster** on Steam · [Installation help](docs/WINDOWS-SETUP.md) · [Steam Deck](docs/STEAM-DECK.md)
 
-[![Managed checks](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/actions/workflows/managed-tests.yml/badge.svg?branch=main)](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/actions/workflows/managed-tests.yml)
+### Start playing
 
-[Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Windows installation](INSTALL.md) · [Steam Deck](docs/STEAM-DECK.md) · [Known issues](KNOWN_ISSUES.md) · [What changed](CHANGELOG.md)
+1. Close the game and open **Reforged-Nightmare-10.0-Setup.exe**.
+2. Check the game folder it found and click **Install Reforged Nightmare**. You can skip the optional ZIP.
+3. Launch through Steam and choose **Suikoden II → New Game → Normal**.
 
-## Windows PC setup
+The installer handles the mod, settings and loader. **Code → Download ZIP** is for developers. The Windows installer is unsigned. [Release notes and file details](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0)
 
-We’re testing a [one-window installer for Windows Steam](docs/WINDOWS-SETUP.md). It finds the game, checks compatibility and installs the 10.0 profile. You can also select the original S2Tower ZIP for the Sajah dungeon. Only the installer **source** is on GitHub. Until a download is approved, use the [manual installation guide](INSTALL.md).
+### What changes?
 
-## Steam Deck
+- **Build a different party.** Reworked characters, runes and Unite attacks give old favorites new partners. Break enemy shields and defend when you see a charged attack coming.
+- **Hunt for treasure.** Take on 10 monster contracts, discover rare drops and open supply lines. Extra leveling still pays off.
+- **Grow your headquarters.** Spend earned Commendations at the Quartermaster or invest in eight castle upgrades.
+- **Lead your army.** Train officers in four drills and take on ten skirmish objectives. Promotions carry into supported story battles.
+- **Fight your favorite bosses again.** The Hall of Echoes has 22 rematches and optional Nightmare challenges. Story locks keep later bosses hidden by default.
 
-**Experimental on SteamOS.** If you already play on Windows, you can bring your 10.0 plugin and settings to the Deck. The [Steam Deck setup guide](docs/STEAM-DECK.md) covers Desktop Mode, the Proton launch option, optional S2Tower, controller shortcuts and transferring commander progress. We have verified the mod on Windows only.
+**At headquarters**, look for the Guild attendant beside the Suggestion Box. Try a Hunt or see how long your army can hold the fort. All Guild activities are optional.
 
-## What you can do
+**Want to explore the dungeon at Sajah?** Get [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) and select the original ZIP in setup. You can add it later.
 
-| Activity | What changes |
-|---|---|
-| Build a party | 80 character profiles, revised runes, 14 Unites and 10 Star Bonds give different lineups a reason to exist. |
-| Fight through the campaign | Enemy roles and formations change target priorities. Read charge warnings, break shields, build Momentum and time Overdrive. |
-| Visit the Guild | Pick up one of ten Hunts, spend Commendations at the Quartermaster or invest in eight permanent castle upgrades. |
-| Lead your army | Four drills and ten skirmish objectives use the original war engine. Eligible officers keep earned promotions and bring them into supported story wars. |
-| Revisit bosses | The Hall of Echoes offers 22 Original encounters with optional Nightmare challenges. Story locks protect spoilers by default. |
-| Explore | Chart regions, discover loot and complete expeditions to unlock supplies. The walkable dungeon at Sajah requires a separate mod. |
+### Playing the first release
 
-## Starting a campaign
+The full campaign is still being playtested. Keep a second save slot before tough fights. Press **F3** for help in the field.
 
-Choose **Suikoden II → New Game → Normal**. Optional grinding stays rewarding. Enemies do not automatically scale to cancel out your levels.
+[Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Known issues](KNOWN_ISSUES.md) · [Report a bug](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/issues/new?template=bug_report.yml) · [Give feedback](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/issues/new?template=feedback.yml)
 
-Once headquarters is available, look beside the Suggestion Box for the Guild attendant. Open **Army Command → Custom Skirmishes → Hold the Fort** for a defensive challenge after the story unlock. You can win by protecting the fort for eight full rounds with two squads left.
+<details>
+<summary>More guides, credits and source code</summary>
 
-The **Tower of Circulating Paths** is the walkable dungeon above Sajah Village. Install [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) separately. The Guild’s Sindar Spire is a different, menu-based challenge. [Dependency guide](docs/S2TOWER-INTEGRATION.md)
+[All guides](docs/README.md) · [Features](FEATURES.md) · [Configuration](CONFIGURATION.md) · [Build from source](BUILDING.md) · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md)
 
-## How well tested is it?
+An unofficial fan project, independent of KONAMI. The [MIT license](LICENSE) covers original mod code. The game and S2Tower are separate. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-The 10.0 plugin started successfully in the owner’s Steam installation. In a separate protected game, a player won **Hold the Fort** on Standard, returned to the castle and saved. All nine officers kept their promotions after reload.
-
-The full campaign, other skirmish objectives and a complete player-earned expedition still need playtime. [Test results](docs/DUNAN-ASCENSION.md#live-checks) · [Installation record](docs/INSTALLATION-STATUS-V10.md)
-
-**Keep the mod ledger with your saves.** The game keeps its own save format. Reforged stores earned progression separately in `BepInEx/NightmareRebalance/army-ledger.json`. Preserve its recovery copy too.
-
-## Explore the project
-
-[All guides](docs/README.md) · [Features](FEATURES.md) · [Configuration](CONFIGURATION.md) · [Building](BUILDING.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
-
-This unofficial fan project is independent of KONAMI. The [MIT license](LICENSE) covers original mod code. Game assets, generated game assemblies and S2Tower are excluded. [Third-party notices](THIRD_PARTY_NOTICES.md)
+</details>

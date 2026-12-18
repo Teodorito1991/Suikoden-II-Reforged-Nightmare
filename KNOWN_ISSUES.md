@@ -1,6 +1,15 @@
-# Known issues and validation limits
+# Known issues and help
 
-## Dunan Ascension 10.0
+**Trouble getting started?** [Windows setup help](docs/WINDOWS-SETUP.md#quick-help) · [Steam Deck help](docs/STEAM-DECK.md#if-something-goes-wrong) · [Report a problem](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/issues/new?template=bug_report.yml)
+
+- **Keep a second save slot.** Some optional fights and skirmishes can end in Game Over. Save after promotions or purchases.
+- **A Hunt disappeared after loading.** Pick it up again at the Guild. Active Hunt contracts only last until you reload or quit.
+- **The dungeon is missing.** The walkable dungeon at Sajah requires [S2Tower](docs/WINDOWS-SETUP.md#2-choose-the-optional-dungeon). Sindar Spire is a separate menu challenge.
+- **Moving to a new PC?** Bring the `BepInEx/NightmareRebalance` folder along with your saves to keep extra progress.
+- **Still being playtested.** The team has tested individual fights, skirmishes and saves. The whole campaign and all optional outcomes have yet to be verified.
+
+<details>
+<summary>10.0 technical notes and test coverage</summary>
 
 - The [previously documented Shiro and Kinnison warnings](docs/OPERATION-IRONCLAD-REPORT.md) recurred in the protected run. The guard left records 26 and 30 unchanged. The cause remains unconfirmed. The tested army promotion and reload checks passed.
 
@@ -12,6 +21,8 @@
 - The installed launcher completed startup with an IL2CPP signature fallback. The same TextMeshPro exception during shutdown and JobTempAlloc warning seen on 9.2 recurred. The game closed normally. No gameplay impact was established by this check.
 - Keep a separate save before difficult optional encounters. The Original Luca victory path has historical evidence. Defeat, interruption and Nightmare behavior have less coverage.
 - The [Steam check](docs/INSTALLATION-STATUS-V10.md) stopped at the launcher. The [live skirmish and save check](docs/DUNAN-ASCENSION.md#live-checks) used the same DLL in a protected copy.
+
+</details>
 
 <details>
 <summary>Historical notes from earlier versions · superseded by the guidance above</summary>
