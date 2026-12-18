@@ -10,6 +10,10 @@ Reforged Nightmare makes party choices, tactical battles and exploration matter 
 
 [Player guide](docs/DUNAN-PLAYER-GUIDE.md) · [Windows installation](INSTALL.md) · [Steam Deck](docs/STEAM-DECK.md) · [Known issues](KNOWN_ISSUES.md) · [What changed](CHANGELOG.md)
 
+## Windows PC setup
+
+We’re testing a [one-window installer for Windows Steam](docs/WINDOWS-SETUP.md). It finds the game, checks compatibility and installs the 10.0 profile. You can also select the original S2Tower ZIP for the Sajah dungeon. Only the installer **source** is on GitHub. Until a download is approved, use the [manual installation guide](INSTALL.md).
+
 ## Steam Deck
 
 **Experimental on SteamOS.** If you already play on Windows, you can bring your 10.0 plugin and settings to the Deck. The [Steam Deck setup guide](docs/STEAM-DECK.md) covers Desktop Mode, the Proton launch option, optional S2Tower, controller shortcuts and transferring commander progress. We have verified the mod on Windows only.

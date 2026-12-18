@@ -4,6 +4,8 @@
 
 **This is a source project.** No installer, beta or compiled plugin is published. If you already have a working 10.0 installation, go straight to the [player guide](docs/DUNAN-PLAYER-GUIDE.md). The [owner's installation record](docs/INSTALLATION-STATUS-V10.md) identifies the tested build.
 
+**Already have the Windows setup preview?** Use the [three-step PC setup instructions](docs/WINDOWS-SETUP.md). The instructions below are for building from source and checking existing installations.
+
 ## 1. Check the game
 
 Use a legitimate Steam installation of **Suikoden I&II HD Remaster**, app 1932640. The tested game is Windows x64 build **20278991** with English presentation. In Steam, open the game’s **Manage → Browse local files**. This guide calls that folder `GAME`.

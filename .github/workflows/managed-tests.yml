@@ -12,6 +12,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
+      - name: Compile Windows setup source without payloads
+        shell: pwsh
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:library /warnaserror+ /codepage:65001 /r:System.IO.Compression.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "/out:$env:RUNNER_TEMP\SetupCheck.dll" tools\installer\Setup.cs tools\installer\Window.cs
+          if ($LASTEXITCODE) { throw 'Setup source did not compile' }
       - name: Run retained managed regression suite
         run: dotnet run --project tests/NightmareRebalance.Tests.csproj -c Release
       - name: Verify fresh campaign configuration

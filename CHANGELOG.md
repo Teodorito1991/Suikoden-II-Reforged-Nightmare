@@ -1,5 +1,10 @@
 # Development history
 
+## 10.0 tooling — Windows PC setup preview
+
+- Added [Windows setup source](docs/WINDOWS-SETUP.md) for a fresh install or same-version repair. Checks the game, finds Steam libraries, verifies the loader and installs the Dunan Ascension profile. The optional Sajah dungeon uses the player's unmodified S2Tower ZIP.
+- Preserves existing settings and refuses conflicting files. Older versions still require manual migration. No gameplay or Steam Deck changes. No installer download or release published.
+
 ## 10.0 documentation — Steam Deck
 
 Added [SteamOS and Proton setup instructions](docs/STEAM-DECK.md), including controller shortcuts, transferring progression and disabling the loader. No gameplay or configuration changes. Steam Deck play remains unverified.
