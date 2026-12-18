@@ -1,8 +1,8 @@
 # Permanent project rule — GitHub synchronization
 
-## Current — first public Windows release
+## Current — public 10.0 release
 
-The owner explicitly approved publishing the 10.0 Windows installer as the first public GitHub Release, tag `v10.0.0`. Keep the [public download](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) separate from the source tree. Do not replace the asset, publish later builds, touch earlier drafts or deploy to Steam without new authorization. The standing source synchronization and privacy rules below continue to apply.
+The owner approved the 10.0 Windows installer and a separate experimental Steam Deck ZIP on the same [public release](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0). Keep both assets out of the source tree. Do not replace them, publish additional assets or later builds, touch earlier drafts or deploy to Steam without new authorization. The standing source synchronization and privacy rules below continue to apply.
 
 ## Previous — Dunan Ascension 10.0 personal Steam installation
 

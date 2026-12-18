@@ -2,11 +2,18 @@
 
 A tougher journey through the same story you remember. Build a party around your favorite recruits, hunt monsters across Dunan and lead your army into battles you can replay.
 
-## [⬇ Download for Windows PC · 10.0](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)
+## Download Dunan Ascension 10.0
 
-**Dunan Ascension** · Requires **Suikoden I&II HD Remaster** on Steam · [Installation help](docs/WINDOWS-SETUP.md) · [Steam Deck](docs/STEAM-DECK.md)
+Requires **Suikoden I&II HD Remaster** on Steam.
 
-### Start playing
+| Platform | Download | Setup |
+|---|---|---|
+| Windows PC | **[⬇ Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** | [Three easy steps](docs/WINDOWS-SETUP.md) |
+| Steam Deck · SteamOS | **[⬇ Mod ZIP](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Steam-Deck.zip)** + [required loader](https://builds.bepinex.dev/projects/bepinex_be/697/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip) | [Steam Deck guide](docs/STEAM-DECK.md) |
+
+**Steam Deck is experimental.** You can install both ZIPs directly on your Deck. No Windows PC needed. We haven’t tested on a physical Deck yet.
+
+### Start playing on Windows
 
 1. Close the game and open **Reforged-Nightmare-10.0-Setup.exe**.
 2. Check the game folder it found and click **Install Reforged Nightmare**. You can skip the optional ZIP.
@@ -24,7 +31,7 @@ The installer handles the mod, settings and loader. **Code → Download ZIP** is
 
 **At headquarters**, look for the Guild attendant beside the Suggestion Box. Try a Hunt or see how long your army can hold the fort. All Guild activities are optional.
 
-**Want to explore the dungeon at Sajah?** Get [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) and select the original ZIP in setup. You can add it later.
+**Want to explore the dungeon at Sajah?** Get [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34). Select its ZIP in Windows setup or follow the [Deck instructions](docs/STEAM-DECK.md#optional-sajah-dungeon). You can add it later.
 
 ### Playing the first release
 

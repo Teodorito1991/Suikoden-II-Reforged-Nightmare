@@ -2,7 +2,7 @@
 
 ## Current policy
 
-The owner authorized the first [10.0 Windows installer release](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) only. Keep the public source repository and the published installer separate. Future release work requires fresh approval. Keep the earlier private review draft unpublished. See [AGENTS.md](AGENTS.md).
+The owner authorized the Windows installer and Steam Deck ZIP for [10.0](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0). Keep release files separate from the public source tree. Future release work requires fresh approval. Keep the earlier private review draft unpublished. See [AGENTS.md](AGENTS.md).
 
 1. Review the staged files, run `python tools/audit-publication.py` and keep private logs, personal files, native game assets, saves, binaries and S2Tower out of Git.
 2. Record the build identity, settings and actual verification scope. Separate managed checks, native components, startup and player-earned outcomes.

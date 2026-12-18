@@ -8,29 +8,23 @@ If your Deck runs Windows, follow the [Windows installation guide](WINDOWS-SETUP
 
 ## 1. Get the mod files
 
-**Already playing on Windows?** You can use your own working 10.0 installation. Close the game on both devices. Copy these files to a USB drive or transfer them over your local network. Keep the folder names exactly as shown.
+**No Windows PC needed.** On your Deck, press **Steam → Power → Switch to Desktop** and download both ZIPs.
 
-| From your Windows game folder | What to bring |
-|---|---|
-| `BepInEx/plugins/ReforgedNightmare/` | The folder containing one `ReforgedNightmare.dll` |
-| `BepInEx/config/nightmare.suikoden2.reforged.cfg` | Your gameplay preferences |
-| `BepInEx/config/ReforgedNightmare/` | The whole folder with the matching balance and content files |
-| `BepInEx/plugins/S2Tower/` and `BepInEx/config/dimir.s2tower.cfg` | Optional. Bring the complete folder and settings for the walkable Sajah dungeon. |
+1. [Reforged Nightmare 10.0 for Steam Deck](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Steam-Deck.zip) · the mod, recommended settings and `START-HERE.txt`.
+2. [BepInEx 697 for Proton](https://builds.bepinex.dev/projects/bepinex_be/697/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip) · the required loader. The Windows x64 filename is correct because Proton runs the Windows game.
 
-Leave generated `interop` files, caches, logs and other plugins behind. Install the loader separately in step 3. For an existing campaign, read [Moving a campaign](#moving-a-campaign) before opening a save.
-
-**Starting from GitHub?** Use the [10.0 installer on a Windows PC](WINDOWS-SETUP.md) with a supported Steam installation, then transfer the files above. We have not tested running the installer directly on SteamOS or installing with only a Deck.
+Skip GitHub’s source code downloads and the Windows installer. Keep the two ZIPs separate until you’ve installed the loader. If you already play on another device, read [Moving a campaign](#moving-a-campaign) before replacing any files.
 
 ## 2. Find the game on the Deck
 
 1. Install **Suikoden I&II HD Remaster** through Steam. Start the unmodified game once, wait for the launcher and quit normally. Keep the Proton version that already runs the game.
-2. Press **Steam → Power → Switch to Desktop**. Use **Steam + X** for the on-screen keyboard. [Valve’s Desktop Mode guide](https://help.steampowered.com/en/faqs/view/671A-4453-E8D2-323C) explains the controls.
+2. Use **Steam + X** for the on-screen keyboard. [Valve’s Desktop Mode guide](https://help.steampowered.com/en/faqs/view/671A-4453-E8D2-323C) explains the controls.
 3. In desktop Steam, right-click the game in your Library and choose **Manage → Browse local files**. This works for internal storage and microSD libraries. Look for `Suikoden I and II HD Remaster.exe` and `GameAssembly.dll`. This folder is called **GAME** below.
 
 ## 3. Install BepInEx and set the launch option
 
-1. On the [official BepInEx builds page](https://builds.bepinex.dev/projects/bepinex_be), find build **697**. Choose **`BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697+5362580.zip`**. Proton runs the Windows version of the game, so use the Windows x64 IL2CPP archive.
-2. Extract the archive contents directly into **GAME**. The `BepInEx` and `dotnet` folders, `doorstop_config.ini` and `winhttp.dll` should sit beside the game EXE. Check for an extra ZIP folder if they are missing. If you already have this loader, skip extraction.
+1. Open the **BepInEx** ZIP first. If you already have this exact loader, skip extraction.
+2. Extract its contents directly into **GAME**. Check that `BepInEx`, `dotnet`, `doorstop_config.ini` and `winhttp.dll` sit beside the game EXE.
 3. In Steam, open the game’s **Properties → General → Launch Options**. Keep a copy of any existing options. For a clean setup, paste this single line exactly, including the quotes and percent signs.
 
 ```text
@@ -41,7 +35,7 @@ WINEDLLOVERRIDES="winhttp.dll=n,b" %command%
 
 ## 4. Add Reforged and check startup
 
-Merge the files from step 1 into **GAME**. Keep the existing loader files in place. On an upgrade, preserve the Deck’s settings before replacing anything. A typical installation looks like this.
+Open **Reforged-Nightmare-10.0-Steam-Deck.zip**. Copy its **BepInEx** folder into **GAME** and choose **Merge**. Keep the loader files in place. Avoid creating a second `BepInEx` folder inside the first one. If upgrading, preserve personal settings and remove older copies of the plugin from the plugins folder first.
 
 ```text
 GAME/
@@ -59,11 +53,23 @@ GAME/
             └── ReforgedNightmare.dll
 ```
 
-For Sajah, install [S2Tower 0.9.0 by dimirkoden](S2TOWER-INTEGRATION.md) alongside Reforged. Its folder needs the DLL, README and complete `pack/` directory.
+<details>
+<summary>File verification</summary>
+
+The [10.0 release](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) uses the same plugin as the Windows installer. The archive passed extraction and loader merge checks. Startup on SteamOS remains unverified.
+
+- Mod ZIP SHA256 `317055E6EF2A7310D233113DC6913809B8AC031AE7F064D92EA5671FC42B45B9`
+- Loader ZIP SHA256 `616EC7EB06CF11B2A0000E8FCEF04D1B12BB58E84A2E0BDAC9523234FC193CEB`
+
+</details>
 
 Start through Steam and check the new `BepInEx/LogOutput.log`. Look for **`Reforged Nightmare 10.0.0-dunan-ascension.1 loaded`** and **`Chainloader startup complete`**. If using the dungeon, check for **S2Tower 0.9.0** too.
 
 Once startup checks out, return to Gaming Mode. For a fresh campaign choose **Suikoden II → New Game → Normal**.
+
+## Optional Sajah dungeon
+
+For the walkable dungeon, download [S2Tower 0.9.0 by dimirkoden](https://www.nexusmods.com/suikoden1and2hdremaster/mods/34) separately. Close the game and merge the archive’s `BepInEx` folder into **GAME**. Keep the complete `BepInEx/plugins/S2Tower/` folder, including its DLL, README and `pack/`. The mod ZIP already includes the recommended settings. [Dungeon guide](S2TOWER-INTEGRATION.md)
 
 ## Controller shortcuts
 

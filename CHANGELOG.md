@@ -2,7 +2,9 @@
 
 ## [10.0 · Dunan Ascension](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/tag/v10.0.0) — First public release
 
-**[Download the Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · [How to play](docs/DUNAN-PLAYER-GUIDE.md)
+**[Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · **[Steam Deck ZIP](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Steam-Deck.zip)** · [How to play](docs/DUNAN-PLAYER-GUIDE.md)
+
+- Steam Deck players can now install directly from Desktop Mode using the [mod and loader ZIPs](docs/STEAM-DECK.md). The 10.0 plugin and settings are unchanged. The files passed an extraction and merge check. Physical Deck testing is pending.
 
 - Build a new party around reworked recruits, runes and Unite attacks. Watch for charges, break shields and build Momentum.
 - Visit the Guild for ten Hunts, boss rematches, castle upgrades and expeditions.

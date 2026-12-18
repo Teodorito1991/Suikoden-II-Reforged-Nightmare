@@ -1,6 +1,6 @@
 # Reforged Nightmare guides
 
-**[Download Dunan Ascension 10.0 for Windows](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe)** · [Install in three steps](WINDOWS-SETUP.md)
+**Dunan Ascension 10.0** · [Windows installer](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Setup.exe) · [Windows setup](WINDOWS-SETUP.md) · [Steam Deck ZIP](https://github.com/Teodorito1991/Suikoden-II-Reforged-Nightmare/releases/download/v10.0.0/Reforged-Nightmare-10.0-Steam-Deck.zip) · [Required loader and Deck setup](STEAM-DECK.md)
 
 ## Playing
 
